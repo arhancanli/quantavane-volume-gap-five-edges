@@ -1,0 +1,640 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\J}{\mathbf J}\newcommand{\Lv}{\mathbf L}\newcommand{\M}{\mathbf M}\newcommand{\Nv}{\mathbf N}
+\newcommand{\Z}{\mathcal Z}\newcommand{\Kt}{\mathsf K}\newcommand{\sm}{\boldsymbol\sigma}
+\newcommand{\Sv}{\mathbf S}
+\newcommand{\norm}[1]{\|#1\|}\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{The volume gap at five-valent vertices:\\ the last sign class at fixed common spin}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}\emergencystretch=1.5em
+\maketitle\sloppy
+
+\begin{abstract}
+The Ashtekar--Lewandowski volume operator of loop quantum gravity acts at a five-valent vertex in general position in one of four ways, according to the signs of the triples of tangents. For one of these four classes, called $5.2$, it was not known whether the non-zero eigenvalues stay away from zero. In this class one edge is distinguished; let $J$ be its spin.
+We prove that for every fixed $J$ there is a constant $c_J>0$ such that all non-zero eigenvalues have modulus at least $c_J$, for all values of the four other spins. We also prove that the spectrum does not change when the four other spins are permuted, although the class of signs has no such symmetry, and that for every $N$ there is a constant $c_N>0$
+with the lower bound $c_N(J+\frac12)$ for all $J$ as soon as one of the four other spins is at most $N$. So a family of spins in this class without a gap needs all five spins to go to infinity. Several bounds are explicit and uniform in $J$, among them $(2J+1)/\pi^2$ when $J$ is an integer and two of the four other spins are equal.
+It remains open whether $c_J$ can be chosen independent of $J$. So the class is still undecided in the strict sense.
+\end{abstract}
+
+\section{Introduction}
+\textbf{The question.} In loop quantum gravity a state of the geometry of space is a graph with a spin $j\ge\frac12$ on each edge and an invariant vector at each vertex. The volume operator of Ashtekar and Lewandowski \cite{AL} acts at a vertex as a finite Hermitian matrix. The matrix depends on the directions of the edges only through the orientation of their triples. A vertex \emph{has a gap} if the
+non-zero eigenvalues, for all choices of the spins together, are bounded away from $0$. In \cite{P1} we proved that there are five-valent vertices without a gap. In \cite{P2} the vertices with four to seven edges in general position were sorted into classes of signs, and all classes at five edges were decided except one. This last class is $5.2$, in the notation of \cite{P2} the one with the signs $(2,2,2,0)$.
+
+\textbf{What was known for this class.} One edge of a vertex of class $5.2$ is distinguished; we call it the common edge and its spin $J$ the common spin. The other four edges and their spins are called outer. In \cite{P2} a gap was proved for $J=\frac12$ and $J=1$, for all $J$ if one outer spin is $\frac12$, and in three further cases. Numerical results are due to Brunnemann and Rideout \cite{BR1,BR2,BR3}. For five edges they computed the smallest non-zero eigenvalue for every sign configuration and all spins up to a cut-off, and they found that it rises, stays constant or falls with the cut-off, depending on the configuration.
+
+\textbf{What is new.} (1) A gap for every fixed common spin, whatever the outer spins are (Theorem \ref{fixed}). (2) The spectrum depends only on $J$ and on the unordered set of the four outer spins (Theorem \ref{perm}). (3) A lower bound linear in $J$ as soon as one outer spin is bounded (Theorem \ref{onespin}). (4) Explicit bounds that are uniform in $J$ for several families of spins (Theorem \ref{expl}).
+
+\textbf{What stays open.} The constant $c_J$ in (1) is not shown to be bounded below as $J\to\infty$. A vertex has a gap only if one constant serves for all five spins. So class $5.2$ stays undecided in the strict sense, and so do the six classes $6.7$, $6.9$, $7.11$, $7.16$, $7.20$, $7.30$ at six and seven edges, each of which has a gap if and only if $5.2$ has one \cite[Theorem 2]{P2}, and class $7.81$, which depends on $5.2$ and on the cubic vertex. Section \ref{open} says what a family without a gap would have to look like.
+
+\textbf{Search for earlier results.} We looked through the lists of papers that cite \cite{BR1,BR2} and \cite{BT}, and through the papers since 2023 that cite \cite{BR3} and \cite{BH1,BH2}, on INSPIRE (December 2026), by title. We found no proof of a gap, or of its absence, at five edges besides \cite{P1,P2}. Numerical results on the smallest non-zero eigenvalue at five edges are in \cite{BR1,BR2,BR3}. The recent paper \cite{Sh} is about computing with the operator; we read its abstract only.
+
+\textbf{Method.} By \cite{P2} the operator is $\frac14D\Z_\Omega D$, where $D$ is an explicit diagonal matrix and $\Z=X\otimes1+1\otimes Y$ has integer eigenvalues, cut to the pairs of spins $(l,k)$ that satisfy the triangle inequalities with $J$. For fixed $J$ this is a strip of width about $2J$ around the diagonal $l=k$. If the two largest outer spins exceed the two smallest by at least $J$ in sum,
+the equations can be solved along the diagonals of the strip without loss (Section \ref{far}). If not, all four outer spins are close to each other. For integer $J$ the kernel can then be counted exactly (Section \ref{near}). For half-odd $J$ we use a second operator $c_0$ that commutes with $C$, and compare two eigenvectors in the middle of the strip (Sections \ref{commsec} and \ref{halfodd}).
+
+A number is called \emph{half-odd} if it is half of an odd integer. Two numbers are in the same \emph{class mod $1$} if their difference is an integer.
+
+\section{Setting and results}\label{setting}
+Number the common edge $1$ and the outer edges $2,3,4,5$ in their cyclic order \cite[Section 6]{P2}. All spins are at least $\frac12$. On the states of the four outer spins with total spin $J$ the operator of class $5.2$ is $Q=\pm2C$ with
+\begin{equation}\label{C}C=\sum_{2\le a<b<c\le5}\J_a\cdot(\J_b\times\J_c)=(\J_2\times\J_3)\cdot\M+\Lv\cdot(\J_4\times\J_5),\qquad\Lv=\J_2+\J_3,\quad\M=\J_4+\J_5 .\end{equation}
+$J+j_2+j_3+j_4+j_5$ is an integer. We write $r_1\le r_2\le r_3\le r_4$ for the outer spins in increasing order and call $w=r_3+r_4-r_1-r_2\ge0$ the \emph{spread}. The volume is a constant times $\sqrt{|Q|}$, see \cite{P2}. If $Q=0$, or if all eigenvalues are $0$, the statements below are empty.
+
+\begin{theorem}[fixed common spin]\label{fixed} For every $J\in\{\frac12,1,\frac32,\dots\}$ there is a constant $c_J>0$ such that every non-zero eigenvalue $\lambda$ of $Q$ satisfies $|\lambda|\ge c_J$, for all values of $j_2,j_3,j_4,j_5$.
+
+If moreover $w\le J-1$, and $J$ is half-odd or the four outer spins are in one class mod $1$, then
+\[|\lambda|\ \ge\ c_J\,\frac{r_1}{(\log(2+r_1))^{2J+3}} .\]
+\end{theorem}
+\begin{theorem}[permutations]\label{perm} The spectrum of $C$, with multiplicities, does not change under any permutation of $j_2,j_3,j_4,j_5$. The operators for two orders of the outer spins are unitarily equivalent.
+\end{theorem}
+\begin{theorem}[one bounded outer spin]\label{onespin} For every $N$ there is a constant $c_N>0$ such that $|\lambda|\ge c_N(J+\frac12)$ for every non-zero eigenvalue $\lambda$ of $Q$, whenever at least one of $j_2,j_3,j_4,j_5$ is at most $N$. The common spin $J$ and the other three spins are arbitrary.
+\end{theorem}
+\begin{theorem}[explicit bounds]\label{expl} Let $\lambda$ be a non-zero eigenvalue of $Q$.
+\begin{enumerate}\itemsep2pt
+\item[(i)] If $J$ is an integer and exactly two of the outer spins are integers, then $|\lambda|\ge(2J+1)/\pi$.
+\item[(ii)] If $J$ is an integer and two of the outer spins are equal, then $|\lambda|\ge(2J+1)/\pi^2$.
+\item[(iii)] If $J$ is an integer and the outer spins are in one class mod $1$, then
+\[|\lambda|\ge\frac{2J+1}{\pi\,(\pi\rho+\frac12)},\qquad\rho=\prod_{i=r_2+1}^{r_3}\Bigl(1-\frac{r_1^2}{i^2}\Bigr)^{-1/2}\ \le\ 2^{\,r_1},\]
+where $i$ runs from $r_2+1$ to $r_3$ in steps of $1$ and $\rho=1$ if $r_2=r_3$.
+\item[(iv)] Let the outer spins be split into two pairs $p,q$ and $p',q'$, in any way. If $J\ge p+q+|p'-q'|$, or $|p-q|\ge J+|p'-q'|$, or $J+p+q\le p'+q'$, then $|\lambda|\ge\frac{2J+1}{\pi^2}\,e^{-2\pi\min(p,q)}$.
+\item[(v)] Let the outer spins be split into two pairs, and let $a,a'$ be the sum plus $1$ and the modulus of the difference for one pair, $b,b'$ the same for the other. Put $N=\max(a,b)$, $\varepsilon=\max(a',b')/N$ and
+\[K=\frac{|a^2+a'^2-b^2-b'^2|}{2N}+\frac{|(a^2-\frac14)(a'^2-\frac14)-(b^2-\frac14)(b'^2-\frac14)|}{N^3}.\]
+If $\varepsilon>0$ and $K\ge32J/\varepsilon^2$, then $|\lambda|\ge\frac4{3\pi}\sqrt{K/8}\ \ge\ \frac8{3\pi}\sqrt J/\varepsilon$.
+\item[(vi)] If $J$ is half-odd and two of the outer spins are equal to $p$, and $q,q'$ are the other two, then $|\lambda|\ge\dfrac{2J^2}{19\,(2p+1)(q+q'+1+J)}$.
+\end{enumerate}
+\end{theorem}
+
+\textbf{How the parts fit together.} Since $J+r_1+r_2+r_3+r_4$, $2(r_1+r_2)$ and $2J$ are integers, $w-J$ is an integer. So either $w\ge J$ or $w\le J-1$, and the second case needs $J\ge1$ because $w\ge0$. The first case of Theorem \ref{fixed} is proved in Section \ref{far}. Let $w\le J-1$. If $J$ is an integer, then none, two or four of the outer spins are half-odd. If two are, Theorem \ref{expl} (i) applies; otherwise all four are in one class mod $1$, and this case is proved in Section \ref{near}. Half-odd $J$ is treated in Section \ref{halfodd}. Theorem \ref{perm} is proved in Section \ref{permsec}, Theorem \ref{onespin} in Section \ref{one}, and Theorem \ref{expl} in Sections \ref{intsec}, \ref{one} and \ref{more}.
+
+\textbf{Which constants are explicit.} All constants in Theorem \ref{expl} are. By (i) and (iii) Theorem \ref{onespin} holds for integer $J$ with the explicit constant $2/(\pi(\pi2^N+\frac12))$. For half-odd $J$ its proof is by contradiction and gives no constant. In Theorem \ref{fixed} the constant for $J=\frac12$ and $J=1$ is explicit in \cite[Theorem 4]{P2}, namely $0.36$ and $\frac14$. For the other $J$
+the proof gives constants that could be computed but are not, if $J$ is an integer or $w\ge J$. For half-odd $J\ge\frac32$ and $w\le J-1$ the proof is a compactness argument and gives no constant.
+
+\begin{corollary}\label{family} Let a sequence of spins in class $5.2$ be given such that the smallest non-zero $|\lambda|$ tends to $0$. Then $J\to\infty$ and all four outer spins tend to infinity. If $J$ is an integer for infinitely many members, then among these, up to finitely many, the outer spins are in one class mod $1$ and pairwise different, and $J/\rho\to0$.
+\end{corollary}
+\begin{proof} If $J$ or an outer spin were bounded on a subsequence, Theorem \ref{fixed} or Theorem \ref{onespin} would give a positive lower bound there. The rest is Theorem \ref{expl} (i), (ii), (iii).\end{proof}
+
+\subsection{What is used from \cite{P2}}
+Let $|l,k\rangle$ be the basis of the states with total spin $J$ in which $\Lv$ has spin $l$ and $\M$ has spin $k$. Put
+\[a=j_2+j_3+1,\quad a'=|j_2-j_3|,\quad b=j_4+j_5+1,\quad b'=|j_4-j_5| .\]
+$R$ is the set of the pairs $(l,k)$ with $l\in\{a',a'+1,\dots,a-1\}$ and $k\in\{b',\dots,b-1\}$, and $\Omega$ the set of those with $|l-k|\le J\le l+k$. The elements of $\Omega$ are called nodes. We always write $s=l+k$ and $d=l-k$. Two elements of $R$ are neighbours if they differ by $1$ in one coordinate and agree in the other. Put
+\begin{equation}\label{xy}x_l^2=\frac{(a^2-l^2)(l^2-a'^2)}{4l^2-1},\qquad y_k^2=\frac{(b^2-k^2)(k^2-b'^2)}{4k^2-1},\end{equation}
+with $x_l,y_k>0$ for $a'<l<a$, $b'<k<b$, and $x_{a'}=x_a=y_{b'}=y_b=0$. Let $X$ be the symmetric matrix on $\{a',\dots,a-1\}$ with zero diagonal and the element $x_l$ between $l-1$ and $l$, and $Y$ the same on $\{b',\dots,b-1\}$ with $y_k$. Let $\Z=X\otimes1+1\otimes Y$ on functions on $R$ and $\Z_\Omega$ its block on $\Omega$. For $x\ge0$ let
+$\gamma(x)=\Gamma(x+1)/\Gamma(x+\frac12)$.
+
+\textbf{(F1)} \cite[Lemmas 16 and 17]{P2}. After multiplication of the basis vectors by phases
+\begin{equation}\label{fac}C=\tfrac14D\,\Z_\Omega D,\qquad D^2=f(s)h(d),\qquad D^2\ge\tfrac4\pi(J+\tfrac12),\end{equation}
+where $f(s)=2\gamma(\frac{s-J}2)\gamma(\frac{s+J+1}2)$ and $h(d)=2\gamma(\frac{J+d}2)\gamma(\frac{J-d}2)$. Moreover $f(s-1)f(s)=(s-J)(s+J+1)$ and $h(d-1)h(d)=(J+d)(J+1-d)$. The function $\gamma$ is increasing, $\log\gamma$ is concave, $\gamma(0)=\pi^{-1/2}$ and $\gamma(x)\gamma(x-\frac12)=x$ for $x\ge\frac12$.
+
+\textbf{(F2)} \cite[Lemma 18]{P2}. The eigenvalues of $X$ are $2m$, $m=-j,-j+1,\dots,j$ with $j=\min(j_2,j_3)$. Those of $Y$ are $2m'$ with $|m'|\le\min(j_4,j_5)$ in steps of $1$.
+
+\textbf{(F3)} On $\Omega$ the numbers $s-J$ and $d+J$ are integers. Neighbours have different parity of $d+J$, so $\Omega$ splits into two halves,
+\begin{equation}\label{ST}S:\ d+J\text{ odd},\qquad T:\ d+J\text{ even},\end{equation}
+and $C$ maps functions on one half to functions on the other. Let $\Z_{TS}$ be the block of $\Z_\Omega$ from $S$ to $T$. If $CF=\lambda F$, $\lambda\ne0$, and $F=F_S+F_T$, then
+\begin{equation}\label{pair}CF_S=\lambda F_T,\qquad CF_T=\lambda F_S,\qquad\norm{F_S}=\norm{F_T},\end{equation}
+the last because $\lambda\norm{F_T}^2=\ip{F_T}{CF_S}=\ip{CF_T}{F_S}=\lambda\norm{F_S}^2$. Hence
+\begin{equation}\label{half}\norm{CF}\ge c\norm F\text{ for all $F$ on one half}\ \Longrightarrow\ |\lambda|\ge c\text{ for all non-zero eigenvalues $\lambda$ of }C .\end{equation}
+By \cite[(10)]{P2} every non-zero eigenvalue of $C$ satisfies
+\begin{equation}\label{sv}|\lambda|\ge\frac{J+\frac12}\pi\,\sigma,\qquad\sigma=\text{smallest non-zero singular value of }\Z_{TS} .\end{equation}
+We need two more facts on $\gamma$. Since $\gamma$ is increasing, $\gamma(x)\gamma(x-\frac12)=x$ and $\gamma(x+\frac12)\gamma(x)=x+\frac12$ give the first of (the left inequality for $x\ge\frac12$; for smaller $x$ it follows from the second, whose proof uses large $x$ only)
+\begin{equation}\label{gam}x\le\gamma(x)^2\le x+\tfrac12,\qquad\gamma(x)^2\ge x+\tfrac14 .\end{equation}
+For the second let $q(x)=\gamma(x)^2/(x+\frac14)$. As $\gamma(x+1)/\gamma(x)=(x+1)/(x+\frac12)$,
+\[\frac{q(x+1)}{q(x)}=\frac{(x+1)^2(x+\frac14)}{(x+\frac12)^2(x+\frac54)}=\frac{x^3+\frac94x^2+\frac32x+\frac14}{x^3+\frac94x^2+\frac32x+\frac5{16}}<1 ,\]
+and $q(x+n)\to1$ as $n\to\infty$ by the first part. So $q(x)>1$.
+
+\textbf{Conventions.} $\norm\cdot$ is the Euclidean norm of functions on $R$ or $\Omega$ and the operator norm of matrices. Functions on a subset of $R$ are extended by $0$. $c$ and $C_J$ denote positive constants that depend only on the quantities named in the context, in Sections \ref{far} to \ref{halfodd} on $J$; they may change from line to line. $A\asymp B$ means $cA\le B\le C_JA$. All eigenvalues in the proofs are those of $C$; for $Q$ they are doubled.
+
+\section{Permutations of the outer spins: proof of Theorem \ref{perm}}\label{permsec}
+$C$ does not change under the cyclic shift $(2,3,4,5)\to(3,4,5,2)$: the shift permutes the four triple products up to cyclic permutations of their factors. So it is enough to treat the exchange of $j_2$ and $j_3$, because this transposition and the $4$-cycle generate all permutations.
+
+Let $E$ be the exchange of the first two tensor factors, a unitary map from $V_{j_2}\otimes V_{j_3}\otimes V_{j_4}\otimes V_{j_5}$ to $V_{j_3}\otimes V_{j_2}\otimes V_{j_4}\otimes V_{j_5}$. Let $\tilde\J_2,\tilde\J_3$ be the spin operators of the first two factors of the second space, so that $E\J_2E^{-1}=\tilde\J_3$, $E\J_3E^{-1}=\tilde\J_2$. By \eqref{C}
+\[ECE^{-1}=-(\tilde\J_2\times\tilde\J_3)\cdot\M+\Lv\cdot(\J_4\times\J_5),\qquad\Lv=\tilde\J_2+\tilde\J_3 .\]
+Let $\Pi_l$ be the projection to total spin $l$ of the first two factors and $G=\sum_l(-1)^{l-a'}\Pi_l$. This is unitary and commutes with the total spin and with $\Lv$, $\J_4$, $\J_5$, so it commutes with the second term. With $\Nv=\tilde\J_2-\tilde\J_3$ we have $\tilde\J_2\times\tilde\J_3=-\frac i4[\Lv^2,\Nv]$ \cite[(3)]{P2}. Hence $\tilde\J_2\times\tilde\J_3$ has no elements
+between states of the same $l$, and being a vector operator it connects $l$ only with $l\pm1$. So conjugation with $G$ changes the sign of the first term. Together
+\[(GE)\,C\,(GE)^{-1}=(\tilde\J_2\times\tilde\J_3)\cdot\M+\Lv\cdot(\J_4\times\J_5),\]
+which is $C$ for the spins $(j_3,j_2,j_4,j_5)$. So the two operators are unitarily equivalent on every space of fixed total spin.\qed
+
+\textbf{Remark.} The exchange $E$ alone maps $C$ to a different operator, that of another cyclic order of the outer edges. There are six sign vectors in the class for a given common edge \cite[Section 6]{P2}, and only the shifts and the reversal of the cyclic order map one of them to itself or its negative. The theorem says that all six have the same spectrum up to a sign. So the spectrum depends only on $J$ and the set of outer spins with multiplicities. The matrix elements show this too: their squares \cite[Lemma 16]{P2}
+depend on $j_2,j_3$ only through $a$ and $a'^2$.
+
+From here on we may use any order of the outer spins and any way to split them into the pairs $\{j_2,j_3\}$ and $\{j_4,j_5\}$.
+
+\section{Integer common spin: Theorem \ref{expl} (i), (ii), (iii)}\label{intsec}
+Let $J$ be an integer. Then $j_2+j_3+j_4+j_5$ is one, so none, two or four of the outer spins are half-odd.
+
+\textbf{(i)} Exactly two outer spins are integers. By Theorem \ref{perm} we may assume that these are $j_2$ and $j_3$. This is case (a) of \cite[Theorem 4 (ii)]{P2}, where $|\lambda|\ge(2J+1)/\pi$ is proved.\qed
+
+For (ii) and (iii) let $j_2+j_3$ be an integer. Then $j_4+j_5$ is one too, and all $l$ and $k$ are integers. On $S$ the number $s=d+2k$ has the parity of $d$, so $s-J$ is odd. Hence $s\ge J+1$ and $|d|\le J-1$ on $S$, and every neighbour in $R$ of a node of $S$ satisfies the triangle inequalities and is in $T$. So
+\begin{equation}\label{closed}\Z F=\Z_{TS}F\qquad\text{for every function $F$ on }S .\end{equation}
+
+\textbf{The weights.} Let $p\le q$ be $j_2,j_3$ in increasing order, so $a'=q-p$. Let $u_m$, $m=-p,\dots,p$, be the orthonormal real eigenvectors of $X$, $Xu_m=2mu_m$. As $X$ is a Jacobi matrix with non-zero elements $x_l$, $u_m(a')\ne0$, and we choose $\beta_m:=u_m(a')>0$. The recursion $x_{l+1}u_m(l+1)=2mu_m(l)-x_lu_m(l-1)$ gives
+\begin{equation}\label{pol}u_m(l)=\beta_mp_l(m),\qquad p_l\text{ a real polynomial of degree $l-a'$ and parity }(-1)^{l-a'} .\end{equation}
+\begin{lemma}\label{weight} $\beta_m^2=\mathrm{const}\cdot W(m)$ with $\displaystyle W(m)=\frac{(q+m)!\,(q-m)!}{(p+m)!\,(p-m)!}=\prod_{i=p+1}^q(i^2-m^2)$.\end{lemma}
+\begin{proof} In the proof of \cite[Lemma 18]{P2} $X$ is realised, up to phases of the basis vectors, as the operator $J_{2z}-J_{3z}$ on the states of $V_p\otimes V_q$ with $L_z=0$, in the basis $|l,0\rangle$ of the total spin. The vector $|m,-m\rangle$ is an eigenvector with eigenvalue $2m$. So $\beta_m$ is the modulus of the component of $|a',0\rangle$ along $|m,-m\rangle$.
+Put $c_m=(-1)^{p-m}W(m)^{1/2}$. Then $c_{m+1}/c_m=-\bigl(\frac{(q+m+1)(p-m)}{(q-m)(p+m+1)}\bigr)^{1/2}$. The coefficient of $|m,-m\rangle$ in $\J_2\cdot\J_3\sum_mc_m|m,-m\rangle$ is $-m^2c_m$ plus half of
+\[\sqrt{(p-m)(p+m+1)(q-m)(q+m+1)}\,c_{m+1}+\sqrt{(p+m)(p-m+1)(q+m)(q-m+1)}\,c_{m-1},\]
+which is $-m^2c_m-\frac12[(p-m)(q+m+1)+(p+m)(q-m+1)]c_m=-p(q+1)c_m$. This is the value of $\J_2\cdot\J_3$ at total spin $q-p$, and at no other total spin. So $\sum_mc_m|m,-m\rangle$ is a multiple of $|a',0\rangle$.\end{proof}
+
+\begin{lemma}\label{mult} Let $0\le m_1\le p$ with $p-m_1$ an integer, and let $\Theta$ be the projection to the span of the $u_m$ with $|m|\le m_1$, acting on the variable $l$. If $F$ is a real function on $S$ with $F(a',k)=0$ for all $k$, then
+\[\norm{\Theta F}^2\le\pi\,\rho_1\,\norm{\Z_{TS}F}\,\norm F,\qquad\rho_1=\prod_{i=p+1}^q\Bigl(1-\frac{m_1^2}{i^2}\Bigr)^{-1/2} .\]
+\end{lemma}
+\begin{proof} Let $\hat F(m,k)=\sum_lu_m(l)F(l,k)$. Let $\theta_m=1$ for $|m|\le m_1$ and $0$ otherwise, $\xi_m=\theta_m/(2\beta_m)$, and
+\[\mathcal M_{mm'}=\theta_m\delta_{mm'}-\beta_m\xi_{m'}-\xi_m\beta_{m'},\qquad B_{mm'}=\frac{\mathcal M_{mm'}}{m-m'}\ (m\ne m'),\quad B_{mm}=0 .\]
+$\mathcal M$ is symmetric with zero diagonal, so $B$ is real and antisymmetric; it acts on the variable $l$ in the basis $u_m$. The matrices $1\otimes Y$ and $B\otimes1$ commute, one is symmetric and the other antisymmetric, so their product is antisymmetric and $\ip{(1\otimes Y)F}{(B\otimes1)F}=0$. Hence by \eqref{closed}
+\begin{align*}\ip{\Z_{TS}F}{(B\otimes1)F}=\ip{(X\otimes1)F}{(B\otimes1)F}&=\sum_k\sum_{m,m'}2m\,B_{mm'}\hat F(m,k)\hat F(m',k)\\&=\sum_k\sum_{m,m'}\mathcal M_{mm'}\hat F(m,k)\hat F(m',k),\end{align*}
+where the last step takes the mean with the same sum after the exchange of $m$ and $m'$. Since $\sum_m\beta_m\hat F(m,k)=F(a',k)=0$, the terms with $\beta\xi$ vanish and the sum is $\norm{\Theta F}^2$.
+
+It remains to bound $B$. The matrix $H=(\frac1{m-m'})_{m\ne m'}$ on numbers $m$ with step $1$ has norm at most $\pi$ (Hilbert's inequality): it is a finite section of the Toeplitz matrix with the symbol $i(\pi-t)$, $0<t<2\pi$, whose Fourier coefficients are $\frac1n$ for $n\ne0$ and $0$ for $n=0$. Now $B=-(A_0-A_0^{\mathsf T})$ with $A_0=\mathrm{diag}(\beta)H\,\mathrm{diag}(\xi)$, so
+$\norm B\le2\pi\max_m\beta_m\cdot\max_m\xi_m=\pi\max_m\beta_m/\min_{|m|\le m_1}\beta_m$. By Lemma \ref{weight} $\beta_m^2$ is a constant times $\prod(i^2-m^2)$, which decreases in $|m|$, so the last quotient is at most $\rho_1$.\end{proof}
+
+\textbf{Proof of (ii).} By Theorem \ref{perm} let $j_2=j_3$. Then $j_2+j_3$ is an integer, $a'=0$ and $\rho_1=1$ for $m_1=p=q$, with $\Theta=1$. A node $(0,k)$ has $k=J$ by the triangle inequalities, so $d=-J$ and the node is in $T$. So $F(0,k)=0$ for every $F$ on $S$, and Lemma \ref{mult} gives $\norm F^2\le\pi\norm{\Z_{TS}F}\norm F$. Hence $\sigma\ge\frac1\pi$, and \eqref{sv} gives $|\lambda|\ge(J+\frac12)/\pi^2$ for $C$.\qed
+
+Now let all four outer spins be in one class mod $1$, and use the pairs
+\begin{equation}\label{nested}\{j_2,j_3\}=\{r_2,r_3\},\qquad\{j_4,j_5\}=\{r_1,r_4\},\qquad a'=r_3-r_2,\quad b'=r_4-r_1 .\end{equation}
+\begin{lemma}[the kernel]\label{kernel} Let $\nu$ be the number of nodes of $S$ with $l=a'$. Then the kernel of $\Z_{TS}$ has dimension $\nu$, and all other singular values of $\Z_{TS}$ are at least $1/(\pi\rho+\frac12)$ with $\rho$ as in Theorem \ref{expl} (iii).\end{lemma}
+\begin{proof} \emph{Kernel vectors.} Let $v_m$, $|m|\le r_1$, be orthonormal real eigenvectors of $Y$, $Yv_m=2mv_m$, and $v_m(k)=\beta'_mq_k(m)$ with polynomials $q_k$ as in \eqref{pol} and $\beta_m'^2=\mathrm{const}\cdot W'(m)$, $W'(m)=\frac{(r_4+m)!(r_4-m)!}{(r_1+m)!(r_1-m)!}$. All $m$ here are in the class of the $m$ for $X$. Let $(a',k_0)$ be a node of $S$. Put
+\[\Phi(l,k)=\sum_{|m|\le r_1}p_l(m)\,v_{-m}(k_0)\,v_{-m}(k)\qquad\text{on }R .\]
+As $r_1\le r_2$, $p_l(m)$ is $u_m(l)/\beta_m$ for these $m$. So $(X\otimes1)\Phi$ multiplies the summand by $2m$ and $(1\otimes Y)\Phi$ by $-2m$, and $\Z\Phi=0$. We show that $\Phi$ vanishes outside $S$.
+
+First, $\sum_mm^iv_{-m}(k_0)v_{-m}(k)$ is the element $(k_0,k)$ of $(-\frac12Y)^i$, which is $0$ unless $|k-k_0|\le i$ and $k-k_0\equiv i$ mod $2$. So by \eqref{pol} $\Phi(l,k)=0$ unless $|k-k_0|\le l-a'$ and $k-k_0\equiv l-a'$ mod $2$. As $(a',k_0)\in S$, we have $a'+k_0\ge J+1$, $k_0-a'\le J-1$ and $a'+k_0+J$ is odd. So where $\Phi\ne0$: $l+k\ge a'+k_0\ge J+1$, $k-l\le k_0-a'\le J-1$, and $l+k+J$ is odd.
+
+Second, $W'(m)=W(m)A(m)$ for $|m|\le r_1$ with
+\[A(m)=\prod_{i=r_1+1}^{r_2}(i^2-m^2)\prod_{i=r_3+1}^{r_4}(i^2-m^2),\]
+and $A(m)=0$ for $r_1<|m|\le r_2$. So $\Phi(l,k)=\mathrm{const}\sum_{|m|\le r_2}W(m)\,p_l(m)\,A(m)q_{k_0}(-m)q_k(-m)$. The $p_l$ are orthogonal for the weight $W$ on $|m|\le r_2$, because $\sum_mu_m(l)u_m(l')=\delta_{ll'}$. The polynomial behind $p_l$ has the degree $2(r_2-r_1)+2(r_4-r_3)+(k_0-b')+(k-b')=k+k_0-2a'$. So $\Phi(l,k)=0$ if $l-a'>k+k_0-2a'$. Where $\Phi\ne0$, $l-k\le k_0-a'\le J-1$.
+Together $\Phi$ is supported on $S$, and $\Z_{TS}\Phi=0$ by \eqref{closed}.
+
+For $l=a'$ we have $p_{a'}=1$ and $\Phi(a',k)=\delta_{kk_0}$. So the $\nu$ functions $\Phi$ for the different $k_0$ are independent, and the kernel has dimension at least $\nu$.
+
+\emph{Lower bound.} Let $F$ be real on $S$ with $F(a',k)=0$ for all $k$, $\norm F=1$ and $\eta=\norm{\Z_{TS}F}=\norm{\Z F}$. Take $m_1=r_1$ in Lemma \ref{mult}; then $\rho_1=\rho$ and $\norm{\Theta F}^2\le\pi\rho\eta$. Let $\Pi_0$ be the projection to the kernel of $\Z$. By (F2) the eigenvalues of $\Z$ are the numbers $2(m+m')$, which are even integers here, so $\norm{F-\Pi_0F}\le\eta/2$. The components of $F$ along $u_m\otimes v_{m'}$ with $|m|>r_1$
+have $m+m'\ne0$, so $\norm{F-\Theta F}\le\norm{F-\Pi_0F}\le\eta/2$. Together $1\le\pi\rho\eta+\eta^2/4$. If $\eta\le2$, then $\eta^2/4\le\eta/2$, so $\eta\ge1/(\pi\rho+\frac12)$. If $\eta>2$ this is clear. The condition $F(a',\cdot)=0$ consists of $\nu$ linear equations. By the minimax principle at most $\nu$ singular values of $\Z_{TS}$, zeros included, are smaller than $1/(\pi\rho+\frac12)$. As at least $\nu$ of them are $0$, the lemma follows.\end{proof}
+\textbf{Proof of (iii).} The bound is Lemma \ref{kernel} with \eqref{sv}. For the estimate of $\rho$ note that $r_2\ge r_1$ and that the factors are larger than $1$. So
+\[\rho^2\le\prod_{n=1}^\infty\Bigl(1-\frac{r_1^2}{(r_1+n)^2}\Bigr)^{-1}=\prod_{n=1}^\infty\frac{(r_1+n)^2}{n(n+2r_1)}=\frac{\Gamma(2r_1+1)}{\Gamma(r_1+1)^2}=\frac{4^{r_1}\,\Gamma(r_1+\frac12)}{\sqrt\pi\,\Gamma(r_1+1)}\le4^{r_1} .\]
+In the last step we used that $\gamma(r_1)\ge\gamma(0)=\pi^{-1/2}$.\qed
+
+\section{Fixed common spin, spread at least $J$}\label{far}
+In this section $J$ is fixed and $w\ge J$. We show that the non-zero eigenvalues of $C$ are bounded away from $0$ by a constant that depends only on $J$. Take the pairs $\{j_2,j_3\}=\{r_3,r_4\}$ and $\{j_4,j_5\}=\{r_1,r_2\}$, and put
+\[A=a-b=w\ge J,\qquad B=a'-b' .\]
+Let $\Sigma$ be the set of the nodes with $J-d$ odd. This is one of the two halves. By \eqref{half} it is enough to show
+\begin{equation}\label{fargoal}\norm{CF}\ge c\,\norm F\quad\text{for all real $F$ on }\Sigma .\end{equation}
+Letters $K$ denote numbers $\ge1$ that depend only on $J$; they may change from line to line.
+
+\textbf{The equations.} Let $F$ live on $\Sigma$, $g=CF$ and $\psi=DF$. By \eqref{fac}, at every node $n=(l,k)$ with $J-d$ even
+\begin{equation}\label{five}\bigl[x_l\psi(l-1,k)+y_{k+1}\psi(l,k+1)\bigr]+\bigl[x_{l+1}\psi(l+1,k)+y_k\psi(l,k-1)\bigr]=\frac{4g(n)}{D(n)} .\end{equation}
+In the first bracket the nodes have the difference $d-1$, in the second $d+1$. Fix $d\in\{J,J-2,\dots\}$ with $d\ge-J+1$ and let $\delta=d-1$. Let $t_i=(l_i,k_i)=(l_0+i,k_0+i)$, $i=0,\dots,M$, be all nodes on the diagonal $l-k=\delta$. We call them \emph{chain} $d$ and write $\psi_i=\psi(t_i)$. Every node of $\Sigma$ is in one chain. At $n_i=(l_i+1,k_i)$ equation \eqref{five} reads
+\begin{equation}\label{chain}X_i\psi_i+Y_i\psi_{i+1}=R_i,\quad X_i=x_{l_i+1},\ Y_i=y_{k_i+1},\quad R_i=\frac{4g(n_i)}{D(n_i)}-O_i,\quad O_i=\text{second bracket at }n_i .\end{equation}
+
+\emph{Right end.} Since $A\ge J\ge d$, we have $k+\delta\le b-1+\delta<a-1$ for $k\le b-1$. So the chain ends because $k_M=b-1$, and $l_M+1=b+d-1\le a-1$. So all $n_0,\dots,n_M$ are nodes, and $Y_M=y_b=0$. We have $X_i>0$ for $0\le i\le M$.
+
+\emph{Left end.} The point $n_{-1}=(l_0,k_0-1)$ may be a node or not. If it is, \eqref{chain} holds for $i=-1$ with $\psi_{-1}=0$, $X_{-1}=x_{l_0}$, $Y_{-1}=y_{k_0}$.
+
+\textbf{The quotient.} For $0\le i\le M-1$ put $\kappa=k_i+1$ and $l=l_i+1=\kappa+\delta$. Then $l\ge a'+1$, $b'+1\le\kappa\le b-1$, and by \eqref{xy}
+\[\frac{X_i^2}{Y_i^2}=e^{\Psi_i}S_i,\qquad S_i=\frac{1-\frac1{4\kappa^2}}{1-\frac1{4l^2}},\qquad\Psi_i=\log\frac{a^2-l^2}{b^2-\kappa^2}+\log\frac{1-a'^2/l^2}{1-b'^2/\kappa^2} .\]
+Products of the numbers $1-\frac1{4m^2}$ over different $m$ in $m_0+\mathbb Z$, $m\ge m_0\ge1$, lie in $[\frac2\pi,1]$. So all products of numbers $S_i$ over different $i$ lie in $[\frac2\pi,\frac\pi2]$. The first logarithm is $\ge0$, because
+\[(a^2-l^2)-(b^2-\kappa^2)=A(a+b)-\delta(l+\kappa)\ge0 .\]
+This is clear for $\delta\le0$, and for $\delta>0$ we have $A\ge\delta+1$, $a+b=2b+A\ge2\kappa+\delta=l+\kappa$. As $B-\delta$ is an integer, exactly one of the following holds.
+
+\emph{(1) $B\le\delta$.} Then $\sum_i(-\Psi_i)_+\le K$. We have $a'\kappa-b'l=B\kappa-b'\delta$. If $B\le0$ or $\delta<0$, this is $\le0$: for $\delta<0$ it is at most $\delta(\kappa-b')$. Then the second logarithm is $\ge0$. If $0<B\le\delta$, then $B\kappa-b'\delta\le B(\kappa-b')\le B(l-a')$ and $l\ge\kappa$, so with $-\log u\le\frac1u-1$, if $a'\kappa>b'l$,
+\[(-\Psi_i)_+\le\frac{a'^2\kappa^2-b'^2l^2}{\kappa^2(l^2-a'^2)}\le\frac{B(a'\kappa+b'l)}{\kappa^2(l+a')}\le\frac B\kappa\Bigl(\frac{a'}{\kappa+a'}+\frac{b'}\kappa\Bigr) .\]
+The two functions of $\kappa$ are convex, so the sum over $\kappa=b'+1,b'+2,\dots$ is at most the integral from $b'+\frac12$, which is $B\log(1+\frac{a'}{b'+1/2})+\frac{Bb'}{b'+1/2}\le J(\log(2+2J)+1)$, since $a'\le b'+J$.
+
+\emph{(2) $B\ge d$, $l_0=a'$ and $n_{-1}$ is a node.} Then $X_{-1}=0$, and along the chain $\Psi_i$ changes its sign at most once, from $-$ to $+$. To see this, note that $\Psi_i$ has the sign of
+\[P=\kappa^2(a^2-l^2)(l^2-a'^2)-l^2(b^2-\kappa^2)(\kappa^2-b'^2)=\kappa^2l^2(\Delta_0+\kappa^2-l^2)-a^2a'^2\kappa^2+b^2b'^2l^2\]
+with $\Delta_0=a^2+a'^2-b^2-b'^2=A(a+b)+B(a'+b')$.
+
+If $\delta=0$, then $P=\kappa^2(\Delta_0\kappa^2+b^2b'^2-a^2a'^2)$ and $\Delta_0>0$. The claim is clear.
+
+If $\delta=-e<0$, then $B\ge1-e$, $A\ge J\ge e$, and $a+b\ge a'+b'$, so $\Delta_0>0$. With $\kappa=l+e$, $P$ is a polynomial in $l$ with the coefficients, from $l^5$ to $l^0$,
+\[2e,\quad\Delta_0+5e^2,\quad2e(\Delta_0+2e^2),\quad e^2(\Delta_0+e^2)+b^2b'^2-a^2a'^2,\quad-2ea^2a'^2,\quad-e^2a^2a'^2 .\]
+They change sign at most once. By Descartes' rule $P$ has at most one positive root, and $P>0$ beyond it.
+
+If $\delta>0$, then $B>0$, so $\Delta_0>0$, and $a'=b'+B>b'+\delta$. With $l=\kappa+\delta$ the coefficients of $P$ from $\kappa^5$ to $\kappa^0$ are
+\[-2\delta,\quad\Delta_0-5\delta^2,\quad2\delta(\Delta_0-2\delta^2),\quad\delta^2(\Delta_0-\delta^2)+b^2b'^2-a^2a'^2,\quad2\delta b^2b'^2,\quad\delta^2b^2b'^2 .\]
+If the second is $\ge0$, so is the third. So there are at most three changes of sign and at most three positive roots. The chain contains $t_0=(a',a'-\delta)$, so $a'<b+\delta$, and $b+\delta\le a-1$. Hence $P(\kappa=b)=b^2(a^2-l^2)(l^2-a'^2)>0$. If $b'>0$, then $P(0)>0$, $P(\kappa=b')=b'^2(a^2-l^2)(l^2-a'^2)<0$ since $l=b'+\delta<a'$, and $P\to-\infty$ for $\kappa\to\infty$.
+So there is exactly one root in each of the intervals $(0,b')$, $(b',b)$, $(b,\infty)$. If $b'=0$, then $P/\kappa^2$ is a cubic polynomial with the coefficients $-2\delta$, $\Delta_0-5\delta^2$, $2\delta(\Delta_0-2\delta^2)$ and the value $(a^2-\delta^2)(\delta^2-a'^2)-\delta^2b^2<0$ at $0$. It has at most two positive roots, is positive at $b$ and tends to $-\infty$. So there is exactly one root in $(0,b)$. In both cases $P$ changes from $-$ to $+$ once in $b'<\kappa<b$.
+
+\emph{(3) $B\ge d$ and not (2).} Then $\sum_i(-\Psi_i)_+\le K$ and $l_0+k_0\le J+1$. First, $k_0=b'$ is impossible, since it gives $l_0=b'+\delta=a'-B+\delta<a'$. So $(l_0-1,k_0-1)$ is not a node because $l_0=a'$ or because $l_0+k_0-2<J$. If $l_0=a'$, then $n_{-1}=(a',k_0-1)$ is in $R$ and has the difference $d$, and it is not a node, as (2) does not hold; so $a'+k_0-1<J$. In all cases $l_0+k_0\le J+1$, hence $a'\le J+1$.
+The numbers $l=l_i+1$ are different and in $a'+\{1,2,\dots\}$, so
+\[\sum_i(-\Psi_i)_+\le\sum_{m\ge1}-\log\Bigl(1-\frac{a'^2}{(a'+m)^2}\Bigr)=\log\frac{\Gamma(2a'+1)}{\Gamma(a'+1)^2}\le a'\log4 .\]
+
+\textbf{Used equations.} In the cases (1) and (3) use the equations $i=0,\dots,M$ and compute $\psi_M,\psi_{M-1},\dots,\psi_0$, dividing by $X_i$. In case (2) let $i^*$ be the first $i\in\{0,\dots,M-1\}$ with $\Psi_i\ge0$, and $i^*=M$ if there is none. The equations $-1,\dots,i^*-1$ give $\psi_0,\dots,\psi_{i^*}$ from the left, dividing by $Y_i$; this is possible since $n_{-1}\in R$, so $k_0-1\ge b'$. The equations $M,\dots,i^*$ give $\psi_M,\dots,\psi_{i^*}$
+from the right, dividing by $X_i$. If $i^*=0$ we do not use the equation $-1$, and if $i^*=M\ge1$ we do not use the equation $M$. If $M=0$ we use only one of the equations $Y_{-1}\psi_0=R_{-1}$, $X_0\psi_0=R_0$, the one with the larger coefficient. In all cases every $\psi_i$ is determined, and the equations $0,\dots,M-1$ are used.
+
+Let $q_i$ be the factor with which the known value is multiplied: $q_i=Y_i/X_i$ from the right, $q_i=X_i/Y_i$ from the left. For $i=M$ and $i=-1$ it is $0$. In the cases (1), (3) we have $q_i=(e^{\Psi_i}S_i)^{-1/2}$, in case (2) $q_i\le S_i^{\mp1/2}$. So in all cases
+\begin{equation}\label{prodq}\prod\max(q_i,1)\le K .\end{equation}
+Put $m_i=\max(X_i,Y_i)$ and $N_d=\sum|R_i|/m_i$ over the used $i$. If the chain is empty, $N_d=0$.
+
+\begin{lemma}\label{chainlem} $\displaystyle\sup_i|\psi_i|\le KN_d$ and $\displaystyle\sum_{i=0}^{M-1}\frac{|X_i-Y_i|}{m_i}\bigl(|\psi_i|+|\psi_{i+1}|\bigr)\le KN_d$.\end{lemma}
+\begin{proof} Consider the part solved from the right. Then $|\psi_i|\le q_i|\psi_{i+1}|+|R_i|/X_i$, and $X_i\ge m_i/K$ as $q_i\le K$. This and \eqref{prodq} give the first claim. Let $h_i=\prod_{j\ge i}\max(q_j,1)^{-1}\in[1/K,1]$. Then $h_iq_i=h_{i+1}\min(q_i,1)$, so $h_i|\psi_i|\le\min(q_i,1)h_{i+1}|\psi_{i+1}|+|R_i|/X_i$. Summation over $i$ gives
+\[\sum_i\bigl(1-\min(q_i,1)\bigr)h_{i+1}|\psi_{i+1}|\le\sum_i|R_i|/X_i\le KN_d .\]
+Also $\sum_i(q_i-1)_+|\psi_{i+1}|\le K\sup|\psi|$, because $1+\sum(q_i-1)_+\le\prod\max(q_i,1)$. As $|X_i-Y_i|/X_i=|1-q_i|$, the sum with $|\psi_{i+1}|$ is bounded as claimed. For the sum with $|\psi_i|$ insert $|\psi_i|\le K|\psi_{i+1}|+K|R_i|/m_i$ and $|X_i-Y_i|\le m_i$. The part solved from the left is the mirror image. The two parts together contain $i=0,\dots,M-1$.\end{proof}
+
+\textbf{From one chain to the next.} Let $n_i=(l,k)$ be a used node of chain $d$. If $d=J$, then $O_i=0$. Let $d\le J-2$. The nodes in $O_i=x_{l+1}\psi(l+1,k)+y_k\psi(l,k-1)$ belong to chain $d+2$. The point $(l+1,k)$ is a node, since $l+1\le b+d\le a-2$ and $d+1\le J$.
+
+If $(l,k-1)$ is a node too, then it and $(l+1,k)$ are consecutive nodes $t'_j,t'_{j+1}$ of chain $d+2$. Their own equation, at $(l+1,k-1)$, has the coefficients $X'=x_{l+1}$, $Y'=y_k$ and is used. With its right side $R'=X'\psi'_j+Y'\psi'_{j+1}$
+\begin{equation}\label{swap}O_i=X'\psi'_{j+1}+Y'\psi'_j=R'+(X'-Y')(\psi'_{j+1}-\psi'_j) .\end{equation}
+If $(l,k-1)$ is not a node, then $(l+1,k)=t'_0$ and $|O_i|\le x_{l+1}|\psi'_0|$. This happens for at most one $i$. We claim
+\begin{equation}\label{compare}\max(x_{l+1},y_k)\le K\max(x_l,y_{k+1})=Km_i\quad\text{at every used node }n_i=(l,k) .\end{equation}
+Given this, \eqref{swap} and Lemma \ref{chainlem} for chain $d+2$ yield $\sum|O_i|/m_i\le KN_{d+2}$ over the used $i$, hence $N_d\le\sum4|g(n_i)|/(D(n_i)m_i)+KN_{d+2}$. There are at most $J+1$ chains. So, with the sum over the used nodes of all chains,
+\begin{equation}\label{supfar}\sup_\Sigma|\psi|\le K\sum_n\frac{|g(n)|}{D(n)m(n)} .\end{equation}
+
+\emph{Proof of \eqref{compare}.} From \eqref{xy} we read off $x_{l+1}^2\le4x_l^2$ for $a'+1\le l\le a-1$, and
+\[\frac{y_k^2}{y_{k+1}^2}=\frac{(b-k)(b+k)}{(b-k-1)(b+k+1)}\cdot\frac{k^2-b'^2}{(k+1)^2-b'^2}\cdot\frac{2k+3}{2k-1}\le2\cdot1\cdot5\qquad(b'+1\le k\le b-2) .\]
+The same inequalities hold for the other pair. So \eqref{compare} is clear unless $l=a'$ or $k=b-1$ (for $k=b'$ we have $y_k=0$).
+
+Let $l=a'$. Then $i=-1$, and we are in case (2). If $M\ge1$, the equation $-1$ is used only if $i^*\ge1$, so $\Psi_0<0$ and $x_{a'+1}=X_0\le(\frac\pi2)^{1/2}Y_0=(\frac\pi2)^{1/2}y_{k+2}\le(2\pi)^{1/2}y_{k+1}$. If $M=0$, then the equation $-1$ is used only if $x_{a'+1}=X_0\le Y_{-1}=y_{k+1}$. The number $y_k$ is bounded by $10^{1/2}y_{k+1}$, because $k+1=k_0\le b-1$.
+
+Let $k=b-1$. Then $i=M$, and $l\ge a'+1$, so only $y_{b-1}$ has to be bounded. If $M\ge1$, then the equation $M-1$ is solved from the right, in case (2) because $i^*\le M-1$. So $y_{b-1}=Y_{M-1}\le KX_{M-1}=Kx_{l-1}\le K10^{1/2}x_l$. If $M=0$ and we are in case (2), then the equation $0$ is used only if $y_{b-1}=Y_{-1}\le X_0=x_l$. In the cases (1), (3) with $M=0$ note that $y_{b-1}^2=\frac{(b-1-b')(b-1+b')}{2b-3}\le2(b-1-b')$ since $b\ge2$, and that
+\begin{equation}\label{lowx}x_l^2=(l-a')(a-l)\frac{(a+l)(l+a')}{4l^2-1}\ge\tfrac12(l-a')(a-l)\qquad(a'<l<a) .\end{equation}
+Here $l=b-1+d\le a-1$. In case (1) $l-a'=b-1-b'+d-B\ge b-b'$, so $y_{b-1}^2\le4x_l^2$. In case (3) $b-1=k_0\le J+1$, so $y_{b-1}^2\le2(J+1)\le4(J+1)x_l^2$.
+
+\textbf{Conclusion.} We have $h(d)\ge c$ for $|d|\le J$ and $f(s)\ge2\gamma(\frac{s-J}2)^2\ge s-J+\frac12$ by \eqref{gam}. On chain $d$ we have $s(t_i)\ge J+2i$, $s(n_i)\ge J+2i+1$ for $i\ge0$ and $s(n_{-1})\ge J$. By \eqref{lowx} $X_i^2\ge\frac12(i+1)(M-i+1)$ for $i\ge0$, and in the same way $Y_{-1}^2\ge\frac12(k_0-b')(b-k_0)\ge\frac12(M+1)$. So for each chain
+\[\sum_{\text{used}}\frac1{D(n_i)^2m_i^2}\le K\Bigl(\frac1{M+1}+\sum_{i=0}^M\frac1{(i+1)^2(M-i+1)}\Bigr)\le\frac K{M+1}\]
+and $\sum_{i=0}^MD(t_i)^{-2}\le K(1+\log(M+1))$.
+All chains end at $k=b-1$. They start at $k_0=\max(b',a'-\delta,\lceil\cdot\rceil)$, where $\lceil\cdot\rceil$ is the smallest $k$ in $b'+\mathbb Z$ with $2k+\delta\ge J$. Each of the three numbers changes by at most $2J$ when $\delta$ varies. So the lengths of two non-empty chains differ by at most $2J$, and $\frac{1+\log(M'+1)}{M+1}\le K$ for any two of them. By \eqref{supfar} and the Cauchy--Schwarz inequality
+\[\norm F^2=\sum_\Sigma\frac{\psi^2}{D^2}\le K\Bigl(\sum_{\text{used}}\frac{|g|}{Dm}\Bigr)^2\sum_\Sigma\frac1{D^2}\le K\norm g^2\sum_{\text{used}}\frac1{D^2m^2}\sum_\Sigma\frac1{D^2}\le K\norm g^2 .\]
+This is \eqref{fargoal}. So Theorem \ref{fixed} is proved for $w\ge J$.\qed
+
+\section{Fixed common spin, spread at most $J-1$}\label{near}
+\subsection{Estimates along the levels}\label{levels}
+Let $J\ge1$ be fixed and $w\le J-1$. Then $r_4-r_1\le w\le J-1$, so all differences of the outer spins are at most $J-1$. Fix any splitting into two pairs. Put
+\[N=a,\qquad\Delta=b-a ;\qquad\text{then}\quad|\Delta|,\,a',\,b'\le J-1 .\]
+Constants depend on $J$ only. We assume $N\ge N_J$ with a sufficiently large $N_J$; for the finitely many other sets of spins the smallest non-zero $|\lambda|$ is a positive number. All levels below are then non-empty. We write $\log$ for $\log N$ where no argument is given.
+
+For $a'+1\le z\le a-1$ the factor $\frac{(a+z)(z^2-a'^2)}{4z^2-1}$ is between $cN$ and $C_JN$, because $z\ge a'+1$ and $a'\le J-1$. Hence, and in the same way for $y$,
+\begin{equation}\label{size}x_z^2\asymp N(a-z)\quad(a'<z<a),\qquad y_z^2\asymp N(b-z)\quad(b'<z<b) .\end{equation}
+Partial fractions give, for $z>\frac12$,
+\begin{equation}\label{partial}4x_z^2=a^2+a'^2-\tfrac14-z^2-\frac{\kappa_X}{z^2-\frac14},\qquad\kappa_X=(a^2-\tfrac14)(a'^2-\tfrac14),\end{equation}
+and the same for $4y_z^2$ with $b,b'$ and $\kappa_Y=(b^2-\frac14)(b'^2-\frac14)$. As $a^2-b^2=O(N)$ and $\kappa_X,\kappa_Y=O(N^2)$,
+\begin{equation}\label{diff}|x_z^2-y_{z-t}^2|\le C_J\Bigl(N+\frac{N^2}{z^2}\Bigr)\qquad(|t|\le J+1,\ z\ge1,\ z-t\ge1) .\end{equation}
+By \eqref{gam} $f(s)^2$ is between $(s-J)(s+J+1)$ and $(s-J+1)(s+J+2)$. So on $\Omega$
+\begin{equation}\label{Dsize}D^2\ge c(l+1),\qquad D^2=s\,h(d)\bigl(1+O(\tfrac1s)\bigr) .\end{equation}
+
+\textbf{Levels.} The nodes with $l-k=t$ form the level $t$. By \eqref{ST} the levels of $T$ are $-J,-J+2,\dots$ and those of $S$ are $-J+1,-J+3,\dots$. The top level of $S$ is $J-1$ for integer $J$ and $J$ for half-odd $J$. For half-odd $J$ the exchange of the two pairs, $d\to-d$, exchanges $S$ and $T$.
+
+Let $\psi$ be a function on $S$ and $\omega=\Z_{TS}\psi$. Write $\psi_t(l)=\psi(l,l-t)$, $\omega_t(l)=\omega(l,l-t)$, and let $\psi_t(l)=0$ if $(l,l-t)$ is not a node or $t$ is not a level of $S$. Put
+\begin{equation}\label{PQ}P_t(z-1)=x_z\psi_t(z)+y_{z-t}\psi_t(z-1),\qquad Q_t(z)=x_z\psi_t(z-1)+y_{z-t}\psi_t(z) .\end{equation}
+Then at every node $(l,l-e)$ of $T$
+\begin{equation}\label{lev}P_{e+1}(l)+Q_{e-1}(l)=\omega_e(l) .\end{equation}
+Let $l_0(t)\le l\le l_{\max}(t)$ be the nodes on level $t$. For $l_0+1\le z\le l_{\max}$ the numbers $x_z,y_{z-t}$ are positive, and
+\begin{equation}\label{PtoQ}Q_t(z)=\frac{y_{z-t}}{x_z}P_t(z-1)+\frac{x_z^2-y_{z-t}^2}{x_z}\psi_t(z-1) .\end{equation}
+Put $g=t+\Delta$; this is an integer, and $b-k=a-l+g$ on level $t$. So $l_{\max}=a-1$ for $g\ge0$ and $l_{\max}=a-1+g$ for $g<0$. Since $a-z\ge1$ and $a-z+g\ge1$ for these $z$ and $g$ is bounded, $x_z\asymp y_{z-t}$ by \eqref{size}. The quotient $\theta_z=x_z/y_{z-t}$ satisfies
+\[\theta_z^2=\frac{a-z}{a-z+g}\cdot\frac{a+z}{b+z-t}\cdot q_z,\qquad q_z=\frac{(z^2-a'^2)((z-t)^2-\frac14)}{(z^2-\frac14)((z-t)^2-b'^2)} .\]
+Here $q_z=1+O(z^{-2})$, and $q_z$ is bounded above and below, as $z\ge a'+1$ and $z-t\ge b'+1$. The middle factor is $1+O(\frac1N)$, and there are at most $N$ factors. For $g>0$ the product of the first factors over $z_1\le z\le z_2$ is $\prod_{i=0}^{g-1}(a-z_2+i)/\prod_{i=1}^{g}(a-z_1+i)$, and for $g<0$ it is $\prod_{i=0}^{|g|-1}(a-z_1-i)/\prod_{i=1}^{|g|}(a-z_2-i)$, with positive factors. So for $l_0+1\le z_1\le z_2\le l_{\max}$
+\begin{equation}\label{prods}\prod_{z=z_1}^{z_2}\theta_z\asymp\Bigl(\frac{a-z_2}{a-z_1}\Bigr)^{g/2} .\end{equation}
+
+We call a level $t$ of $S$ \emph{free} if $g\le0$ and $(l_0(t)-1,\,l_0(t)-t)$ is not a node of $T$. Choose for each free level a node with $l=z^*_t\le\frac34N$. For a function $\psi$ on $S$ put $\mu_l=(N(a-l))^{1/2}$ and
+\[\epsilon=\sum_{(l,k)\in T}\frac{|\omega(l,k)|}{\mu_l},\qquad\zeta=\max_{t\text{ free}}|\psi_t(z^*_t)|\quad(0\text{ if no level is free}) .\]
+\begin{lemma}\label{sup} $\sup_S|\psi|\le C_J\,(\log N)^J(\epsilon+\zeta)$.\end{lemma}
+\begin{proof} Let $A_t=\sum|P_t(l)|/\mu_l$ over the nodes of $T$ on level $t-1$. We first show
+\begin{equation}\label{onelevel}\sup|\psi_t|\le C_J(A_t+\zeta),\qquad\text{and without $\zeta$ if $t$ is not free.}\end{equation}
+
+\emph{$g\ge1$.} For $l_0\le j\le a-1$ the point $(j,j+1-t)$ is a node of $T$: $j+1-t\le a-t\le b-1$, the sum is at least $J+1$, and $-J\le t-1\le J$. Starting with $P_t(a-1)=y_{a-t}\psi_t(a-1)$ and going down we get
+\[\psi_t(z)=\sum_{j=z}^{a-1}(-1)^{j-z}\theta_{z+1}\cdots\theta_j\,\frac{P_t(j)}{y_{j+1-t}} .\]
+The products are bounded by \eqref{prods} since $g>0$, and $y_{j+1-t}^2\asymp N(a-j+g-1)\asymp\mu_j^2$.
+
+\emph{$g\le0$, not free.} Then $P_t(l_0-1)=x_{l_0}\psi_t(l_0)$ at a node of $T$, and $x_{l_0}\asymp\mu_{l_0-1}$. Going up, $\psi_t(z)=P_t(z-1)/x_z-\theta_z^{-1}\psi_t(z-1)$. The products of the $\theta_z^{-1}$ are bounded by \eqref{prods} since $g\le0$, and $x_z\asymp\mu_{z-1}$. The points $(z-1,z-t)$, $l_0<z\le l_{\max}$, are nodes of $T$.
+
+\emph{$g\le0$, free.} From $z^*_t$ upward the same argument applies, with the start $|\psi_t(z^*_t)|\le\zeta$. Downward $\psi_t(z-1)=P_t(z-1)/y_{z-t}-\theta_z\psi_t(z)$ for $z\le z^*_t\le\frac34N$, where all products are $\asymp1$ by \eqref{prods}. This proves \eqref{onelevel}.
+
+\emph{Next level.} By \eqref{lev} $P_{t+2}=\omega_{t+1}-Q_t$ on the nodes of $T$ of level $t+1$. For $l_0+1\le z\le l_{\max}$, by \eqref{PtoQ}, \eqref{size} and \eqref{diff},
+\[\frac{|Q_t(z)|}{\mu_z}\le C_J\frac{|P_t(z-1)|}{\mu_{z-1}}+C_J\Bigl(\frac1{a-z}+\frac N{z^2(a-z)}\Bigr)\sup|\psi_t| .\]
+At the two other possible points $z=l_0$ and $z=l_{\max}+1\le a-1$ only one term of $Q_t$ is non-zero, and $|Q_t(z)|/\mu_z\le C_J\sup|\psi_t|$. As $\sum_z(\frac1{a-z}+\frac N{z^2(a-z)})\le C_J\log N$, we get $A_{t+2}\le\epsilon+C_JA_t+C_J\log N\,\sup|\psi_t|$. For the lowest level $P_{-J+1}=\omega_{-J}$, since $-J-1$ is not a level. So $A_{-J+1}\le\epsilon$. There are at most $J+\frac12$ levels, so at most $J-\frac12$ steps, and \eqref{onelevel} gives the lemma.\end{proof}
+
+\begin{lemma}\label{l2} Let $F$ live on $S$ and $CF=\beta F'$ with a function $F'$ on $T$, $\norm{F'}=1$. Then for $\psi=DF$
+\[\epsilon\le C_J|\beta|\frac{(\log N)^{1/2}}N,\qquad\norm F\le C_J(\log N)^{1/2}\sup|\psi| .\]
+\end{lemma}
+\begin{proof} By \eqref{fac} $\omega=4\beta F'/D$. By \eqref{Dsize}, as there are at most $2J+1$ nodes for each $l$,
+\[\sum_T\frac1{D^2\mu_l^2}\le C_J\sum_l\frac1{(l+1)N(a-l)}\le C_J\frac{\log N}{N^2} ,\qquad\sum_S\frac1{D^2}\le C_J\log N .\]
+The Cauchy--Schwarz inequality gives the first claim, and $\norm F^2=\sum\psi^2/D^2$ the second.\end{proof}
+
+\subsection{Integer $J$, one class mod $1$}\label{nearint}
+Let $J$ be an integer and let the outer spins be in one class mod $1$. Use the pairs \eqref{nested}, so $a'=r_3-r_2$, $b'=r_4-r_1$ and $a'+b'=w\le J-1$. We have $b'-a'\ge0$ and $\Delta=r_1+r_4-r_2-r_3=(b'-a')-2(r_2-r_1)\le b'-a'$. On $S$ we have $s\ge J+1$ (Section \ref{intsec}).
+
+\emph{$S$ has exactly $a'$ free levels.} If $l_0(t)>a'$, then $(l_0-1,l_0-t)$ is a node of $T$: it is in $R$, its level $t-1$ is at least $-J$, and its sum is at least $J$. So a free level has $l_0(t)=a'$. The point $(a',a'-t)$ is a node of $S$ if and only if $a'-t\ge b'$ and $2a'-t\ge J+1$. As $a'+b'\le J-1$, the second condition implies the first, and by parity it says $t\le2a'-J-1$. Then $t\le a'-b'-2\le-\Delta-2$, so $g<0$, and the level is free. So the free levels are
+$t=-J+1,-J+3,\dots,2a'-J-1$. Their number is $a'$.
+
+These levels are also the nodes of $S$ with $l=a'$. By Lemma \ref{kernel} the kernel $\mathcal K$ of $C$ on functions on $S$, which is $D^{-1}\ker\Z_{TS}$, has dimension $a'$.
+
+Let now $\lambda\ne0$ be an eigenvalue of $C$ and $F_S,F_T$ as in \eqref{pair} with norm $1$. $F_S$ is orthogonal to $\mathcal K$, since $\lambda\ip{F_S}G=\ip{CF_T}G=\ip{F_T}{CG}=0$ for $G\in\mathcal K$. So $\mathcal K+\mathbb RF_S$ has dimension $a'+1$, and it contains $F=G+\alpha F_S\ne0$, $G\in\mathcal K$, such that $\psi=DF$ vanishes at the $a'$ points $z^*_t$. Then $\zeta=0$ and $CF=\alpha\lambda F_T$. If $\alpha=0$, Lemma \ref{sup} gives $F=0$, a contradiction. By Lemmas \ref{sup} and \ref{l2}
+\[|\alpha|\le\norm F\le C_J(\log N)^{1/2}(\log N)^J\epsilon\le C_J(\log N)^{J+1}\frac{|\alpha\lambda|}N,\qquad\text{so}\quad|\lambda|\ge\frac{cN}{(\log N)^{J+1}} .\]
+As $N\asymp r_1$, this proves both statements of Theorem \ref{fixed} for integer $J$, $w\le J-1$ and outer spins in one class mod $1$.
+
+\section{A second operator that commutes with $C$}\label{commsec}
+Let $\sm=(\sigma_1,\sigma_2,\sigma_3)$ be the Pauli matrices on an auxiliary space $\mathbb C^2$, and for each outer spin
+\[L_a(z)=z+\J_a\cdot\sm=\begin{pmatrix}z+J_{az}&J_a^-\\J_a^+&z-J_{az}\end{pmatrix}.\]
+\begin{lemma}\label{comm} Let $c_0=2\bigl[(\J_2\cdot\J_3)(\J_4\cdot\J_5)-(\J_2\cdot\J_4)(\J_3\cdot\J_5)+(\J_2\cdot\J_5)(\J_3\cdot\J_4)\bigr]$. Then $[c_0,C]=0$, and $c_0=2(\J_2\cdot\J_3)(\J_4\cdot\J_5)-2(\J_2\times\J_3)\cdot(\J_4\times\J_5)$.\end{lemma}
+\begin{proof} This is the transfer matrix of a spin chain with four sites. Take two auxiliary spaces with Pauli matrices $\sm^1,\sm^2$, let $\mathsf P=\frac12(1+\sm^1\cdot\sm^2)$ be their exchange and $L^1,L^2$ the operator $L_a$ in the first and in the second space. We claim
+\begin{equation}\label{rll}(z-z'+\mathsf P)L^1(z)L^2(z')=L^2(z')L^1(z)(z-z'+\mathsf P) .\end{equation}
+Put $A_i=\J_a\cdot\sm^i$. Then $[L^1(z),L^2(z')]=[A_1,A_2]=i\J_a\cdot(\sm^1\times\sm^2)$ and
+\[\mathsf PL^1(z)L^2(z')-L^2(z')L^1(z)\mathsf P=\bigl(L^2(z)L^1(z')-L^2(z')L^1(z)\bigr)\mathsf P=(z-z')(A_1-A_2)\mathsf P .\]
+From $\sigma_i\sigma_j=\delta_{ij}+i\sum_k\epsilon_{ijk}\sigma_k$ we get $(\sm^1-\sm^2)(\sm^1\cdot\sm^2)=\sm^2-\sm^1-2i\,\sm^1\times\sm^2$, so $(A_1-A_2)\mathsf P=-i\J_a\cdot(\sm^1\times\sm^2)$. This proves \eqref{rll}. The entries of the $L_a$ with different $a$ commute, so \eqref{rll} holds for the product $\mathsf T(z)=L_2(z)L_3(z)L_4(z)L_5(z)$ in place of $L_a$. For $(z-z')^2\ne1$ the matrix $z-z'+\mathsf P$ is invertible, and the trace over both auxiliary spaces gives $[\operatorname{tr}\mathsf T(z),\operatorname{tr}\mathsf T(z')]=0$.
+With $\operatorname{tr}\sigma_i\sigma_j=2\delta_{ij}$, $\operatorname{tr}\sigma_i\sigma_j\sigma_k=2i\epsilon_{ijk}$ and $\operatorname{tr}\sigma_i\sigma_j\sigma_k\sigma_l=2(\delta_{ij}\delta_{kl}-\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})$
+\[\operatorname{tr}\mathsf T(z)=2z^4+2z^2\sum_{a<b}\J_a\cdot\J_b+2iz\,C+c_0 .\]
+So $c_0$ commutes with $C$. The second form of $c_0$ is the identity $(\J_2\times\J_3)\cdot(\J_4\times\J_5)=(\J_2\cdot\J_4)(\J_3\cdot\J_5)-(\J_2\cdot\J_5)(\J_3\cdot\J_4)$.\end{proof}
+
+\begin{lemma}\label{c0el} In the basis in which $C$ has the form \eqref{fac}, $c_0$ is real and symmetric. With $g_1=j_2(j_2+1)+j_3(j_3+1)$ and $g_2=j_4(j_4+1)+j_5(j_5+1)$ its elements are
+\begin{align*}
+(l,k)\text{ diagonal}:&\quad\tfrac12\,(l(l+1)-g_1)(k(k+1)-g_2),\\
+(l-1,k-1)\text{ and }(l,k):&\quad-\tfrac14\,x_ly_k\,\bigl[(s+J+1)(s+J)(s-J)(s-J-1)\bigr]^{1/2},\\
+(l-1,k)\text{ and }(l,k-1):&\quad+\tfrac14\,x_ly_k\,\bigl[(J+d)(J+d+1)(J-d)(J-d+1)\bigr]^{1/2},
+\end{align*}
+with $s=l+k$, $d=l-k$, and $0$ otherwise.\end{lemma}
+\begin{proof} The diagonal comes from $2(\J_2\cdot\J_3)(\J_4\cdot\J_5)$. Let $\Nv=\J_2-\J_3$ and $\Nv'=\J_4-\J_5$. By $\J_2\times\J_3=-\frac i4[\Lv^2,\Nv]$ the second part of $c_0$ is $\frac18[\Lv^2,[\M^2,\Nv\cdot\Nv']]$. The double commutator removes the elements in which $l$ or $k$ does not change. It multiplies the element between $(l-1,k-1)$ and $(l,k)$ by $4lk$ and the one between $(l-1,k)$ and $(l,k-1)$ by $-4lk$. By \cite[(7.1.6)]{Ed}
+\[\langle l',k'|\Nv\cdot\Nv'|l,k\rangle=(-1)^{l+k'+J}\left\{{J\atop1}{k'\atop l}{l'\atop k}\right\}\langle l'\|\Nv\|l\rangle\langle k'\|\Nv'\|k\rangle,\]
+and in the phases of \cite{Ed} we may take $\langle l-1\|\Nv\|l\rangle=-\langle l\|\Nv\|l-1\rangle=((4l^2-1)x_l^2/l)^{1/2}$ \cite[Section 6]{P2}, and the same for $\Nv'$ with $y_k$. With $S_0=J+k+l$, Table 5 of \cite{Ed} gives
+\begin{align*}
+\left\{{J\atop1}{k-1\atop l}{l-1\atop k}\right\}&=(-1)^{S_0}\left[\frac{S_0(S_0+1)(S_0-2J-1)(S_0-2J)}{(2k-1)2k(2k+1)(2l-1)2l(2l+1)}\right]^{1/2},\\
+\left\{{J\atop1}{k\atop l}{l-1\atop k-1}\right\}&=(-1)^{S_0-1}\left[\frac{(J+d)(J+d+1)(J-d)(J-d+1)}{(2k-1)2k(2k+1)(2l-1)2l(2l+1)}\right]^{1/2}.
+\end{align*}
+The moduli follow. \emph{Signs.} In the phases of \cite{Ed} the element of $\Nv\cdot\Nv'$ of the first kind has the sign $(-1)^{l+k-1+J}(-1)^{S_0}=-1$, so that of $c_0$ is negative. For the second kind the sign for $\Nv\cdot\Nv'$ is $(-1)^{l+k+J}(-1)^{S_0-1}\cdot(-1)=+1$, so that of $c_0$ is negative too. By the same formula, with $\M$, $\Lv$ in place of $\Nv'$, $\Nv$, the elements of $C$ are $+i|\cdot|$ from $(l,k)$ to $(l-1,k)$ and $-i|\cdot|$ from $(l,k)$ to $(l,k-1)$.
+Multiplication of $|l,k\rangle$ by $(-i)^{l-a'}i^{k-b'}$ makes all elements of $C$ non-negative. It does not change the elements of $c_0$ of the first kind and reverses the sign of the second.\end{proof}
+
+The hops of $c_0$ change $d$ by $0$ or $\pm2$, so $c_0$ maps functions on $S$ to functions on $S$ and the same for $T$. As $c_0$ and $C$ are commuting real symmetric matrices, every non-zero eigenvalue $\lambda$ of $C$ has a real joint eigenvector $F=F_S+F_T$, and with \eqref{pair}
+\begin{equation}\label{joint}CF_S=\lambda F_T,\quad CF_T=\lambda F_S,\quad c_0F_S=EF_S,\quad c_0F_T=EF_T,\quad\norm{F_S}=\norm{F_T}=1 ,\end{equation}
+with the same number $E$. Then $F_S-F_T$ is a joint eigenvector for $E$ and $-\lambda$.
+
+\section{Half-odd $J$, spread at most $J-1$}\label{halfodd}
+Let $J\ge\frac32$ be half-odd and $w\le J-1$. We prove $|\lambda|\ge c_JN/(\log N)^{2J+3}$. With this Theorem \ref{fixed} is complete.
+
+Suppose it is false. As there are only finitely many sets of spins with bounded $N$, there are then sets of spins with $N\to\infty$ and eigenvalues $0<|\lambda|\le N/(\log N)^{2J+3}$ of $C$. Fix a splitting into pairs. As $\Delta,a',b'$ take finitely many values, we may assume that they are constant along the sequence. Take $F_S,F_T$ and $E$ from \eqref{joint}, $\psi_S=DF_S$, $\psi_T=DF_T$. Section \ref{levels} applies to $F_S$, and after exchange of the two pairs to $F_T$.
+Let $\mathcal K_N$ be the integer part of $\log N$. The \emph{window} is the set of nodes with $2\mathcal K_N\le l\le N/\mathcal K_N$. Let $m_S$ be the maximum of $|\psi_S|$ in the window and $m_T$ that of $|\psi_T|$.
+
+\subsection{The eigenvectors are almost constant in the window}
+By Lemma \ref{l2} $\epsilon\le C_J(\log N)^{-2J-5/2}$ and $\sup|\psi_S|\ge c(\log N)^{-1/2}$. Lemma \ref{sup} with all $z^*_t$ in the window gives $\sup|\psi_S|\le C_J(\log N)^J(\epsilon+m_S)$. Hence
+\begin{equation}\label{mS}m_S\ge c(\log N)^{-J-\frac12},\qquad\epsilon/m_S\to0 .\end{equation}
+Write $\psi=\psi_S$, $\omega=\Z_{TS}\psi$. For $l\le\frac N2$ all $x_z,y_z,\mu_z$ that occur are $\asymp N$.
+
+\emph{Below the window.} We claim $|\psi|\le C_J(m_S+\epsilon)$ for $\mathcal K_N\le l\le2\mathcal K_N$. For the lowest level $t=-J+1$ we have $P_t=\omega_{t-1}$, and we solve $\psi_t(z-1)=P_t(z-1)/y_{z-t}-\theta_z\psi_t(z)$ downward from the window to $l\ge\mathcal K_N-J-1$. The products of the $\theta_z$ are $\asymp1$ by \eqref{prods}, and $\sum|P_t|/N\le C_J\epsilon$. This gives the bound there.
+If it holds on level $t$ for $l\ge l'$, then by \eqref{lev}, \eqref{PtoQ} and \eqref{diff}
+\begin{equation}\label{Pstep}\frac{|P_{t+2}(z)|}N\le\frac{|\omega_{t+1}(z)|}N+C_J\frac{|P_t(z-1)|}N+C_J\Bigl(\frac1N+\frac1{z^2}\Bigr)|\psi_t(z-1)| .\end{equation}
+The sum over $l'+1\le z\le2\mathcal K_N$ is at most $C_J(\epsilon+m_S)$, and the first step can be repeated on level $t+2$ for $l\ge l'+1$. There are at most $J+\frac12$ levels, so the claim holds for all of them when $l\ge\mathcal K_N$.
+
+\emph{In the window.} Put $\psi=(-1)^{k-b'}\tilde\psi$. On a level $k$ changes with $l$, so \eqref{PQ} gives
+\[\tilde\psi_t(z)-\tilde\psi_t(z-1)=\pm\frac{P_t(z-1)}{x_z}+\frac{y_{z-t}-x_z}{x_z}\,\tilde\psi_t(z-1),\]
+and $|y_{z-t}-x_z|/x_z\le C_J(\frac1N+\frac1{z^2})$ by \eqref{diff}. Applying \eqref{Pstep} repeatedly down to the lowest level, we bound $|P_t(z-1)|/N$ by $C_J$ times the sum of the $|\omega|/N$ at the nodes with $z-J-2\le l\le z-1$ and of $(\frac1N+\frac1{z^2})\max|\psi|$ over the same range. We sum over all $z$ in the window. Since $\sum z^{-2}\le C/\mathcal K_N$ and the window has at most $N/\mathcal K_N$ values of $l$,
+\begin{equation}\label{const}\tilde\psi_t(l)=v_t+O\Bigl(\frac{m_S}{\mathcal K_N}+\epsilon\Bigr)\quad\text{in the window, with numbers $v_t$, }\max_t|v_t|\asymp m_S .\end{equation}
+By \eqref{Dsize} $D^2=s\,h(d)(1+O(1/\mathcal K_N))$ in the window. So with $w_S(d)=v_dh(d)^{-1/2}$ for the levels $d$ of $S$
+\begin{equation}\label{FS}F_S(l,k)=(-1)^{k-b'}s^{-1/2}\bigl(w_S(d)+\eta_S\bigr),\qquad\sup|\eta_S|/|w_S|\to0,\qquad|w_S|\asymp m_S .\end{equation}
+For $F_T$ we get the same with $(-1)^{l-a'}$, and on $T$ this is $(-1)^{k-b'}$ up to one common sign, because $d=l-k$ is constant mod $2$ on $T$. (The window for $k$ in place of $l$ differs by $O(1)$; we take the intersection.) So $F_T$ has the form \eqref{FS} with a vector $w_T$, $|w_T|\asymp m_T\ge c(\log N)^{-J-\frac12}$.
+
+We regard $w_S$ and $w_T$ as vectors in $\mathbb C^{2J+1}$ with the basis $|d\rangle$, $d=-J,\dots,J$, on which $\Kt_x,\Kt_y,\Kt_z$ act as the spin $J$ representation with $\Kt_z|d\rangle=d|d\rangle$. Let $\mathcal V_S$ and $\mathcal V_T$ be the spans of the $|d\rangle$ with $d$ in the levels of $S$ and of $T$. Along a subsequence the unit vectors $w_S/|w_S|$ and $w_T/|w_T|$ converge to $W_S\in\mathcal V_S$ and $W_T\in\mathcal V_T$.
+
+\subsection{The flux through the window}
+Let $s_0$ be a number near $2\sqrt N$ such that the nodes of $S$ have $s\equiv s_0$ mod $2$. Take the sum of $F_T\cdot(CF_S)$ over the nodes of $T$ with $s>s_0$ minus the sum of $F_S\cdot(CF_T)$ over the nodes of $S$ with $s>s_0$. By \eqref{joint} this is $\lambda$ times the difference of two partial sums of $\norm{F_T}^2$ and $\norm{F_S}^2$, so its modulus is at most $|\lambda|$. On the other hand the hops between two nodes with $s>s_0$ cancel. What remains are the hops from nodes $(l,k)\in S$ with $s=s_0$ to nodes in $T$ with $s=s_0+1$. By \eqref{fac} their elements are, with $d=l-k$,
+\begin{align*}
+\text{to }(l+1,k):&\quad\tfrac14x_{l+1}\bigl[(s_0+J+2)(s_0+1-J)(J-d)(J+d+1)\bigr]^{1/2},\\
+\text{to }(l,k+1):&\quad\tfrac14y_{k+1}\bigl[(s_0+J+2)(s_0+1-J)(J+d)(J-d+1)\bigr]^{1/2}.
+\end{align*}
+By \eqref{partial} $x_{l+1}$ and $y_{k+1}$ are $\frac a2(1+o(1))$. The square roots with $J$ and $d$ are the elements of $\Kt_+$ from $|d\rangle$ to $|d+1\rangle$ and of $\Kt_-$ from $|d\rangle$ to $|d-1\rangle$. In a hop to $(l+1,k)$ the sign $(-1)^{k-b'}$ in \eqref{FS} does not change, in the other it does. So the remaining sum is
+\[\pm\frac a8\Bigl[\ip{w_T}{(\Kt_+-\Kt_-)w_S}+o(1)|w_S||w_T|\Bigr],\qquad\Kt_+-\Kt_-=2i\Kt_y .\]
+Its modulus is at most $|\lambda|$, and $\frac{|\lambda|}{N|w_S||w_T|}\le C_J(\log N)^{-2J-3+2J+1}\to0$. Hence
+\begin{equation}\label{flux}\ip{W_T}{\Kt_yW_S}=0 .\end{equation}
+
+\subsection{The second operator in the window}
+\begin{lemma}\label{cont} Let $\chi_0\ge0$ be a smooth function on $\mathbb R$ with support in $[-1,1]$, $\chi_0\ne0$, $\Lambda=\frac18\log N$ and $\chi(s)=\chi_0\bigl(\frac1\Lambda\log\frac s{2\sqrt N}\bigr)$. Let $u$ be a vector in $\mathcal V_S$ or in $\mathcal V_T$ and
+\[G(l,k)=(-1)^{k-b'}s^{-1/2}\chi(s)\,u_d\]
+on the nodes of $S$ or of $T$. Then, with $M_0=\Kt_y^2-J(J+1)+1-a'^2-b'^2$,
+\[(c_0G)(l,k)=(-1)^{k-b'}s^{-1/2}\frac{a^2}4\Bigl[\frac{2g_1g_2}{a^2}\chi(s)u_d+\chi(s)(M_0u)_d+O\bigl(\Lambda^{-2}|u|\bigr)\Bigr],\]
+and the left side is $0$ unless $s$ has a distance at most $2$ from the support of $\chi$.\end{lemma}
+\begin{proof} On the support of $\chi$ we have $cN^{3/8}\le s\le CN^{5/8}$. Put $\tau=\frac{s+1}2$, so that $l+\frac12=\tau+\frac d2$, $k+\frac12=\tau-\frac d2$. Put $g=\frac12(g_1+g_2)$ and $\iota=J(J+1)$. From $a^2+a'^2=2g_1+1$, $b^2+b'^2=2g_2+1$ we have $g=\frac14(a^2+a'^2+b^2+b'^2)-\frac12=\frac{a^2}2+O(a)$ and $g_1-g_2=O(a)$. We use Lemma \ref{c0el} and compute each term up to
+\begin{equation}\label{err}O(\tau^2+a\tau+a^2/\tau),\quad\text{which is $O(a^2N^{-3/8})$ here.}\end{equation}
+
+\emph{Diagonal.} $l(l+1)k(k+1)=\bigl((\tau+\frac d2)^2-\frac14\bigr)\bigl((\tau-\frac d2)^2-\frac14\bigr)=\tau^4+O(\tau^2)$ and $g_2l(l+1)+g_1k(k+1)=g(2\tau^2+\frac{d^2}2-\frac12)+O(a\tau)$. So the diagonal element is
+\[\tfrac12g_1g_2-g\tau^2-\tfrac14gd^2+\tfrac14g+\tfrac12\tau^4 .\]
+
+\emph{Hop between $(l-1,k-1)$ and $(l,k)$.} Let $\varsigma=\frac s2=\tau-\frac12$ be the middle, $l=\varsigma+\frac d2$, $k=\varsigma-\frac d2$. The square root in Lemma \ref{c0el} is $[(s^2-\iota)^2-s^2]^{1/2}=4\varsigma^2-\iota-\frac12+O(\varsigma^{-2})$. By \eqref{partial} the sum $U+V$ and the difference $U-V$ of $U=4x_l^2$ and $V=4y_k^2$ are
+\[U+V=4g+\tfrac32-2\varsigma^2-\tfrac{d^2}2-\frac{a^2(a'^2+b'^2-\frac12)}{\varsigma^2}+O\Bigl(\frac{a^2}{\varsigma^3}+\frac a{\varsigma^2}\Bigr),\qquad U-V=O\Bigl(a+\varsigma+\frac{a^2}{\varsigma^2}\Bigr) .\]
+From $x_ly_k=\frac14(UV)^{1/2}=\frac14\bigl[\frac12(U+V)+O(\frac{(U-V)^2}{U+V})\bigr]$ and $U+V\asymp a^2$ we get that $\frac14x_ly_k$ times the square root is $H(\varsigma)$ up to \eqref{err}, where
+\[H(\varsigma)=\tfrac12g\varsigma^2-\tfrac14\varsigma^4-\tfrac{a^2}{16}(\iota+\tfrac12)-\tfrac{a^2}8(a'^2+b'^2-\tfrac12) .\]
+Because of the factor $(-1)^{k-b'}$ in $G$ this hop enters with the sign $+$. With $\phi(\tau)=s^{-1/2}\chi(s)$ its contribution at $(l,k)$ is $u_d$ times
+\[H(\tau-\tfrac12)\phi(\tau-1)+H(\tau+\tfrac12)\phi(\tau+1)=\bigl[H(\tau-\tfrac12)+H(\tau+\tfrac12)\bigr]\phi(\tau)+\mathcal D,\]
+\[\mathcal D=H(\tau+\tfrac12)(\phi(\tau+1)-\phi(\tau))-H(\tau-\tfrac12)(\phi(\tau)-\phi(\tau-1)) ,\]
+up to \eqref{err} times $s^{-1/2}$. The bracket is $g(\tau^2+\frac14)-\frac12\tau^4-\frac{a^2}8(\iota+\frac12)-\frac{a^2}4(a'^2+b'^2-\frac12)+O(\tau^2)$. For $\mathcal D$ note that the $n$-th derivative of $\phi$ is $O(\tau^{-n}s^{-1/2})$. The part $\frac{a^2}4\varsigma^2$ of $H$ gives, by Taylor's formula, $\frac{a^2}4\bigl[\partial_\tau\tau^2\partial_\tau\phi+O(\tau^{-2}s^{-1/2})\bigr]$. The rest of $H$ is a constant of order $a^2$, which gives $O(a^2\tau^{-2}s^{-1/2})$, and $O(a)\varsigma^2-\frac14\varsigma^4$, which gives $O((a+\tau^2)s^{-1/2})$.
+
+As $\tau=\frac{s+1}2$, $\partial_\tau\tau^2\partial_\tau=\partial_ss^2\partial_s$ up to a relative error $O(1/s)$. For $s=2\sqrt N\,e^{\vartheta}$ and $\phi=s^{-1/2}\chi$ this is $s^{-1/2}(\partial_\vartheta^2-\frac14)\chi=s^{-1/2}(-\frac14\chi+O(\Lambda^{-2}))$.
+
+\emph{Hop between $(l-1,k)$ and $(l,k-1)$.} Here $s$ is the same at both ends. With the factor $(-1)^{k-b'}$ the element is $-\frac14x_ly_k$ times an element of $\Kt_+^2+\Kt_-^2=2(\Kt_x^2-\Kt_y^2)$ between $|d-1\rangle$ and $|d+1\rangle$, and $\frac14x_ly_k=\frac{a^2}{16}+O(a+\tau^2+a^2\tau^{-2})$.
+
+\emph{Sum.} The terms $g\tau^2$ and $\frac12\tau^4$ cancel. Besides $\frac12g_1g_2$ and $-\frac14\cdot\frac{a^2}4$ from $\mathcal D$ there remains, in units of $\frac{a^2}4$ and with $g=\frac{a^2}2+O(a)$,
+\begin{align*}1-\tfrac{d^2}2-\tfrac12(\iota+\tfrac12)-(a'^2+b'^2-\tfrac12)-\tfrac12(\Kt_x^2-\Kt_y^2)
+&=\tfrac54-a'^2-b'^2-\tfrac12\bigl(\Kt_z^2+\Kt_x^2-\Kt_y^2+\iota\bigr)\\&=\tfrac54-a'^2-b'^2-\iota+\Kt_y^2,\end{align*}
+because $\Kt_x^2+\Kt_y^2+\Kt_z^2=\iota$. Adding $-\frac14$ gives $M_0$.\end{proof}
+
+Put $e=\frac4{a^2}(E-\frac12g_1g_2)$. By \eqref{joint} $\ip{(c_0-E)G}{F_S}=0$ for the functions $G$ of Lemma \ref{cont} on $S$. We insert \eqref{FS}. On $S$ all nodes have $s$ in one class mod $2$, and for each such $s$ in the window all levels of $S$ occur. The sums of $s^{-1}\chi(s)$ and of $s^{-1}$ over the $s$ within distance $2$ from the support of $\chi$ are both $\asymp\Lambda$. After division by $\frac{a^2}4\sum_ss^{-1}\chi(s)$
+\[\bigl|\ip{(M_0-e)u}{w_S}\bigr|\le C_J|u|\bigl((1+|e|)\sup|\eta_S|+\Lambda^{-2}|w_S|\bigr)\qquad\text{for every }u\in\mathcal V_S .\]
+Divide by $|w_S|$. If $|e|\to\infty$ along a subsequence, division by $|e|$ gives $\ip u{W_S}=0$ for all $u\in\mathcal V_S$, which is impossible for a unit vector $W_S\in\mathcal V_S$. So we may assume $e\to e_0$, and $M_0W_S=e_0W_S$. The same argument on $T$, with the same number $e$, gives $M_0W_T=e_0W_T$. So
+\begin{equation}\label{eig}\Kt_y^2W_S=\nu^2W_S,\qquad\Kt_y^2W_T=\nu^2W_T,\qquad\nu^2=e_0+J(J+1)-1+a'^2+b'^2 .\end{equation}
+
+\subsection{Contradiction}
+The eigenvalues of $\Kt_y$ are $-J,\dots,J$. They are simple, and none of them is $0$, because $J$ is half-odd. The diagonal matrix $(-1)^{d+J}$ is $+1$ on $\mathcal V_T$ and $-1$ on $\mathcal V_S$ and anticommutes with $\Kt_y$. So $\Kt_y$ maps $\mathcal V_S$ to $\mathcal V_T$ and $\mathcal V_T$ to $\mathcal V_S$. The eigenspace of $\Kt_y^2$ for an eigenvalue $\nu^2$ is spanned by the eigenvectors of $\Kt_y$ for $\nu$ and $-\nu$, which the matrix $(-1)^{d+J}$ exchanges up to factors. So it contains one line in $\mathcal V_S$ and one in $\mathcal V_T$.
+By \eqref{eig} $\Kt_yW_S$ is a non-zero vector in $\mathcal V_T$ with $\Kt_y^2(\Kt_yW_S)=\nu^2\Kt_yW_S$. So it is a non-zero multiple of $W_T$, and $\ip{W_T}{\Kt_yW_S}\ne0$. This contradicts \eqref{flux}. Theorem \ref{fixed} is proved.\qed
+
+For integer $J$ this argument fails, because $\Kt_y$ has the eigenvalue $0$. There the exact count of the kernel in Section \ref{nearint} takes its place. In the region $1\ll l\ll N$ the operator $C$ acts like $\frac a2\Kt_y\cdot\frac1i(y\partial_y+\frac12)$, $y=\frac s2$, on an interval of length about $\log N$ in $\log y$. So eigenvalues of the order $N/\log N$ are to be expected. Table \ref{tab} is consistent with this. This remark is not used.
+
+\section{One bounded outer spin}\label{one}
+\subsection{Transport along $k$, and Theorem \ref{expl} (iv)}
+For $k\in\{b',\dots,b-1\}$ let
+\[\eta(k)^2=\frac{4\,\gamma(\frac{b+k}2)\,\gamma(\frac{b-1-k}2)\,\gamma(\frac{k+b'}2)\,\gamma(\frac{k-b'}2)}{2k+1},\qquad\mathcal P(l,k)=\tfrac12D(l,k)\,\eta(k)\ \text{ on }\Omega .\]
+\begin{lemma}\label{trans} The element of $C$ between the nodes $(l,k-1)$ and $(l,k)$ is $\mathcal P(l,k-1)\mathcal P(l,k)$, and between $(l-1,k)$ and $(l,k)$ it is $x_l\,\mathcal P(l-1,k)\mathcal P(l,k)/\eta(k)^2$. Moreover $\sum_k\eta(k)^{-2}\le\pi$ and
+\[\Theta_0:=\sum_k\max_l\mathcal P(l,k)^{-2}\le\frac{\pi^2}{J+\frac12} .\]
+\end{lemma}
+\begin{proof} By $\gamma(x)\gamma(x-\frac12)=x$ we have $\eta(k-1)^2\eta(k)^2=\frac{(b+k)(b-k)(k+b')(k-b')}{4k^2-1}=y_k^2$. With \eqref{fac} this gives the first two statements. Let $\kappa=k+\frac12$. By $\gamma(x)^2\ge x+\frac14$ in \eqref{gam}
+\[\eta(k)^4\ge\frac{(b+\kappa)(b-\kappa)(\kappa+b')(\kappa-b')}{4\kappa^2}=:\mathcal A(\kappa)=\tfrac14\Bigl(b^2+b'^2-\kappa^2-\frac{b^2b'^2}{\kappa^2}\Bigr) .\]
+$\mathcal A$ is concave and positive on $(b',b)$, so $\mathcal A^{-1/2}$ is convex, and the sum over the midpoints $\kappa=b'+\frac12,\dots,b-\frac12$ is at most the integral:
+\[\sum_k\frac1{\eta(k)^2}\le\int_{b'}^b\frac{2\kappa\,d\kappa}{\sqrt{(b^2-\kappa^2)(\kappa^2-b'^2)}}=\int_{b'^2}^{b^2}\frac{dt}{\sqrt{(b^2-t)(t-b'^2)}}=\pi .\]
+With $D^2\ge\frac4\pi(J+\frac12)$ we get $\mathcal P^{-2}\le\frac\pi{J+1/2}\,\eta(k)^{-2}$ and the last bound.\end{proof}
+
+Let $\Sigma$ be one of the two halves, $F$ a function on $\Sigma$, $G=\mathcal PF$ and $\Psi=CF$. Put
+\[u(k)=\Bigl(\sum_lG(l,k)^2\Bigr)^{1/2},\qquad U=\max_ku(k) .\]
+At a node $(l,k)$ of the other half Lemma \ref{trans} gives
+\begin{equation}\label{tr1}G(l,k-1)+G(l,k+1)+\eta(k)^{-2}\,(XG(\cdot,k))(l)=\frac{\Psi(l,k)}{\mathcal P(l,k)},\qquad G=0\text{ outside }\Omega .\end{equation}
+Moreover
+\begin{equation}\label{tr2}\norm F^2=\sum\frac{G^2}{\mathcal P^2}\le U^2\Theta_0,\qquad\sum_k\Bigl(\sum_l\frac{\Psi(l,k)^2}{\mathcal P(l,k)^2}\Bigr)^{1/2}\le\norm\Psi\,\Theta_0^{1/2} .\end{equation}
+For fixed $l$ the nodes form an interval $k_0(l)\le k\le k_1(l)$ with $k_0(l)=\max(b',|J-l|)$ and $k_1(l)=\min(b-1,J+l)$, which may be empty. We call it the \emph{channel} $l$. There are $2\min(j_2,j_3)+1$ values of $l$, and $\norm X=2\min(j_2,j_3)$ by (F2).
+
+\begin{lemma}\label{first} Suppose that the first node of every non-empty channel is not in $\Sigma$, or that the last node of every non-empty channel is not in $\Sigma$. Then $\norm{CF}\ge\frac{J+\frac12}{\pi^2}e^{-2\pi j}\norm F$ for all $F$ on $\Sigma$, with $j=\min(j_2,j_3)$.\end{lemma}
+\begin{proof} Consider the first case. \eqref{tr1} at the first node $(l,k_0)$ of a channel gives $G(l,k_0+1)$, since $G(l,k_0-1)=0$. Going on at the nodes $(l,\kappa)$, $\kappa=k_0,k_0+2,\dots,k$, we get
+\begin{equation}\label{sumup}G(l,k+1)=\sum_{\kappa=k_0,k_0+2,\dots,k}\pm\Bigl[\frac\Psi{\mathcal P}-\eta^{-2}XG\Bigr](l,\kappa) .\end{equation}
+By Minkowski's inequality and \eqref{tr2} $u(k+1)\le\sum_{\kappa\le k}2j\,\eta(\kappa)^{-2}u(\kappa)+\norm\Psi\,\Theta_0^{1/2}$. This holds for every $k$. So by induction (discrete Gronwall inequality)
+\[U\le\norm\Psi\,\Theta_0^{1/2}\prod_\kappa\bigl(1+2j\,\eta(\kappa)^{-2}\bigr)\le\norm\Psi\,\Theta_0^{1/2}e^{2\pi j} .\]
+With \eqref{tr2} $\norm F\le\Theta_0e^{2\pi j}\norm\Psi$, and Lemma \ref{trans} gives the claim. In the second case run $k$ downward.\end{proof}
+
+\textbf{Proof of Theorem \ref{expl} (iv).} Let $\{j_2,j_3\}=\{p,q\}$, $\{j_4,j_5\}=\{p',q'\}$, so $a'\le l\le p+q$, $a'=|p-q|$, $b'=|p'-q'|$, $b-1=p'+q'$. If $J\ge p+q+b'$, then $J-l\ge b'$ for all $l$, so $k_0(l)=J-l$ and $s=J$ at all first nodes. If $a'\ge J+b'$, then $k_0(l)=l-J$ and $s-J=2(l-J)$ at the first nodes; its parity does not depend on $l$. If $J+p+q\le b-1$,
+then $k_1(l)=J+l$ and $s-J=2l$ at the last nodes; again the parity is the same for all $l$. The parity of $s-J$ distinguishes the two halves, because $s-J$ changes by $1$ from a node to its neighbours. So in each case Lemma \ref{first} applies to one half, and \eqref{half} gives the bound for $C$.\qed
+
+\subsection{Two large outer spins}
+\begin{proposition}\label{two} Let $j_2$ be fixed. There is no sequence of spins with $j_4,j_5\to\infty$, arbitrary $j_3$ and $J$, and eigenvalues $\lambda\ne0$ of $C$ such that $\lambda/(J+\frac12)\to0$.\end{proposition}
+\begin{proof} Suppose there is one. Take $F_S,F_T,E$ from \eqref{joint}. Put $j=j_2$. Then $\min(j_2,j_3)\le j$, there are at most $2j+1$ channels, and $k_0(l)$ varies by at most $2j$ among them. Constants $C_*$ depend on $j$ and on the numbers $K$, $K'$ below; $o(1)$ is meant along the sequence. For $\Sigma=S$ or $T$ let $F$ be $F_S$ or $F_T$. Then $\norm F=1$ and $\Psi=CF$ has the norm $|\lambda|$. By \eqref{tr2} $U\ge\Theta_0^{-1/2}$. Hence
+\begin{equation}\label{small}\frac{|\Psi|}{\mathcal P}\le|\lambda|\Theta_0^{1/2}\le|\lambda|\Theta_0\,U=o(1)\,U,\qquad\text{since }|\lambda|\Theta_0\le\frac{\pi^2|\lambda|}{J+\frac12}\to0 .\end{equation}
+Pass to a subsequence on which $\min_lk_0(l)-b'$ tends to infinity or is bounded, with the minimum over the non-empty channels.
+
+\emph{First case: it tends to infinity.} Then $k_0(l)=|J-l|$ for all these $l$, and these numbers tend to infinity, while $l$ varies by at most $2j$. So $J-l$ has the same sign for all $l$. At the first nodes $s-J$ is $0$ for all $l$, or $2(l-J)$ for all $l$. So they are all in one half. Lemma \ref{first}, applied to the other half, gives $|\lambda|\ge c(J+\frac12)$ with $c>0$ depending on $j$, a contradiction.
+
+\emph{Second case: $k_0(l)\le b'+K$ for all non-empty channels, with a fixed $K$.} Let $K'=K+2$, $L_0=j_2+j_3$, $\Pi=b^2-b'^2=(2j_4+1)(2j_5+1)$ and $h_l=\frac12(l(l+1)-g_1)$, which is the value of $\J_2\cdot\J_3$. We consider the equations $(c_0-E)F=0$ at the nodes with $k\le b'+K'$ and estimate the elements of $c_0$ in Lemma \ref{c0el} for $k\le b'+K'+1$.
+
+Diagonal: from $b^2+b'^2=2g_2+1$ we get $g_2-k(k+1)=\frac{\Pi-1}2+b'^2-k(k+1)$. Here $|b'^2-k(k+1)|\le C_*(b'+1)$ and $\frac{b'+1}\Pi\le\frac{b'+1}{(b-b')(b+b')}\le\frac1{2\min(j_4,j_5)+1}\to0$. So $k(k+1)-g_2=-\frac\Pi2(1+o(1))$.
+
+Differences: $|h_l|\le(j_2+1)(j_3+1)\le C_*(L_0+1)$. For $l\ne l'$ $|h_l-h_{l'}|=\frac12|l-l'|(l+l'+1)\ge a'+1\ge(L_0+1)/C_*$, because $L_0+1=a'+1+2\min(j_2,j_3)\le(2j+1)(a'+1)$.
+
+Off the diagonal: for the first kind, $J\ge|d|$ gives $(s+J+1)(s-J)\le s^2+s-d^2=4lk+s\le4(l+1)(k+1)$. For the second kind both $(l-1,k)$ and $(l,k-1)$ are nodes, so $J+1\le s$, and the square root is at most $(J+1)^2-d^2\le s^2-d^2=4lk$. So all these elements are at most $x_ly_k(l+1)(k+1)$ in modulus. Here $x_l\le\norm X\le2j$. For $k\ge b'+1\ge1$
+\[y_k^2(k+1)^2=(b^2-k^2)(k^2-b'^2)\frac{(k+1)^2}{4k^2-1}\le\Pi\cdot C_*(b'+1)\cdot\tfrac43 .\]
+So they are at most $C_*(L_0+1)(\Pi(b'+1))^{1/2}=o(1)(L_0+1)\Pi$.
+
+Together the equation at $(l,k)$, divided by $\frac\Pi2$, gives
+\[\Bigl|h_l+\frac{2E}\Pi\Bigr|\,|F(l,k)|\le o(1)\,(L_0+1)\max|F|\qquad(k\le b'+K'),\]
+where the maximum is over $(l,k)$ and the nodes $(l\pm1,k\pm1)$ with all signs. As the $h_l$ have distances at least $(L_0+1)/C_*$, there is at most one $l$ with $|h_l+2E/\Pi|<(L_0+1)/(2C_*)$. We call it $\bar l$. It depends on $E$ only, so it is the same for $F_S$ and $F_T$. For $l\ne\bar l$ we get $|F(l,k)|\le o(1)\max|F|$. Between the nodes in question $\mathcal P$ changes by a bounded factor, because $\gamma(x+1)/\gamma(x)=\frac{x+1}{x+1/2}\le2$ and $\frac{2k+3}{2k+1}\le3$. As $|G|\le U$,
+\begin{equation}\label{off}|G(l,k)|\le o(1)\,U\qquad\text{for all }l\ne\bar l,\ k\le b'+K' .\end{equation}
+
+Now let $\Sigma$ be the half that does not contain the first node of the channel $\bar l$ (any half if there is no $\bar l$ or its channel is empty). \eqref{tr1} at this first node gives $G(\bar l,k_0+1)$ as $\Psi/\mathcal P-\eta^{-2}(XG(\cdot,k_0))(\bar l)$. The diagonal of $X$ is zero, so only channels $l\ne\bar l$ enter. By \eqref{small}, \eqref{off} and $\eta^{-2}\le\pi$ this is $o(1)U$. The next equations of the channel $\bar l$ give the same for $G(\bar l,k)$, $k\le b'+K'$.
+So $u(k)=o(1)U$ for $k\le b'+K'$. Every channel has its first node of $\Sigma$ at $k\le b'+K+1$, so for larger $k$ we may start the recursion \eqref{sumup} in every channel with a value $G(l,k)=o(1)U$ at $k\in\{b'+K'-1,b'+K'\}$. As in Lemma \ref{first} this gives
+\[U\le e^{2\pi j}\bigl(o(1)U+|\lambda|\Theta_0^{1/2}\bigr)\le e^{2\pi j}\bigl(o(1)+|\lambda|\Theta_0\bigr)U=o(1)U,\]
+which is impossible since $U>0$.\end{proof}
+
+\subsection{One large outer spin}\label{onelarge}
+Let $j_2\le j_3\le j_4$ be fixed and $V=V_{j_2}\otimes V_{j_3}\otimes V_{j_4}$, with $\Sv_z=J_{2z}+J_{3z}+J_{4z}$. On $V$ let
+\begin{equation}\label{lim}\mathsf C=\sum_{2\le a<b\le4}(\J_a\times\J_b)_z,\qquad\mathsf c=(\J_2\cdot\J_3)J_{4z}-(\J_2\cdot\J_4)J_{3z}+(\J_3\cdot\J_4)J_{2z} .\end{equation}
+\begin{lemma}\label{simple} $\mathsf C$ and $\mathsf c$ commute with each other and with $\Sv_z$. On every eigenspace of $\Sv_z$ in $V$ their joint spectrum is simple.\end{lemma}
+\begin{proof} Let $\mathsf T(z)=L_2(z)L_3(z)L_4(z)$, a $2\times2$ matrix with entries $\mathsf T_{ij}(z)$. As in Lemma \ref{comm},
+\begin{equation}\label{tw}\operatorname{tr}(\sigma_3\mathsf T(z))=\mathsf T_{11}(z)-\mathsf T_{22}(z)=2z^2\Sv_z+2iz\,\mathsf C+2\mathsf c .\end{equation}
+$\mathsf T$ satisfies \eqref{rll}, and $\sigma_3\otimes\sigma_3$ commutes with $\mathsf P$. So the operators \eqref{tw} for different $z$ commute.
+
+\emph{Step 1: $V$ is irreducible under all $\mathsf T_{ij}(z)$.} Let $\Omega_0$ be the tensor product of the three highest weight vectors. We claim: if $\mathsf T_{21}(z)v=0$ for all $z$, then $v\in\mathbb C\Omega_0$. We prove this for products of any number of factors with non-decreasing spins, by induction. For one factor $\mathsf T_{21}=J^+$. Let $\mathsf T=L_2\mathsf T'$ with $\mathsf T'$ the product of the other factors, $\Omega_0'$ their highest vector, and $v=\sum_m e_m\otimes v_m$ with the weight basis $e_m$ of $V_{j_2}$. We have
+\[\mathsf T_{21}(z)=J_2^+\,\mathsf T'_{11}(z)+(z-J_{2z})\mathsf T'_{21}(z) .\]
+Let $m_0$ be the smallest $m$ with $v_m\ne0$. The component along $e_{m_0}$ is $(z-m_0)\mathsf T'_{21}(z)v_{m_0}=0$, so $v_{m_0}\in\mathbb C\Omega_0'$. If $m_0<j_2$, the component along $e_{m_0+1}$ at $z=m_0+1$ gives $\mathsf T'_{11}(m_0+1)\Omega_0'=0$. But $\mathsf T'_{11}(z)\Omega_0'=\prod_a(z+j_a)\Omega'_0$ over the other factors, and $m_0+1+j_a\ge1-j_2+j_a>0$. So $m_0=j_2$ and $v\in\mathbb C\Omega_0$.
+
+Let $W\ne0$ be an invariant subspace. It is invariant under $\Sv_z$ by \eqref{tw}. A vector of $W$ with the largest eigenvalue of $\Sv_z$ in $W$ is killed by all $\mathsf T_{21}(z)$, which raise this eigenvalue by $1$. So $\Omega_0\in W$. The adjoint of the entry $(L_a(z))_{ij}$, $z$ real, is $(L_a(z))_{ji}$, and transposition in the auxiliary space gives $\sigma_2L_a(z)^{\mathsf t}\sigma_2=z-\J_a\cdot\sm=-L_a(-z)$. So the adjoint of $\mathsf T_{ij}(z)$ is $-(\sigma_2\mathsf T(-z)\sigma_2)_{ij}$, and the orthogonal complement of $W$ is invariant too. If it were not $0$, it would contain $\Omega_0$. So $W=V$.
+
+\emph{Step 2: a cyclic vector.} Let $Y(\mathfrak{gl}_2)$ be the Yangian in the conventions of \cite[Section 3.1]{MTV}. By \eqref{rll} the matrix $\prod_{a=2}^4(z-j_a)^{-1}\cdot\mathsf T(z)$, expanded in $z^{-1}$, makes $V$ a module over it. On $\Omega_0$ the entry $(2,1)$ is $0$, the entry $(1,1)$ is $\prod_a\frac{z+j_a}{z-j_a}$ and the entry $(2,2)$ is $1$. Let $b_1,\dots,b_n$, $n=2(j_2+j_3+j_4)$, be the numbers $-j_a+1,-j_a+2,\dots,j_a$ for $a=2,3,4$ together, in decreasing order, and
+\[V(\mathbf b)=\mathbb C^2(b_1)\otimes\dots\otimes\mathbb C^2(b_n)\]
+the tensor product of the evaluation modules as in \cite{MTV}. Then $b_i\ne b_{i'}+1$ for $i>i'$, so $V(\mathbf b)$ is generated by its highest vector $v_+=v_1^{\otimes n}$ \cite[proof of Proposition 3.5]{MTV}. On $v_+$ the entry $(2,1)$ is $0$, the entry $(1,1)$ is $\prod_i\frac{z-b_i+1}{z-b_i}=\prod_a\frac{z+j_a}{z-j_a}$, and the entry $(2,2)$ is $1$.
+
+So $V$ is a quotient of $V(\mathbf b)$. To see this, let $\mathcal U$ be the submodule of $V(\mathbf b)\oplus V$ generated by $(v_+,\Omega_0)$. By the Poincar\'e--Birkhoff--Witt theorem for the Yangian \cite[Theorem 2.6]{Mo} (there with $z$ replaced by $-z$) every element of $Y(\mathfrak{gl}_2)$ is a combination of products in which coefficients of $\mathsf T_{12}$ stand on the left, those of $\mathsf T_{11}$, $\mathsf T_{22}$ in the middle and those of $\mathsf T_{21}$ on the right. As $\mathsf T_{12}$ lowers the weight, the vectors of highest weight in $\mathcal U$ are the multiples of $(v_+,\Omega_0)$.
+The kernel of the projection $\mathcal U\to V(\mathbf b)$ is $0\oplus W$ with a submodule $W$ of $V$ that does not contain $\Omega_0$, so $W=0$ by Step 1. The projection is onto, as $v_+$ generates $V(\mathbf b)$. So $\mathcal U\cong V(\mathbf b)$, and the projection $\mathcal U\to V$ is onto by Step 1.
+
+By \cite[Corollary 5.4]{MTV}, for $\mathbf b$ ordered in this way and $q=(q_1,q_2)$ with $q_1\ne q_2$, both non-zero, every weight space of $V(\mathbf b)$ is isomorphic, as a module over the Bethe algebra, to the regular representation of a commutative algebra. So it is generated by one vector over the Bethe algebra. For $q=(1,-1)$ the Bethe algebra is generated by the coefficients of $\mathsf T_{11}-\mathsf T_{22}$ and of the quantum determinant. The latter is central in the Yangian and so acts on $V(\mathbf b)$, which is generated by $v_+$, as a scalar.
+The quotient map $V(\mathbf b)\to V$ respects weights. So every eigenspace $V[\mu]$ of $\Sv_z$ in $V$ is generated by one vector over the algebra generated by $\mathsf C$ and $\mathsf c$.
+
+\emph{Step 3.} $\mathsf C$ and $\mathsf c$ are self-adjoint and commute. The orthogonal projection of $V[\mu]$ to a joint eigenspace commutes with both. So this eigenspace is generated by one vector as well, and as $\mathsf C$ and $\mathsf c$ are numbers on it, its dimension is $1$.\end{proof}
+
+\begin{proposition}\label{oneprop} Let $j_2\le j_3\le j_4$ be fixed. There is no sequence of $j_5\to\infty$ and $J$ with eigenvalues $\lambda\ne0$ of $C$ such that $\lambda/(J+\frac12)\to0$.\end{proposition}
+\begin{proof} Suppose there is one. $|J-j_5|\le j_2+j_3+j_4$, so we may assume that $\mu=J-j_5$ is constant. The space on which $C$ acts can be realised as the space of the vectors $v\in V\otimes V_{j_5}$ with $\mathbf J^+_{\rm tot}v=0$ and total weight $J$. Write $v=\sum_{i\ge0}v_i\otimes e_{j_5-i}$ with $v_i\in V$ of weight $\mu+i$. The condition says
+\[v_{i+1}=-\bigl((i+1)(2j_5-i)\bigr)^{-1/2}\,\Sv^+v_i .\]
+The number of the $v_i$ that are not $0$ is bounded. So for large $j_5$ every $v_0\in V[\mu]$ belongs to exactly one $v$, and $v=v_0\otimes e_{j_5}+O(j_5^{-1/2})\norm{v_0}$. On these vectors $J_{5z}/j_5$ is $1+O(1/j_5)$ and $J_5^\pm/j_5$ is $O(j_5^{-1/2})$. By \eqref{C} $C=\J_2\cdot(\J_3\times\J_4)+\sum_{a<b\le4}(\J_a\times\J_b)\cdot\J_5$. So with this identification with $V[\mu]$, and with the formula for $c_0$ in Lemma \ref{comm},
+\[\frac C{j_5}\to\mathsf C,\qquad\frac{c_0}{2j_5}\to\mathsf c\qquad\text{on }V[\mu] .\]
+By \eqref{joint} there are orthonormal vectors $\frac1{\sqrt2}(F_S+F_T)$, $\frac1{\sqrt2}(F_S-F_T)$ that are joint eigenvectors of $(c_0,C)$ for $(E,\lambda)$ and $(E,-\lambda)$. Along a subsequence they converge to two orthonormal joint eigenvectors of $(\mathsf c,\mathsf C)$ with the same pair of eigenvalues $(\lim E/(2j_5),0)$, as $\lambda/j_5\to0$. This contradicts Lemma \ref{simple}.\end{proof}
+
+\subsection{Proof of Theorem \ref{onespin}}
+Suppose the theorem fails for some $N$. Then there are sets of spins with an outer spin at most $N$ and eigenvalues $\lambda\ne0$ of $C$ with $\lambda/(J+\frac12)\to0$. By Theorem \ref{perm} we may take this spin as $j_2$, and we may assume that it is constant and that each of the other three outer spins is constant or tends to infinity. If all are constant, then $J$ is bounded, there are only finitely many operators, and this is impossible.
+If exactly one tends to infinity, we order the spins such that $j_2\le j_3\le j_4$ are the constant ones, and Proposition \ref{oneprop} gives a contradiction. If at least two tend to infinity, we order them such that they are $j_4$ and $j_5$, and Proposition \ref{two} gives a contradiction.\qed
+
+\section{Two more explicit bounds: Theorem \ref{expl} (v), (vi)}\label{more}
+For a real function $F$ on $R$ put
+\[(\mathcal RF)(l,k)=x_lF(l-1,k)+y_{k+1}F(l,k+1),\qquad(\mathcal R^*F)(l,k)=x_{l+1}F(l+1,k)+y_kF(l,k-1) .\]
+$\mathcal R$ raises $d$ by $1$, $\mathcal R^*$ lowers it, and $\Z=\mathcal R+\mathcal R^*$.
+\begin{lemma}\label{ladder} For every function $\alpha$ of $s=l+k$
+\[\sum\alpha(s)(\mathcal R^*F)^2-\sum\alpha(s)(\mathcal RF)^2=\sum v_\alpha F^2,\quad v_\alpha(l,k)=\alpha(s-1)(x_l^2-y_k^2)-\alpha(s+1)(x_{l+1}^2-y_{k+1}^2) .\]
+\end{lemma}
+\begin{proof} The value $F(l,k)$ enters $\mathcal R^*F$ at $(l-1,k)$ with $x_l$ and at $(l,k+1)$ with $y_{k+1}$, and $\mathcal RF$ at $(l+1,k)$ with $x_{l+1}$ and at $(l,k-1)$ with $y_k$. This gives the squares. The product $F(l-1,k)F(l,k+1)$ occurs in $(\mathcal RF)^2$ at $(l,k)$ and in $(\mathcal R^*F)^2$ at $(l-1,k+1)$, both times with the factor $2x_ly_{k+1}$ and with the same $s$. So these terms cancel.\end{proof}
+Let $\varpi(z)=(z-\frac12)(z+\frac12)(z+\frac32)$. From \eqref{partial} and $\frac1{(z+1)^2-1/4}-\frac1{z^2-1/4}=-\frac2{\varpi(z)}$ we get
+\begin{equation}\label{vone}2(x_z^2-x_{z+1}^2)=z+\tfrac12-\frac{\kappa_X}{\varpi(z)}\quad(z>\tfrac12),\qquad\text{and the same for $y$ with }\kappa_Y .\end{equation}
+
+\subsection{Proof of (v)}
+\begin{lemma}\label{crit} Let $a'+b'\ge J$, let $\alpha>0$, and suppose $v_\alpha\ge v_0>0$ on $S$. Then $\Z_{TS}$ is injective and $\sigma\ge\dfrac{(2v_0/\max\alpha)^{1/2}}{J+1}$, with the maximum over $0\le s\le a+b$.\end{lemma}
+\begin{proof} Let $F$ live on $S$, $\omega=\Z_{TS}F$, and let $F_d$, $\omega_d$ be the parts on level $d$. On $R$ we have $l+k\ge a'+b'\ge J$, so the points of $R$ with $|d|\le J$ are nodes. Hence for each level $d$ of $S$, $\omega_{d-1}=\mathcal RF_{d-2}+\mathcal R^*F_d$ with $F_{d-2}=0$ for the lowest level $d=-J+1$. Write $\norm\cdot_\alpha$ for the norm with the weight $\alpha(s)$. Lemma \ref{ladder} gives $\norm{\mathcal RF_d}_\alpha\le\norm{\mathcal R^*F_d}_\alpha$, so $\norm{\mathcal R^*F_d}_\alpha\le\norm{\omega_{d-1}}_\alpha+\norm{\mathcal R^*F_{d-2}}_\alpha$.
+For the $i$-th level from below, $\norm{\mathcal R^*F_d}_\alpha$ is at most a sum of $i$ norms $\norm{\omega_e}_\alpha$ with different $e$, hence at most $i^{1/2}\norm\omega_\alpha$. Lemma \ref{ladder} again gives $v_0\norm{F_d}^2\le\norm{\mathcal R^*F_d}_\alpha^2\le i\max\alpha\,\norm\omega^2$. There are $n\le J+\frac12$ levels, and $\sum i=\frac12n(n+1)\le\frac12(J+1)^2$. Summation gives $\norm F^2\le\frac{(J+1)^2\max\alpha}{2v_0}\norm\omega^2$.\end{proof}
+
+Now let $K\ge32J/\varepsilon^2$ as in (v). Exchange the two pairs if necessary, such that $K_2:=\kappa_Y-\kappa_X\ge0$; this does not change $N$, $\varepsilon$, $K$. Put $\Delta_0=a^2+a'^2-b^2-b'^2$, so $K=\frac{|\Delta_0|}{2N}+\frac{K_2}{N^3}$. As $|\Delta_0|\le2N^2$ and $K_2\le N^4$, $K\le2N$. So
+\[N\ge16J/\varepsilon^2,\qquad\varepsilon N\ge16J/\varepsilon\ge8,\qquad a'+b'\ge\varepsilon N\ge J .\]
+At the nodes $l,k\ge\max(a',b')-J\ge\frac{15}{16}\varepsilon N$, so $l-\frac12,k-\frac12\ge\frac78\varepsilon N$. Let $(l,k)\in S$, $v=(x_l^2-y_k^2)-(x_{l+1}^2-y_{k+1}^2)$ and $\bar w=x_{l+1}^2-y_{k+1}^2$.
+
+\emph{Bound for $v$.} By \eqref{vone} $2v=d+\frac{K_2}{\varpi(k)}+\kappa_X\bigl(\frac1{\varpi(k)}-\frac1{\varpi(l)}\bigr)$. We claim
+\begin{equation}\label{vlow}2v\ge\frac{K_2}{\varpi(k)}-J-\frac{4J}{\varepsilon^2} .\end{equation}
+The function $1/\varpi$ is decreasing and $|(1/\varpi)'(z)|\le\frac3{(z-\frac12)\varpi(z)}\le\frac3{(z-\frac12)^2z^2}$. Let first $\kappa_X\ge0$. For $d\ge0$ \eqref{vlow} is clear. For $d=-e<0$ the last term is at least $-\frac{3e\kappa_X}{(l-1/2)^2l^2}\ge-\frac{3JN^2}{(l-1/2)^2}\ge-\frac{4J}{\varepsilon^2}$, since $\kappa_X\le a^2a'^2\le N^2l^2$ and $3\cdot\frac{64}{49}<4$. Let now $\kappa_X<0$. Then $a'=0$ and $|\kappa_X|\le\frac{N^2}4$. For $d\le0$ the last term is $\ge0$. For $d>0$ it is at least
+$-\frac{N^2}4\cdot\frac{3J}{(k-1/2)^2k^2}\ge-\frac{1.12J}{\varepsilon^4N^2}\ge-J$, since $\varepsilon^2N\ge8$. So \eqref{vlow} holds.
+
+\emph{Bound for $\bar w$.} Put $l'=l+1$, $k'=k+1$. By \eqref{partial}
+\[4\bar w=\Delta_0+\frac{K_2}{k'^2-\frac14}-d(l'+k')\Bigl[1-\frac{\kappa_X}{(k'^2-\frac14)(l'^2-\frac14)}\Bigr] .\]
+Here $l'+k'\le2N$, $a'^2\le l'^2-\frac14$ as $a'\le l'-1$, and $k'^2-\frac14\ge(\frac{15}{16}\varepsilon N)^2$. So the last term is at most $2NJ(1+\frac{1.2}{\varepsilon^2})$ in modulus (for $\kappa_X<0$ the quotient is at most $\frac{N^2/4}{(k'^2-1/4)(l'^2-1/4)}$, which is smaller).
+
+\emph{The weight.} Let $\alpha(s)=e^{-hs}$, $h=\pm\frac1{4N}$ with the sign of $\Delta_0$. Then $v_\alpha/\alpha(s)=e^hv+2\sinh(h)\,\bar w$. As $N\ge8$, $e^{\pm h}\in[0.96,1.04]$ and $\frac1{4N}\le|\sinh h|\le\frac{1.01}{4N}$. So
+\begin{align*}e^h\cdot4v&\ge1.92\,\frac{K_2}{\varpi(k)}-2.08J\Bigl(1+\frac4{\varepsilon^2}\Bigr),\\
+2\sinh(h)\cdot4\bar w&\ge\frac{|\Delta_0|}{2N}-\frac{0.51K_2}{N(k'^2-\frac14)}-1.01J\Bigl(1+\frac{1.2}{\varepsilon^2}\Bigr) .\end{align*}
+Now $k'^2-\frac14=\varpi(k)/(k-\frac12)$ and $k-\frac12\le N$, so $\frac{K_2}{N(k'^2-1/4)}\le\frac{K_2}{\varpi(k)}$. Also $\varpi(k)\le N^3$ since $k\le N-1$. As $\varepsilon\le1$, the terms with $J$ add up to at most $\frac{16J}{\varepsilon^2}\le\frac K2$. Hence
+\[\frac{4v_\alpha}{\alpha(s)}\ge\frac{|\Delta_0|}{2N}+\frac{K_2}{N^3}-\frac{16J}{\varepsilon^2}\ge\frac K2 .\]
+On $0\le s\le2N$ the values of $\alpha$ differ by a factor at most $e^{1/2}<2$. So $v_\alpha\ge v_0$ with $v_0/\max\alpha\ge\frac K{16}$. Lemma \ref{crit} gives $\sigma\ge(K/8)^{1/2}/(J+1)$. By \eqref{sv} and $\frac{J+1/2}{J+1}\ge\frac23$ we get $|\lambda|\ge\frac2{3\pi}(K/8)^{1/2}$ for $C$, and $(K/8)^{1/2}\ge2J^{1/2}/\varepsilon$.\qed
+
+\subsection{Proof of (vi)}
+Let $J$ be half-odd and $j_2=j_3=p$, $\{j_4,j_5\}=\{q,q'\}$. So $a=2p+1$, $a'=0$, $l$ is an integer, $b=q+q'+1$, and $k$, $b'\ge\frac12$ are half-odd. On $S$ the number $s-J=(d+J)+2(k-J)$ is odd, so $s\ge J+1$. As a node $(0,k)$ has $s=J$, $l\ge1$ on $S$. Put
+\[\alpha(s)=s+J+1,\quad\beta(d)=J+1-d,\quad\alpha+\beta=2(k+J+1),\quad\alpha-\beta=2l .\]
+Besides $\mathcal R$ consider $(\mathcal R'F)(l,k)=x_lF(l-1,k)+y_kF(l,k-1)$, which raises $s$ by $1$, and its adjoint $(\mathcal R'^*F)(l,k)=x_{l+1}F(l+1,k)+y_{k+1}F(l,k+1)$. Then $\Z=\mathcal R'+\mathcal R'^*$ too. For a real function $F$ on $S$ let
+\[\mathcal BF=\alpha(\mathcal R^*F-\mathcal RF)+\beta(\mathcal R'^*F-\mathcal R'F),\]
+with $\alpha,\beta$ at the point where $\mathcal BF$ is taken. The elements of $\mathcal B$ are $\pm(\alpha+\beta)x$ for the hops in $l$ and $\pm(\alpha-\beta)y$ for the hops in $k$. By Lemma \ref{ladder}, and by the same argument for $\mathcal R'$ and the function $\beta$ of $d$, where the products $F(l-1,k)F(l,k-1)$ cancel,
+\begin{equation}\label{virial}\ip{\Z F}{\mathcal BF}=\sum\alpha\bigl[(\mathcal R^*F)^2-(\mathcal RF)^2\bigr]+\sum\beta\bigl[(\mathcal R'^*F)^2-(\mathcal R'F)^2\bigr]=\sum q_0F^2,\end{equation}
+where the coefficient of $F(l,k)^2$ is
+\begin{align*}q_0&=x_l^2[\alpha(s-1)+\beta(d-1)]-x_{l+1}^2[\alpha(s+1)+\beta(d+1)]\\&\qquad+y_k^2[\beta(d+1)-\alpha(s-1)]+y_{k+1}^2[\alpha(s+1)-\beta(d-1)]\\
+&=2(k+J+1)(x_l^2-x_{l+1}^2)-2l(y_k^2-y_{k+1}^2) .\end{align*}
+The points reached from $S$ have $s\ge J$ and $-J\le d\le J+1$. So outside $T$ only points with $d=J+1$ are reached. There $\beta=0$ and $\mathcal R^*F=0$, since $S$ has no level $J+2$. So $\Z F=\mathcal RF$ and $\mathcal BF=-\alpha\Z F$, and these points contribute $-\sum\alpha(\Z F)^2\le0$ to the left side of \eqref{virial}. Hence
+\begin{equation}\label{virT}\sum_Sq_0F^2\le\sum_T(\Z_{TS}F)(\mathcal BF) .\end{equation}
+\emph{Lower bound for $q_0$.} By \eqref{vone}
+$q_0=(J+\frac12)l+\frac12(k+J+1)-(k+J+1)\frac{\kappa_X}{\varpi(l)}+l\,\frac{\kappa_Y}{\varpi(k)}$ if $k\ge\frac32$. Here $\kappa_X<0$ and $\kappa_Y\ge0$. If $k=b'=\frac12$, then $y_k=0$ and the second part of $q_0$ is $2ly_{3/2}^2\ge0$, and the bound below holds as well. So $q_0\ge(J+\frac12)+\frac12(J+\frac32)=\frac32J+\frac54$ on $S$.
+
+\emph{Conclusion.} Let $\lambda\ne0$ be an eigenvalue of $C$ and $F_S,F_T$ as in \eqref{pair} with norm $1$. Apply \eqref{virT} to $F=DF_S$; then $\Z_{TS}F=4\lambda F_T/D$, and
+\[\bigl(\tfrac32J+\tfrac54\bigr)\tfrac4\pi\bigl(J+\tfrac12\bigr)\le\sum_Sq_0D^2F_S^2\le4|\lambda|\,\norm{D^{-1}\mathcal BD}.\]
+The left side is larger than $1.9J^2$. Between neighbours each argument of $\gamma$ in $D^2$ changes by $\frac12$, at most three of the four increase, and $\gamma(x+\frac12)/\gamma(x)\le\gamma(\frac12)/\gamma(0)=\frac\pi2$ because $\log\gamma$ is concave. So the values of $D$ at neighbours have a quotient at most $(\frac\pi2)^{3/2}<1.97$. In \eqref{xy} with $a'=0$ we have $x_l^2\le\frac{l^2a^2}{4l^2-1}\le\frac{a^2}3$, and $y_k^2\le\frac{b^2(k^2-1/4)}{4k^2-1}=\frac{b^2}4$ as $b'\ge\frac12$.
+On $T$ we have $k+J+1\le b+J$ and $l\le a$. There are at most two hops of each kind at every point, so
+\[\norm{D^{-1}\mathcal BD}\le1.97\cdot2\,\Bigl[2(b+J)\frac a{\sqrt3}+2a\,\frac b2\Bigr]\le8.6\,a(b+J) .\]
+Hence $|\lambda|\ge\frac{1.9J^2}{34.4\,a(b+J)}\ge\frac{J^2}{19\,a(b+J)}$ for $C$.\qed
+
+\section{Numerical values and open questions}\label{open}
+Table \ref{tab} shows the smallest non-zero $|\lambda|$ for $Q$ at fixed $J$. On the left all outer spins up to $\frac92$ are allowed; the minimum occurs at small spins. On the right only sets of spread at most $J-1$ with smallest outer spin $r_1$ are allowed, the case of Sections \ref{near} and \ref{halfodd}. There the smallest eigenvalue grows with $r_1$. For $J=\frac12$ there are no such sets. The table is a floating point computation and is not used in any proof.
+\begin{table}[ht]\centering\small
+\begin{tabular}{c|cc|cccc}
+ & \multicolumn{2}{c|}{outer spins $\le\frac92$} & \multicolumn{4}{c}{spread $\le J-1$, smallest outer spin $r_1$}\\
+$2J$ & $\min|\lambda|$ & at $2(r_1,r_2,r_3,r_4)$ & $r_1=5$ & $10$ & $20$ & $40$\\\hline
+$1$ & $1.139$ & $(1,2,2,2)$ & -- & -- & -- & --\\
+$2$ & $1.838$ & $(1,2,2,3)$ & $5.603$ & $8.912$ & $14.804$ & $25.359$\\
+$3$ & $1.869$ & $(1,2,2,2)$ & $4.506$ & $6.872$ & $10.992$ & $18.208$\\
+$4$ & $2.635$ & $(1,2,2,3)$ & $6.426$ & $9.893$ & $16.039$ & $27.007$\\
+$5$ & $3.203$ & $(2,3,3,3)$ & $5.963$ & $8.815$ & $13.724$ & $22.201$\\
+$6$ & $3.970$ & $(1,2,2,5)$ & $7.984$ & $11.977$ & $18.962$ & $31.267$\\
+$7$ & $4.610$ & $(1,2,2,6)$ & $7.542$ & $10.810$ & $16.423$ & $26.034$\\
+$8$ & $5.243$ & $(1,2,2,7)$ & $9.643$ & $14.093$ & $21.848$ & $35.376$\\
+\end{tabular}
+\caption{Smallest modulus of the non-zero eigenvalues of $Q$ for fixed common spin $J$.}\label{tab}
+\end{table}
+
+\begin{enumerate}\itemsep2pt
+\item \emph{Is the bound uniform in $J$?} This is the only question that is left for the decision of class $5.2$. With the class it decides the classes $6.7$, $6.9$, $7.11$, $7.16$, $7.20$, $7.30$ of \cite{P2}; class $7.81$ depends on $5.2$ and on the cubic vertex. By \eqref{sv} it would be enough to show $\sigma\ge c/(J+\frac12)$ with one constant for all spins.
+Along a sequence of spins whose smallest non-zero $|\lambda|$ tends to $0$, all five spins tend to infinity. If $J$ is an integer, then up to finitely many members the outer spins are pairwise different and in one class mod $1$, and $J/\rho\to0$ (Corollary \ref{family}). If $J$ is half-odd and two outer spins are equal to $p$, then $J^2/((2p+1)(q+q'+1+J))\to0$ by Theorem \ref{expl} (vi). For every splitting into two pairs Theorem \ref{expl} (iv) and (v) and the cases (b) and (c) of \cite[Theorem 4 (ii)]{P2} exclude further sets of spins.
+These conditions are necessary. We do not claim that such sequences exist, and the numbers do not suggest it.
+\item \emph{Explicit constants} in Theorem \ref{fixed} for half-odd $J$ and in Theorem \ref{onespin} for half-odd $J$.
+\item \emph{The growth for fixed $J$.} Table \ref{tab} suggests that the logarithm in Theorem \ref{fixed} can be taken to the first power.
+\end{enumerate}
+
+\section*{Programs}
+The programs are at \url{https://github.com/arhancanli/quantavane-volume-gap-five-edges}. The proofs do not depend on them. \texttt{check\_class52.py} builds the operator from spin matrices and compares it with the closed formulas for $C$ and $c_0$, tests the permutations of the outer spins, computes the dimension of the kernel in Lemma \ref{kernel} by exact elimination modulo a prime, tests the bounds of Theorem \ref{expl} (part (iii) with $2^{r_1}$ in place of $\rho$) and prints Table \ref{tab}. \texttt{check\_proof\_steps.py} tests single steps:
+the sum in Lemma \ref{trans}, the chains of Section \ref{far}, the number of free levels in Section \ref{near}, the formula of Lemma \ref{cont} with $45$ digits, and Lemma \ref{simple} with the limit in Proposition \ref{oneprop}. Nothing in this paper is formalised in Lean.
+
+\section*{Use of AI tools}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{P1} A.~Canli, A proof that the Ashtekar--Lewandowski volume operator has no gap, preprint, version 2.0, December 2026, \url{https://github.com/arhancanli/quantavane-volume-gap}.
+\bibitem{P2} A.~Canli, The volume gap in loop quantum gravity at vertices with four to seven edges, preprint, version 1.3, December 2026, \url{https://github.com/arhancanli/quantavane-volume-gap-many-edges}.
+\bibitem{AL} A.~Ashtekar, J.~Lewandowski, Quantum theory of geometry II: Volume operators, Adv.\ Theor.\ Math.\ Phys.\ 1 (1998) 388--429, arXiv:gr-qc/9711031.
+\bibitem{BT} J.~Brunnemann, T.~Thiemann, Simplification of the spectral analysis of the volume operator in loop quantum gravity, Class.\ Quantum Grav.\ 23 (2006) 1289, arXiv:gr-qc/0405060.
+\bibitem{BR1} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity I: Results, Class.\ Quantum Grav.\ 25 (2008) 065001, arXiv:0706.0469.
+\bibitem{BR2} J.~Brunnemann, D.~Rideout, Properties of the volume operator in loop quantum gravity II: Detailed presentation, Class.\ Quantum Grav.\ 25 (2008) 065002, arXiv:0706.0382.
+\bibitem{BR3} J.~Brunnemann, D.~Rideout, Oriented matroids -- combinatorial structures underlying loop quantum gravity, Class.\ Quantum Grav.\ 27 (2010) 205008, arXiv:1003.2348.
+\bibitem{BH1} E.~Bianchi, H.~M.~Haggard, Discreteness of the volume of space from Bohr--Sommerfeld quantization, Phys.\ Rev.\ Lett.\ 107 (2011) 011301, arXiv:1102.5439.
+\bibitem{BH2} E.~Bianchi, H.~M.~Haggard, Bohr--Sommerfeld quantization of space, Phys.\ Rev.\ D 86 (2012) 124010, arXiv:1208.2228.
+\bibitem{Sh} W.~Sherif, A matrix free action of the Ashtekar--Lewandowski volume operator of loop quantum gravity, arXiv:2606.18397 (2026) (abstract read).
+\bibitem{Ed} A.~R.~Edmonds, Angular momentum in quantum mechanics, Princeton University Press, 1957.
+\bibitem{MTV} E.~Mukhin, V.~Tarasov, A.~Varchenko, Spaces of quasi-exponentials and representations of the Yangian $Y(\mathfrak{gl}_N)$, arXiv:1303.1578 (2013).
+\bibitem{Mo} A.~I.~Molev, Yangians and their applications, arXiv:math/0211288 (2002).
+\end{thebibliography}
+\end{document}
