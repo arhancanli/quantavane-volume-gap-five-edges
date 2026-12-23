@@ -89,4 +89,4 @@ for t3 in itertools.combinations_with_replacement(range(1, 6), 3):
 for j5 in (40, 160, 640): conv.append(max(np.abs(np.linalg.eigvalsh(matrix(j5 + w2, t3 + (j5,)) / (j5 / 2)) - np.linalg.eigvalsh(limit(t3, w2)[0])).max() for t3, w2 in (((2, 2, 2), 0), ((1, 2, 3), 2), ((2, 3, 3), 0), ((3, 3, 4), -2))))
 assert comm < 1e-10 and dist > 1 and conv[2] < conv[1] < conv[0] < .5 and conv[2] < .03
 print(f"5. {n} weight spaces, commutator {comm:.0e}, smallest distance in the joint spectrum {dist:.3f}; distance of the spectra of C/j5 and C1 for 2j5 = 40, 160, 640: " + ", ".join(f"{v:.3f}" for v in conv))
-print("ALL CHECKS PASSED")
+print("RESULT check_proof_steps: ALL CHECKS PASSED")

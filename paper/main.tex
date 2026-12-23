@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.6cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,array}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -12,7 +12,7 @@
 \newcommand{\norm}[1]{\|#1\|}\newcommand{\ip}[2]{\langle #1,#2\rangle}
 \title{The volume gap at five-valent vertices:\\ the last sign class at fixed common spin}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{Preprint, version 1.0, 23 December 2026}
+\date{Preprint, version 1.1, 23 December 2026}
 \begin{document}\emergencystretch=1.5em
 \maketitle\sloppy
 
@@ -20,6 +20,7 @@
 The Ashtekar--Lewandowski volume operator of loop quantum gravity acts at a five-valent vertex in general position in one of four ways, according to the signs of the triples of tangents. For one of these four classes, called $5.2$, it was not known whether the non-zero eigenvalues stay away from zero. In this class one edge is distinguished; let $J$ be its spin.
 We prove that for every fixed $J$ there is a constant $c_J>0$ such that all non-zero eigenvalues have modulus at least $c_J$, for all values of the four other spins. We also prove that the spectrum does not change when the four other spins are permuted, although the class of signs has no such symmetry, and that for every $N$ there is a constant $c_N>0$
 with the lower bound $c_N(J+\frac12)$ for all $J$ as soon as one of the four other spins is at most $N$. So a family of spins in this class without a gap needs all five spins to go to infinity. Several bounds are explicit and uniform in $J$, among them $(2J+1)/\pi^2$ when $J$ is an integer and two of the four other spins are equal.
+Version 1.1 adds lower bounds that are uniform in all five spins on large parts of the class. For half-odd $J$ three of the other spins, $p_1\le p_2\le p_3$, differ by integers. If $p_3-p_2$ is at least $\varepsilon$ times the largest of the four, then $|\lambda|\ge c_\varepsilon\sqrt J$, and $|\lambda|\ge c_\varepsilon J$ if $J$ is at least $\varepsilon$ times that spin too. Here $c_\varepsilon$ is not explicit. For integer $J$ let the four other spins be $r_1\le r_2\le r_3\le r_4$. If $r_3-r_2\ge\varepsilon r_4$, then $|\lambda|\ge c_\varepsilon(J+\frac12)$. Another bound is explicit and holds for every $J$, if one pair of the four other spins is sufficiently larger than the other pair.
 It remains open whether $c_J$ can be chosen independent of $J$. So the class is still undecided in the strict sense.
 \end{abstract}
 
@@ -29,14 +30,18 @@ non-zero eigenvalues, for all choices of the spins together, are bounded away fr
 
 \textbf{What was known for this class.} One edge of a vertex of class $5.2$ is distinguished; we call it the common edge and its spin $J$ the common spin. The other four edges and their spins are called outer. In \cite{P2} a gap was proved for $J=\frac12$ and $J=1$, for all $J$ if one outer spin is $\frac12$, and in three further cases. Numerical results are due to Brunnemann and Rideout \cite{BR1,BR2,BR3}. For five edges they computed the smallest non-zero eigenvalue for every sign configuration and all spins up to a cut-off, and they found that it rises, stays constant or falls with the cut-off, depending on the configuration.
 
-\textbf{What is new.} (1) A gap for every fixed common spin, whatever the outer spins are (Theorem \ref{fixed}). (2) The spectrum depends only on $J$ and on the unordered set of the four outer spins (Theorem \ref{perm}). (3) A lower bound linear in $J$ as soon as one outer spin is bounded (Theorem \ref{onespin}). (4) Explicit bounds that are uniform in $J$ for several families of spins (Theorem \ref{expl}).
+\textbf{Results.} (1) A gap for every fixed common spin, whatever the outer spins are (Theorem \ref{fixed}). (2) The spectrum depends only on $J$ and on the unordered set of the four outer spins (Theorem \ref{perm}). (3) A lower bound linear in $J$ as soon as one outer spin is bounded (Theorem \ref{onespin}). (4) Explicit bounds that are uniform in $J$ for several families of spins (Theorem \ref{expl}). (5) An explicit bound for all $J$ if one pair of outer spins is larger than the other by a large enough multiple of $J+1$, in the sense of the number $\mathcal E$ (Theorem \ref{multi}). (6) For half-odd $J$ two bounds on large parts of the class, with constants that do not depend on the five spins and are not explicit (Theorems \ref{unif} and \ref{unifsmall}). (7) For integer $J$ and outer spins $r_1\le r_2\le r_3\le r_4$ a bound of the same kind if $r_2$ and $r_3$ are far apart (Theorem \ref{intapart}). If they are close, there are three bounds under further conditions (Theorem \ref{intclose}): one that contains the logarithm of $r_3$, for $r_3-r_2=1$, and two that become weaker exponentially in $r_3-r_2$, if $r_1$ is clearly smaller than $r_2$ or if $J$ is not close to $(r_4^2-r_1^2)^{1/2}$.
 
-\textbf{What stays open.} The constant $c_J$ in (1) is not shown to be bounded below as $J\to\infty$. A vertex has a gap only if one constant serves for all five spins. So class $5.2$ stays undecided in the strict sense, and so do the six classes $6.7$, $6.9$, $7.11$, $7.16$, $7.20$, $7.30$ at six and seven edges, each of which has a gap if and only if $5.2$ has one \cite[Theorem 2]{P2}, and class $7.81$, which depends on $5.2$ and on the cubic vertex. Section \ref{open} says what a family without a gap would have to look like.
+\textbf{What is new in version 1.1.} The results (5), (6) and (7), that is Theorems \ref{multi} to \ref{intclose} with their proofs in Sections \ref{twosec} to \ref{intunif}; Table \ref{cover}, which says which spins are covered; the additional conditions in Corollary \ref{family} and in Section \ref{open}; and the program \texttt{check\_uniform.py}. The statements and proofs of Theorems \ref{fixed} to \ref{expl} are those of version 1.0. Their numbers and those of Sections \ref{setting} to \ref{more} have not changed. Later theorems, lemmas and corollaries have higher numbers than in version 1.0.
+
+\textbf{What stays open.} The constant $c_J$ in (1) is not shown to be bounded below as $J\to\infty$. Theorems \ref{multi} to \ref{intclose} give such a bound for large parts of the class, but not for all spins. A vertex has a gap only if one constant serves for all five spins. So class $5.2$ stays undecided in the strict sense, and so do the six classes $6.7$, $6.9$, $7.11$, $7.16$, $7.20$, $7.30$ at six and seven edges, each of which has a gap if and only if $5.2$ has one \cite[Theorem 2]{P2}, and class $7.81$, which depends on $5.2$ and on the cubic vertex. Section \ref{open} says what a family without a gap would have to look like.
 
 \textbf{Search for earlier results.} We looked through the lists of papers that cite \cite{BR1,BR2} and \cite{BT}, and through the papers since 2023 that cite \cite{BR3} and \cite{BH1,BH2}, on INSPIRE (December 2026), by title. We found no proof of a gap, or of its absence, at five edges besides \cite{P1,P2}. Numerical results on the smallest non-zero eigenvalue at five edges are in \cite{BR1,BR2,BR3}. The recent paper \cite{Sh} is about computing with the operator; we read its abstract only.
 
 \textbf{Method.} By \cite{P2} the operator is $\frac14D\Z_\Omega D$, where $D$ is an explicit diagonal matrix and $\Z=X\otimes1+1\otimes Y$ has integer eigenvalues, cut to the pairs of spins $(l,k)$ that satisfy the triangle inequalities with $J$. For fixed $J$ this is a strip of width about $2J$ around the diagonal $l=k$. If the two largest outer spins exceed the two smallest by at least $J$ in sum,
 the equations can be solved along the diagonals of the strip without loss (Section \ref{far}). If not, all four outer spins are close to each other. For integer $J$ the kernel can then be counted exactly (Section \ref{near}). For half-odd $J$ we use a second operator $c_0$ that commutes with $C$, and compare two eigenvectors in the middle of the strip (Sections \ref{commsec} and \ref{halfodd}).
+
+Theorem \ref{multi} follows from an exact identity with two multipliers (Section \ref{twosec}). For Theorem \ref{unif} we use that $\Z$ is a sum of two commuting matrices with known spectrum. Its classical motion turns two vectors with the same speed. If one half of the nodes carried a function $F$ with $\Z_\Omega F$ close to $0$, then in the limit of large spins the orbits of this motion on which $F$ lives would have to stay in the region of the triangle inequalities or to leave it only through one side. A lemma on two rotating vectors excludes the second, and the first is excluded by the same kind of lemma or by the fact that the eigenvalues of $\Z$ are odd integers (Sections \ref{rot} to \ref{unifproof}). For integer $J$ and spins in one class such an $F$ is close to the kernel of $\Z$, which is spanned by products of an eigenvector of $X$ and one of $Y$. On these products a polynomial in $l(l+1)$ and $k(k+1)$ becomes, for large spins, its mean over the classical orbits. If the two middle outer spins are far apart, then all these orbits leave the region of the triangle inequalities, but $F$ vanishes outside it (Section \ref{intunif}).
 
 A number is called \emph{half-odd} if it is half of an odd integer. Two numbers are in the same \emph{class mod $1$} if their difference is an integer.
 
@@ -69,14 +74,65 @@ If $\varepsilon>0$ and $K\ge32J/\varepsilon^2$, then $|\lambda|\ge\frac4{3\pi}\s
 \end{enumerate}
 \end{theorem}
 
-\textbf{How the parts fit together.} Since $J+r_1+r_2+r_3+r_4$, $2(r_1+r_2)$ and $2J$ are integers, $w-J$ is an integer. So either $w\ge J$ or $w\le J-1$, and the second case needs $J\ge1$ because $w\ge0$. The first case of Theorem \ref{fixed} is proved in Section \ref{far}. Let $w\le J-1$. If $J$ is an integer, then none, two or four of the outer spins are half-odd. If two are, Theorem \ref{expl} (i) applies; otherwise all four are in one class mod $1$, and this case is proved in Section \ref{near}. Half-odd $J$ is treated in Section \ref{halfodd}. Theorem \ref{perm} is proved in Section \ref{permsec}, Theorem \ref{onespin} in Section \ref{one}, and Theorem \ref{expl} in Sections \ref{intsec}, \ref{one} and \ref{more}.
+\textbf{Bounds with constants that do not depend on the spins.} The next theorem holds for every $J$.
+\begin{theorem}[one pair larger by a multiple of $J+1$]\label{multi} Let the outer spins be split into two pairs $p,q$ and $p',q'$ such that $p-q$ is an integer and $p'\ne q'$. Put $a=p+q+1$, $a'=|p-q|$, $b=p'+q'+1$, $b'=|p'-q'|$ and
+\[\mathcal E=b^2+b'^2-a^2-a'^2=2\bigl[p'(p'+1)+q'(q'+1)-p(p+1)-q(q+1)\bigr] .\]
+If $\mathcal E\ge8(J+1)(a+b)$, then $|\lambda|\ge\dfrac{(2J+1)\,\mathcal E}{13\pi\,b^2}$ for every non-zero eigenvalue $\lambda$ of $Q$.
+\end{theorem}
+Now let $J$ be half-odd. Then the sum of the four outer spins is half-odd, so exactly three of them are in one class mod $1$. We write
+\begin{equation}\label{names}p_1\le p_2\le p_3\ \text{ for these three spins, and }\ p_0\ \text{ for the fourth, the \emph{single spin}.}\end{equation}
+\begin{theorem}[the two largest spins of one class apart]\label{unif} For every $\varepsilon>0$ there is a constant $c_\varepsilon>0$ such that for all half-odd $J$ and all outer spins with
+\[p_3-p_2\ge\varepsilon\,r_4\]
+every non-zero eigenvalue of $Q$ satisfies $|\lambda|\ge c_\varepsilon J^{1/2}$. If moreover $J\ge\varepsilon\,r_4$, then $|\lambda|\ge c_\varepsilon J$.
+\end{theorem}
+\begin{theorem}[small common spin]\label{unifsmall} For every $\varepsilon>0$ there are constants $\delta_\varepsilon,c_\varepsilon>0$ such that for all half-odd $J\le\delta_\varepsilon r_4$ and all outer spins with $|p_0-p_1|\ge\varepsilon\,r_4$ every non-zero eigenvalue of $Q$ satisfies $|\lambda|\ge c_\varepsilon J^{1/2}$.
+\end{theorem}
+Now let $J$ be an integer. If exactly two outer spins are integers, Theorem \ref{expl} (i) is a bound for all of these spins. Otherwise the outer spins are in one class mod $1$.
+\begin{theorem}[integer $J$, the two middle spins apart]\label{intapart} For every $\varepsilon>0$ there is a constant $c_\varepsilon>0$ such that for all integers $J$ and all outer spins with
+\[r_3-r_2\ge\varepsilon\,r_4\]
+every non-zero eigenvalue of $Q$ satisfies $|\lambda|\ge c_\varepsilon(J+\frac12)$.
+\end{theorem}
+\begin{theorem}[integer $J$, the two middle spins close]\label{intclose} Let $J$ be an integer, let the outer spins be in one class mod $1$, and let $\delta=r_3-r_2$. Let $\lambda$ be a non-zero eigenvalue of $Q$.
+\begin{enumerate}\itemsep2pt
+\item[(i)] If $\delta=1$, then $|\lambda|\ge\dfrac{2J+1}{\pi\,(\pi+\frac52+2\log(2r_3))}$.
+\item[(ii)] If $0<\varepsilon<1$ and $r_1\le(1-\varepsilon)\,r_2$, then $|\lambda|\ge\dfrac{2J+1}{\pi\,(\pi+\frac12)}\,\varepsilon^{\delta/2}$.
+\item[(iii)] For every $\varepsilon>0$ there is a constant $A_\varepsilon\ge1$, which depends on $\varepsilon$ only, such that $|\lambda|\ge(2J+1)A_\varepsilon^{-1-\delta}$ whenever $|J-(r_4^2-r_1^2)^{1/2}|\ge\varepsilon\,r_4$.
+\end{enumerate}
+\end{theorem}
 
-\textbf{Which constants are explicit.} All constants in Theorem \ref{expl} are. By (i) and (iii) Theorem \ref{onespin} holds for integer $J$ with the explicit constant $2/(\pi(\pi2^N+\frac12))$. For half-odd $J$ its proof is by contradiction and gives no constant. In Theorem \ref{fixed} the constant for $J=\frac12$ and $J=1$ is explicit in \cite[Theorem 4]{P2}, namely $0.36$ and $\frac14$. For the other $J$
-the proof gives constants that could be computed but are not, if $J$ is an integer or $w\ge J$. For half-odd $J\ge\frac32$ and $w\le J-1$ the proof is a compactness argument and gives no constant.
+\textbf{How the parts fit together.} Since $J+r_1+r_2+r_3+r_4$, $2(r_1+r_2)$ and $2J$ are integers, $w-J$ is an integer. So either $w\ge J$ or $w\le J-1$, and the second case needs $J\ge1$ because $w\ge0$. The first case of Theorem \ref{fixed} is proved in Section \ref{far}. Let $w\le J-1$. If $J$ is an integer, then none, two or four of the outer spins are half-odd. If two are, Theorem \ref{expl} (i) applies; otherwise all four are in one class mod $1$, and this case is proved in Section \ref{near}. Half-odd $J$ is treated in Section \ref{halfodd}. Theorem \ref{perm} is proved in Section \ref{permsec}, Theorem \ref{onespin} in Section \ref{one}, and Theorem \ref{expl} in Sections \ref{intsec}, \ref{one} and \ref{more}. Theorem \ref{multi} is proved in Section \ref{twosec}. Theorems \ref{unif} and \ref{unifsmall} are proved in Section \ref{unifproof}; Sections \ref{rot} to \ref{measure} prepare this. Theorems \ref{intapart} and \ref{intclose} are proved in Section \ref{intunif}.
 
-\begin{corollary}\label{family} Let a sequence of spins in class $5.2$ be given such that the smallest non-zero $|\lambda|$ tends to $0$. Then $J\to\infty$ and all four outer spins tend to infinity. If $J$ is an integer for infinitely many members, then among these, up to finitely many, the outer spins are in one class mod $1$ and pairwise different, and $J/\rho\to0$.
+\textbf{Which constants are explicit.} All constants in Theorems \ref{expl} and \ref{multi} and in Theorem \ref{intclose} (i) and (ii) are. By Theorem \ref{expl} (i) and (iii) Theorem \ref{onespin} holds for integer $J$ with the explicit constant $2/(\pi(\pi2^N+\frac12))$. For half-odd $J$ its proof is by contradiction and gives no constant. In Theorem \ref{fixed} the constant for $J=\frac12$ and $J=1$ is explicit in \cite[Theorem 4]{P2}, namely $0.36$ and $\frac14$. For the other $J$
+the proof gives constants that could be computed but are not, if $J$ is an integer or $w\ge J$. For half-odd $J\ge\frac32$ and $w\le J-1$ the proof is a compactness argument and gives no constant. The constants in Theorems \ref{unif} and \ref{unifsmall} are not explicit either: the proofs are by contradiction and use a limit of the spins. Those in Theorems \ref{intapart} and \ref{intclose} (iii) are not explicit, because the proofs use compactness and the approximation of a function by polynomials.
+
+\begin{corollary}\label{family} Let a sequence of spins in class $5.2$ be given such that the smallest non-zero $|\lambda|$ tends to $0$. Then $J\to\infty$ and all four outer spins tend to infinity. If $J$ is an integer for infinitely many members, then among these, up to finitely many, the outer spins are in one class mod $1$ and pairwise different, $J/\rho\to0$ and $(r_3-r_2)/r_4\to0$. Moreover, for these integer $J$, $r_1/r_4\to1$ along every subsequence with $J/r_4\to0$; $r_1/r_2\to1$ and $J/r_4-(1-r_1^2/r_4^2)^{1/2}\to0$ along every subsequence with $(r_3-r_2)/\log J\to0$; and $J/\log r_3\to0$ along every subsequence with $r_3-r_2=1$. If $J$ is half-odd for infinitely many members, then among these $(p_3-p_2)/r_4\to0$, and $(p_0-p_1)/r_4\to0$ along every subsequence with $J/r_4\to0$. If infinitely many members have a splitting into pairs that satisfies the hypotheses of Theorem \ref{multi}, then $J\mathcal E/b^2\to0$ for these splittings.
 \end{corollary}
-\begin{proof} If $J$ or an outer spin were bounded on a subsequence, Theorem \ref{fixed} or Theorem \ref{onespin} would give a positive lower bound there. The rest is Theorem \ref{expl} (i), (ii), (iii).\end{proof}
+\begin{proof} If $J$ or an outer spin were bounded on a subsequence, Theorem \ref{fixed} or Theorem \ref{onespin} would give a positive lower bound there. Let $J$ be an integer. The first two statements are Theorem \ref{expl} (i), (ii), (iii). If $r_3-r_2\ge\varepsilon r_4$ on a subsequence, Theorem \ref{intapart} gives $|\lambda|\ge c_\varepsilon(J+\frac12)$ there. Let $J/r_4\to0$ and $r_1\le(1-\varepsilon)r_4$ on a subsequence. We use Theorem \ref{multi} with the pairs $p,q=r_1,r_2$ and $p',q'=r_3,r_4$. This is allowed, because $r_2-r_1$ is an integer and $r_3\ne r_4$ up to finitely many members. We have $\mathcal E\ge2[r_4(r_4+1)-r_1(r_1+1)]\ge2\varepsilon r_4^2$, which is larger than $8(J+1)(a+b)$ up to finitely many members. As $b\le3r_4$, Theorem \ref{multi} gives $|\lambda|\ge cJ\varepsilon$, a contradiction. Let $(r_3-r_2)/\log J\to0$ and $\varepsilon\in(0,1)$. Then the bounds in Theorem \ref{intclose} (ii) and (iii) tend to infinity, so only finitely many members satisfy the condition of (ii) or that of (iii). The last statement on integer $J$ is Theorem \ref{intclose} (i).
+
+Now let $J$ be half-odd. If $(p_3-p_2)/r_4$ did not tend to $0$, there would be an $\varepsilon>0$ and a subsequence to which Theorem \ref{unif} applies, and $|\lambda|\ge c_\varepsilon J^{1/2}\ge c_\varepsilon/\sqrt2$ there. In the same way the next statement follows from Theorem \ref{unifsmall}, and the last one from Theorem \ref{multi}.\end{proof}
+
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{1.6cm}|>{\raggedright\arraybackslash}p{6.1cm}|l|l|l}
+$J$ & outer spins & $|\lambda|\ge$ & Theorem & constant\\\hline
+fixed & all & $c_J$ & \ref{fixed} & partly explicit\\
+any & one of them at most $N$ & $c_N(J+\frac12)$ & \ref{onespin} & partly explicit\\
+integer & exactly two are integers & $(2J+1)/\pi$ & \ref{expl} (i) & explicit\\
+integer & two are equal & $(2J+1)/\pi^2$ & \ref{expl} (ii) & explicit\\
+integer & one class mod $1$, $J\ge\varepsilon\rho$ & $c\,\varepsilon$ & \ref{expl} (iii) & explicit\\
+any & a splitting with $K\ge32J/\varepsilon^2$ & $c\,J^{1/2}/\varepsilon$ & \ref{expl} (v) & explicit\\
+half-odd & two are equal to $p$, $J^2\ge\varepsilon\,p\,(q+q'+J)$ & $c\,\varepsilon$ & \ref{expl} (vi) & explicit\\
+any & a splitting with $p-q$ an integer, $p'\ne q'$, $\mathcal E\ge8(J+1)(a+b)$ and $J\mathcal E\ge\varepsilon b^2$ & $c\,\varepsilon$ & \ref{multi} & explicit\\
+half-odd & $p_3-p_2\ge\varepsilon r_4$ & $c_\varepsilon J^{1/2}$ & \ref{unif} & not explicit\\
+half-odd & $J\le\delta_\varepsilon r_4$ and $|p_0-p_1|\ge\varepsilon r_4$ & $c_\varepsilon J^{1/2}$ & \ref{unifsmall} & not explicit\\
+integer & $r_3-r_2\ge\varepsilon r_4$ & $c_\varepsilon(J+\frac12)$ & \ref{intapart} & not explicit\\
+integer & one class mod $1$, $r_3-r_2=1$, \mbox{$J\ge\varepsilon\log(2r_3)$} & $c\,\varepsilon$ & \ref{intclose} (i) & explicit\\
+integer & one class mod $1$, $r_3-r_2\le\delta$, \mbox{$r_1\le(1-\varepsilon)r_2$} & $c\,\varepsilon^{\delta/2}(J+\frac12)$ & \ref{intclose} (ii) & explicit\\
+integer & one class mod $1$, $r_3-r_2\le\delta$, \mbox{$|J-(r_4^2-r_1^2)^{1/2}|\ge\varepsilon r_4$} & $c_{\varepsilon,\delta}\,(J+\frac12)$ & \ref{intclose} (iii) & not explicit\\\hline
+half-odd & $p_3-p_2=o(r_4)$, and $p_0-p_1=o(r_4)$ if $J=o(r_4)$ & \multicolumn{3}{l}{not covered in this paper}\\
+integer & one class mod $1$, pairwise different, \mbox{$J=o(\rho)$}, $r_3-r_2=o(r_4)$, and \mbox{$r_4-r_1=o(r_4)$} if \mbox{$J=o(r_4)$} & \multicolumn{3}{l}{not covered in this paper}\\
+\end{tabular}
+\caption{Which spins are covered by which theorem. $c$ is an absolute constant. In the line of Theorem \ref{expl} (v) $K$ and $\varepsilon$ are the numbers defined there; in the other lines $\varepsilon>0$ and $\delta\ge0$ are any numbers. The last two lines apply only as far as no other line does. They say what this paper does not cover; we do not claim that every set of spins in them is undecided. Theorem \ref{expl} (iv) is not listed; under its conditions it gives a uniform bound if $\min(p,q)$ is at most $\frac1{2\pi}\log J$ plus a constant.}\label{cover}
+\end{table}
 
 \subsection{What is used from \cite{P2}}
 Let $|l,k\rangle$ be the basis of the states with total spin $J$ in which $\Lv$ has spin $l$ and $\M$ has spin $k$. Put
@@ -589,8 +645,314 @@ On $T$ we have $k+J+1\le b+J$ and $l\le a$. There are at most two hops of each k
 \[\norm{D^{-1}\mathcal BD}\le1.97\cdot2\,\Bigl[2(b+J)\frac a{\sqrt3}+2a\,\frac b2\Bigr]\le8.6\,a(b+J) .\]
 Hence $|\lambda|\ge\frac{1.9J^2}{34.4\,a(b+J)}\ge\frac{J^2}{19\,a(b+J)}$ for $C$.\qed
 
+\section{Two multipliers: proof of Theorem \ref{multi}}\label{twosec}
+\begin{lemma}\label{twomult} Let $j_2+j_3$ be an integer and $F$ a real function on $S$. Let $\alpha$ be a function of $s$ and $\beta$ a function of $d$ with $\beta(J+1)=0$. With $\mathcal R$, $\mathcal R'$ from Section \ref{more} put
+\[\mathcal BF=\alpha(\mathcal R^*F-\mathcal RF)+\beta(\mathcal R'^*F-\mathcal R'F),\]
+with $\alpha,\beta$ taken at the point where $\mathcal BF$ is evaluated. Let $\zeta$ be the restriction of $\Z F$ to the points of $R$ with $d=J+1$. Then
+\begin{equation}\label{twoid}\sum_Sq\,F^2+\sum_{d=J+1}\alpha(s)\,\zeta^2=\sum_T(\Z_{TS}F)(\mathcal BF),\end{equation}
+\[q=x_l^2[\alpha(s-1)+\beta(d-1)]-x_{l+1}^2[\alpha(s+1)+\beta(d+1)]+y_k^2[\beta(d+1)-\alpha(s-1)]+y_{k+1}^2[\alpha(s+1)-\beta(d-1)] .\]
+On $S$ we have $s\ge J+1$ and $-J+1\le d\le J$. If $J$ is an integer, then $d\le J-1$ on $S$ and $\zeta=0$.
+\end{lemma}
+\begin{proof} As $l$ is an integer and $l-k-J$ is one, $k-J$ is an integer. So $s-J=(d+J)+2(k-J)$ is odd on $S$, and $s\ge J+1$. Since $d+J$ is odd, $d\ge-J+1$, and $d=J$ is possible only if $2J$ is odd. So a neighbour in $R$ of a node of $S$ is in $T$ or has $d=J+1$, and the second case occurs only for half-odd $J$.
+
+Since $\Z=\mathcal R+\mathcal R^*=\mathcal R'+\mathcal R'^*$, the sum of $(\Z F)(\mathcal BF)$ over all of $R$ is
+\[\sum\alpha\bigl[(\mathcal R^*F)^2-(\mathcal RF)^2\bigr]+\sum\beta\bigl[(\mathcal R'^*F)^2-(\mathcal R'F)^2\bigr] .\]
+The first sum is computed in Lemma \ref{ladder}. In the second the product $F(l-1,k)F(l,k-1)$ occurs in $(\mathcal R'F)^2$ at $(l,k)$ and in $(\mathcal R'^*F)^2$ at $(l-1,k-1)$, both times with the factor $2x_ly_k$ and with the same $d$. So these terms cancel. The coefficient of $F(l,k)^2$ in both sums together is $q$. At the points with $d=J+1$ we have $\beta=0$, and $\mathcal R^*F=0$ because $S$ has no level $J+2$. So there $\zeta=\mathcal RF$ and $\mathcal BF=-\alpha\zeta$, and these points contribute $-\sum\alpha\zeta^2$.\end{proof}
+
+We also need an identity that holds for every $z\in\{b',\dots,b-1\}$,
+\begin{equation}\label{comb}(2z-1)y_z^2-(2z+3)y_{z+1}^2=2z^2+2z+1-b^2-b'^2 ,\end{equation}
+and the same for $x$ with $a,a'$. For $z>\frac12$ insert \eqref{partial}: the terms with $\kappa_Y$ cancel, since $\frac{2z-1}{z^2-1/4}=\frac{2z+3}{(z+1)^2-1/4}$, and the rest is a direct calculation. If $z=b'=\frac12$, then the first term is $0$ and $y_{3/2}^2=\frac14(b^2-\frac94)$. If $z=b'=0$, then $y_0=0$ and $y_1^2=\frac13(b^2-1)$. In both cases \eqref{comb} holds.
+
+\textbf{Proof of Theorem \ref{multi}.} By Theorem \ref{perm} let $\{j_2,j_3\}$ be the first pair. Then $j_2+j_3$ is an integer, and $b'\ge\frac12$, so $\kappa_Y\ge0$. Take
+\[\alpha(s)=s+J+2,\qquad\beta(d)=d-J-1 .\]
+The four brackets in $q$ are $2l-1$, $2l+3$, $-(2k+2J+1)$ and $2k+2J+5$. So by \eqref{comb} for $x$ and for $y$
+\begin{equation}\label{qB}q=\mathcal E+2(l^2-k^2)+2(l-k)-2(J+1)(y_k^2-y_{k+1}^2) .\end{equation}
+By \eqref{vone} $2(y_k^2-y_{k+1}^2)=k+\frac12-\kappa_Y/\varpi(k)\le k+\frac12$ if $k>\frac12$. If $k=\frac12$, then $b'=\frac12$, $y_k=0$, and the left side is not positive. So on $S$, where $d\ge-J$, $s\le a+b-2$ and $k\le b-1$,
+\[q\ge\mathcal E+2d(s+1)-(J+1)(k+\tfrac12)\ge\mathcal E-2J(a+b)-(J+1)b\ge\mathcal E-3(J+1)(a+b)\ge\tfrac58\mathcal E .\]
+
+Next we bound $\mathcal BF$. For the hops in $l$ its elements are $\pm(\alpha+\beta)x$, for the hops in $k$ they are $\pm(\alpha-\beta)y$. On $T$ we have $\alpha+\beta=2l+1\le2a$ and $\alpha-\beta=2k+2J+3\le2b+2J+1$. The matrix that has the elements $x_l$ below and $-x_l$ above the diagonal becomes $\pm iX$ after multiplication of the basis vectors with the phases $i^{\,l}$. So by (F2) its norm is $\norm X=2\min(j_2,j_3)\le a$, and for $y$ it is at most $b$. Hence, with the norm over the points of $T$,
+\[\norm{\mathcal BF}_T\le\bigl(2a^2+(2b+2J+1)b\bigr)\norm F .\]
+From $8(J+1)(a+b)\le\mathcal E\le b^2+b'^2\le2b^2$ we get $J+1\le\frac b4$, and $\mathcal E>0$ gives $a^2\le2b^2$. So the bracket is at most $4b^2+\frac52b^2=\frac{13}2b^2$. Since $\alpha>0$, Lemma \ref{twomult} gives $\frac12\mathcal E\norm F^2\le\norm{\Z_{TS}F}\cdot\frac{13}2b^2\norm F$. So $\sigma\ge\mathcal E/(13b^2)$, and \eqref{sv} gives the bound for $C$. For $Q$ it is doubled.\qed
+
+\textbf{Example.} Theorem \ref{multi} is not contained in Theorem \ref{expl}. Let $J=4000$ and let the outer spins be $10^6$, $10^6+10^4$, $10^6+2\cdot10^4$, $10^6+3\cdot10^4$. For the first two and the last two as pairs $\mathcal E/(8(J+1)(a+b))>1.2$, and Theorem \ref{multi} gives $|\lambda|\ge7.5$. Here (i), (ii) and (vi) do not apply, the bounds (iii) and (iv) are tiny, and in (v) the number $K$ is too small for each of the three splittings.
+
+\section{Two rotating vectors}\label{rot}
+The next two lemmas are about the classical motion that belongs to $\Z$. Let $0\le\varrho_1\le\varrho_2$ and $0\le\varrho_3\le\varrho_4$, let $\chi$ be real, and for real $t$ put
+\begin{equation}\label{orbit}l(t)=|\varrho_1+\varrho_2e^{it}|,\qquad k(t)=|\varrho_3+\varrho_4e^{i(t-\chi)}|,\qquad d(t)=l(t)-k(t),\quad s(t)=l(t)+k(t) .\end{equation}
+\begin{lemma}\label{arcs} (i) If $\varrho_2\le\varrho_4$, then $d$ has no local minimum with a positive value. (ii) If $\varrho_2<\varrho_4$ and $d$ has a local minimum with the value $-K\le0$, then $K>0$ and $d(t)<K$ for all $t$.
+\end{lemma}
+\begin{proof} \emph{Normal form.} Fix $t_0$ and put $l_0=l(t_0)$, $k_0=k(t_0)$. Turn the plane such that the vector $\varrho_1+\varrho_2e^{it_0}$ becomes the real number $l_0\ge0$, and write it as $(\frac{l_0}2-w)+(\frac{l_0}2+w)$, where the second summand is the one that rotates. With $w=\frac{\delta_1}2+iH_1$, $c=\cos\frac u2$, $S_u=\sin\frac u2$ the vector at the time $t_0+u$ is
+\[\bigl(\tfrac{l_0}2-w\bigr)+e^{iu}\bigl(\tfrac{l_0}2+w\bigr)=e^{iu/2}\bigl(l_0c+2iwS_u\bigr) .\]
+So, and in the same way for $k$,
+\begin{equation}\label{normal}l^2=(l_0c-2H_1S_u)^2+\delta_1^2S_u^2,\qquad k^2=(k_0c-2H_2S_u)^2+\delta_2^2S_u^2,\end{equation}
+\[\varrho_2^2=\tfrac14(l_0+\delta_1)^2+H_1^2,\quad\varrho_1^2=\tfrac14(l_0-\delta_1)^2+H_1^2,\quad\varrho_4^2=\tfrac14(k_0+\delta_2)^2+H_2^2,\quad\varrho_3^2=\tfrac14(k_0-\delta_2)^2+H_2^2 .\]
+We have $l_0\delta_1=\varrho_2^2-\varrho_1^2\ge0$, so $\delta_1\ge0$ if $l_0>0$. If $l_0=0$, the direction of the turned plane is free and we choose $\delta_1=0$. In the same way $\delta_2\ge0$. If $l_0>0$, expansion of \eqref{normal} in $u$ gives $l'=-H_1$ and $l''=-\frac14(l_0-\delta_1^2/l_0)$ at $t_0$, and if $k_0>0$ the same holds for $k$.
+
+\emph{The points with $k_0=0$.} Let $d$ have a local minimum at $t_0$ and $k_0=0$. If $l_0>0$, then $l$ is smooth at $t_0$ and $k=\varrho_4|u|+O(u^2)$, so a local minimum needs $\varrho_4=0$. Then $\varrho_2=0$ and $l_0=0$, a contradiction. If $l_0=0$, then the value is $0$, and $d=(\varrho_2-\varrho_4)|u|+O(u^2)$, which is not a local minimum if $\varrho_2<\varrho_4$. So $k_0=0$ occurs neither in (i) nor in (ii).
+
+\emph{(i)} Let $d$ have a local minimum with the value $d_0=l_0-k_0>0$. Then $l_0,k_0>0$ and $d'=0$, so $H_1=H_2$. Now $\varrho_4\ge\varrho_2$ gives $k_0+\delta_2\ge l_0+\delta_1$, so $\delta_2\ge\delta_1+d_0>\delta_1$, and $\delta_2^2/k_0\ge\delta_1^2/l_0$. Hence $d''=-\frac14(d_0+\delta_2^2/k_0-\delta_1^2/l_0)<0$, a contradiction.
+
+\emph{(ii)} Let first $K=0$. Then $l_0=k_0>0$, again $H_1=H_2$, and $\varrho_4>\varrho_2$ gives $\delta_2>\delta_1$. So $d''<0$, a contradiction. So $K>0$ and $k_0=l_0+K$. Suppose that $d\ge K$ somewhere. By continuity there is a $u$ with $l=k+K$, and $S_u\ne0$ there. Then
+\begin{equation}\label{lkK}2Kk=l^2-k^2-K^2 .\end{equation}
+Let $l_0>0$. Then $H_1=H_2=:H$, and $\varrho_4>\varrho_2$ gives $0\le\delta_1<\delta_2+K$. With $l_0-k_0=-K$, $l_0+k_0=2k_0-K$ and $K^2=K^2c^2+K^2S_u^2$, \eqref{normal} gives
+\[l^2-k^2-K^2=-2Kc(k_0c-2HS_u)+(\delta_1^2-\delta_2^2-K^2)S_u^2<2K\bigl[-c(k_0c-2HS_u)+S_u\cdot\delta_2S_u\bigr] .\]
+By the Cauchy--Schwarz inequality the right side is at most $2K\bigl[(k_0c-2HS_u)^2+\delta_2^2S_u^2\bigr]^{1/2}=2Kk$. This contradicts \eqref{lkK}.
+
+Let $l_0=0$. Then $\varrho_1=\varrho_2$, $k_0=K$ and $l^2=4\varrho_2^2S_u^2<4\varrho_4^2S_u^2=[(K+\delta_2)^2+4H_2^2]S_u^2$. So
+\[l^2-k^2-K^2<(K^2+2K\delta_2)S_u^2+4KH_2cS_u-K^2c^2-K^2=2K\bigl[-c(Kc-2H_2S_u)+\delta_2S_u^2\bigr]\le2Kk ,\]
+the same contradiction.\end{proof}
+
+\begin{corollary}\label{arccor} Let $\varrho_2<\varrho_4$ and $j>0$. (a) Let $I$ be a closed arc of the $t$-circle such that $d=j$ at its ends, which may be the same point, and $d<j$ inside. Then $\min_Id<-j$. (b) If $d\le j$ everywhere and $d=j$ somewhere, then $\min d<-j$.
+\end{corollary}
+\begin{proof} In (a) the minimum over $I$ is attained inside, in (b) we take the minimum over the circle. Both are values of local minima. By Lemma \ref{arcs} (i) such a value is $-K\le0$, and by (ii) $j<K$, because $j$ is a value of $d$.\end{proof}
+
+\begin{lemma}\label{leave} Let $\varrho_1\le\varrho_2<\varrho_3\le\varrho_4$ and $j\ge0$. Then $|l(t)-k(t)|\le j\le l(t)+k(t)$ does not hold for all $t$.\end{lemma}
+\begin{proof} Suppose it holds for all $t$. Put $z=e^{it}$, $e=-e^{i\chi}$, $L=\varrho_1+\varrho_2z$ and $M=\varrho_4e-\varrho_3z$. Then $|L|=l$ and $|M|=|\varrho_4+\varrho_3e^{i(t-\chi)}|=k$. We have
+\[L+M=c_*-(\varrho_3-\varrho_2)z,\qquad c_*=\varrho_1+\varrho_4e .\]
+If $\bar LM$ is real and $\ge0$ at a point, then $|L+M|=l+k\ge j$ there, and if it is real and $\le0$, then $|L+M|=|l-k|\le j$.
+
+\emph{The points where $\bar LM$ is real.} Let $\xi=\varrho_1\varrho_3+\varrho_2\varrho_4e$ and $P=\varrho_1\varrho_4\operatorname{Im}e$. For $|z|=1$ we get $\operatorname{Im}\bar LM=P-\operatorname{Im}(\bar\xi z)$. Moreover
+\begin{equation}\label{Q2}|\xi|^2-P^2=(\varrho_1\varrho_4\operatorname{Re}e+\varrho_2\varrho_3)^2+(\varrho_2^2-\varrho_1^2)(\varrho_4^2-\varrho_3^2)=:Q^2,\qquad Q\ge0 .\end{equation}
+If $\xi\ne0$, the zeros are $z_\pm=(\pm Q+iP)\,\xi/|\xi|^2$. Let $g_\pm$ be the real values of $\bar LM$ there. We claim $g_+\ge0\ge g_-$. From $\operatorname{Re}\bar LM=\varrho_1\varrho_4\operatorname{Re}e-\varrho_2\varrho_3+\operatorname{Re}((\varrho_2\varrho_4\bar e-\varrho_1\varrho_3)z)$ and
+$\operatorname{Re}\bigl((\varrho_2\varrho_4\bar e-\varrho_1\varrho_3)\xi\bigr)=\varrho_2^2\varrho_4^2-\varrho_1^2\varrho_3^2$ we get
+\[g_+-g_-=2Q\,\frac{\varrho_2^2\varrho_4^2-\varrho_1^2\varrho_3^2}{|\xi|^2}\ge0 .\]
+So it is enough to show
+\begin{equation}\label{gg}g_+g_-=-(\varrho_2^2-\varrho_1^2)(\varrho_4^2-\varrho_3^2) .\end{equation}
+At $z=z_\pm$ we have $g=z^{-1}(\varrho_1z+\varrho_2)(\varrho_4e-\varrho_3z)$, and $z_\pm$ are the roots of the polynomial $z(\bar LM-L\bar M)=\xi+2iPz-\bar\xi z^2$. For a polynomial with these roots and the leading coefficient $-\bar\xi$, the values at $-\varrho_2/\varrho_1$ and at $\varrho_4e/\varrho_3$ give
+\begin{align*}\prod_\pm(\varrho_1z_\pm+\varrho_2)&=\frac{\xi\varrho_1^2-2iP\varrho_1\varrho_2-\bar\xi\varrho_2^2}{-\bar\xi}=\varrho_2^2-\varrho_1^2,\\
+\prod_\pm(\varrho_4e-\varrho_3z_\pm)&=\frac{\xi\varrho_3^2+2iP\varrho_3\varrho_4e-\bar\xi\varrho_4^2e^2}{-\bar\xi}=(\varrho_4^2-\varrho_3^2)\,\frac\xi{\bar\xi} .\end{align*}
+Here we inserted $\xi$, $2iP=\varrho_1\varrho_4(e-\bar e)$ and $e\bar e=1$: the first numerator is $-(\varrho_2^2-\varrho_1^2)\bar\xi$, the second is $-(\varrho_4^2-\varrho_3^2)\xi$. The results are polynomial identities and hold for $\varrho_1=0$ too. As $z_+z_-=-\xi/\bar\xi$, \eqref{gg} follows.
+
+\emph{Comparison.} So $|L+M|(z_+)\ge j\ge|L+M|(z_-)$. On the other hand
+\[|L+M|^2(z_-)-|L+M|^2(z_+)=2(\varrho_3-\varrho_2)\operatorname{Re}\bigl(\bar c_*(z_+-z_-)\bigr)=\frac{4(\varrho_3-\varrho_2)Q}{|\xi|^2}\,G,\]
+\[G=\operatorname{Re}(\bar c_*\xi)=\varrho_1^2\varrho_3+\varrho_2\varrho_4^2+\varrho_1\varrho_4(\varrho_2+\varrho_3)\operatorname{Re}e\ \ge\ (\varrho_4-\varrho_1)(\varrho_2\varrho_4-\varrho_1\varrho_3)\ge0 .\]
+So $\xi=0$ or $QG=0$. We go through the cases. Note that $\varrho_4\ge\varrho_3>0$ and $\varrho_4>\varrho_1$.
+
+\emph{Case 1: $\varrho_2\varrho_4=\varrho_1\varrho_3$.} Then $\varrho_1=\varrho_2=0$, or $\varrho_1=\varrho_2=\varrho>0$ and $\varrho_3=\varrho_4=\varrho'>\varrho$. In the first case $l=0$, so $k(t)=j$ for all $t$, which is impossible since $\varrho_3\varrho_4>0$. In the second case $l=0$ at $t=\pi$ gives $j=k=2\varrho'|\sin\frac\chi2|$, and $k=0$ at $t=\chi+\pi$ gives $j=l=2\varrho|\sin\frac\chi2|$. So $j=0$ and $e^{i\chi}=1$. Then $|l-k|=2(\varrho'-\varrho)|\cos\frac t2|$ is not $\le0$ for all $t$.
+
+\emph{Case 2: $\varrho_2\varrho_4>\varrho_1\varrho_3$.} Then $|\xi|\ge\varrho_2\varrho_4-\varrho_1\varrho_3>0$ and $G>0$, so $Q=0$. By \eqref{Q2} $\varrho_1\varrho_4\operatorname{Re}e=-\varrho_2\varrho_3$, and $\varrho_1=\varrho_2$ or $\varrho_3=\varrho_4$. If $\varrho_3=\varrho_4$, the first equation gives $\varrho_2=-\varrho_1\operatorname{Re}e\le\varrho_1$, so $\varrho_1=\varrho_2$ and we are in Case 1. So $\varrho_3<\varrho_4$, $\varrho_1=\varrho_2=\varrho>0$ and $\operatorname{Re}e=-\varrho_3/\varrho_4\in(-1,0)$. At $z=-1$ we have $l=0$ and $M=i\varrho_4\operatorname{Im}e$, so $j=k=\varrho_4|\operatorname{Im}e|>0$. At $z=-e^{i\epsilon}$ we have $l=\varrho|\epsilon|+O(\epsilon^2)$ and $M=i(\varrho_4\operatorname{Im}e+\varrho_3\epsilon)+O(\epsilon^2)$. For small $\epsilon\ne0$ with the sign of $\operatorname{Im}e$ this gives $k-l=j+(\varrho_3-\varrho)|\epsilon|+O(\epsilon^2)>j$, a contradiction.\end{proof}
+
+\section{Functions near the open side}\label{strip}
+In this section and in Sections \ref{measure} and \ref{unifproof} $J$ is half-odd, and we use the pairs
+\begin{equation}\label{pairsU}\{j_2,j_3\}=\{p_1,p_2\},\qquad\{j_4,j_5\}=\{p_3,p_0\},\qquad N:=r_4=\max(p_3,p_0) .\end{equation}
+By Theorem \ref{perm} the spectrum of $C$ does not depend on the order of the outer spins, so this is no restriction. Now $a+a'=2p_2+1$ and $b+b'=2N+1$. All $l$ are integers, all $k$ are half-odd, and $b'\ge\frac12$. By Lemma \ref{twomult} the only points outside $T$ that $\Z$ reaches from $S$ are those with $d=J+1$. We call $d=J$ the \emph{open side}. We have $J\le4N$, $\norm X\le2N$, $\norm Y\le2N$ by (F2), and $a,b\le2N+1$.
+
+\begin{lemma}\label{stripl} For every $c_0>0$ there are $\varepsilon_0,c,N_0>0$ such that for $N\ge N_0$ and $J\ge c_0N$
+\[\norm{\Z_{TS}F}\ge c\norm F\qquad\text{for every $F$ on $S$ that vanishes at all nodes with $d<J-\varepsilon_0N$.}\]
+The number $\varepsilon_0$ may be replaced by any smaller positive number.\end{lemma}
+\begin{proof} We use Lemma \ref{twomult} with $\beta=0$ and $\alpha(J)=1$, $\alpha(s+1)=\alpha(s-1)(1+\frac{2\phi(s)}N)$ for $s=J+1,J+3,\dots$, where $\phi(s)\in\{0,K\}$ and the number $K$ depends only on $c_0$. There are at most $2N$ steps, so $1\le\alpha\le e^{4K}$. With $v=x_l^2-x_{l+1}^2-y_k^2+y_{k+1}^2$
+\begin{equation}\label{qstrip}\frac q{\alpha(s-1)}=v+\frac{2\phi(s)}N\,(y_{k+1}^2-x_{l+1}^2) .\end{equation}
+We choose $\phi$ such that this is at least $cN$ at all nodes of $S$ with $d\ge J-\varepsilon_0N$. Then \eqref{twoid} gives $cN\norm F^2\le\norm{\Z_{TS}F}\,e^{4K}(\norm X+\norm Y)\norm F$, and the lemma follows. In the whole proof $\varepsilon_0\le\frac{c_0}2$, so
+\[l\ge d\ge\tfrac{c_0}2N .\]
+Letters $C$ denote constants that depend only on $c_0$, and $N$ is large.
+
+\emph{Preparation.} Let $\delta_1=aa'/l$, $\delta_2=bb'/k$ and
+\begin{align*}f(l)&=\frac{(a^2-l^2)(l^2-a'^2)}{l^2}=(a+a')^2-(l+\delta_1)^2,\\g(k)&=\frac{(b^2-k^2)(k^2-b'^2)}{k^2}=(b+b')^2-(k+\delta_2)^2 .\end{align*}
+By \eqref{xy} and \eqref{vone}, as $l\ge\frac{c_0}2N$,
+\begin{equation}\label{fx}4x_{l+1}^2=f(l)+O(N),\qquad\frac{\kappa_X}{\varpi(l)}=\frac{\delta_1^2}l+O(1),\qquad2v\ge l-k-\frac{\kappa_X}{\varpi(l)}+\frac{\kappa_Y}{\varpi(k)} ,\end{equation}
+with equality in the last relation if $k>\frac12$. If $k=\frac12$, then $b'=\frac12$, $\kappa_Y=0$, and the last fraction is read as $0$. As $\kappa_Y\ge0$, we have
+\begin{equation}\label{rough}2v\ge-CN .\end{equation}
+For $k\ge\kappa_0N$ with a fixed $\kappa_0>0$ also $4y_{k+1}^2=g(k)+O(N)$ and $\kappa_Y/\varpi(k)=\delta_2^2/k+O(1)$, where the constants depend on $\kappa_0$ too. Put
+\[\eta=\tfrac1{32}c_0^2 .\]
+
+\emph{(1) Let $k\ge\kappa_0N$ and $g(k)\le f(l)+\eta N^2$. Then $2v\ge\frac{c_0}2N-O(1)$.} As $a+a'\le b+b'$, we get $(k+\delta_2)^2\ge(l+\delta_1)^2-\eta N^2$. Since $\eta N^2\le l^2$, this gives $k+\delta_2\ge l+\delta_1-\eta N^2/l\ge l+\delta_1-\frac{c_0}2N$. As $l-k\ge\frac{c_0}2N$, we have $\delta_2\ge\delta_1$. Now $k<l$ gives $\delta_2^2/k\ge\delta_1^2/l$, and the claim follows from \eqref{fx}.
+
+\emph{(2) Let $k\ge\kappa_0N$ and $g(k)\ge f(l)+\frac\eta4N^2$. Then for $\phi=K$ the right side of \eqref{qstrip} is at least $N$, if $K\ge K_1(c_0)$ and $N$ is large.} It is at least $-CN+\frac{2K}N\cdot\frac14\bigl(\frac\eta4N^2-O(N)\bigr)$.
+
+\emph{(3) Small $k$.} There are $\kappa_1,\delta>0$, depending on $c_0$ and $K$, such that for $b'<\delta N$ and $k\le2\kappa_1N$ the right side of \eqref{qstrip} is at least $N$ for $\phi=K$, if $K\ge K_2(c_0)$ and $N$ is large. To see this, note that $b\ge a+a'-\delta N$ and $f(l)\le(a+a')^2-l^2$. So with $l^2\ge\frac{c_0^2}4N^2=8\eta N^2$ and $\delta$ small
+\[b^2-f(l)\ge l^2-7\delta N^2\ge4\eta N^2 .\]
+Let $C_1$ be a large number that depends on $\eta$ only. First let $b'=\frac12$ or $k+1\ge C_1b'$. If $b'=\frac12$, then $4y_{k+1}^2=b^2-(k+1)^2$ by \eqref{partial}. If not, then $4y_{k+1}^2\ge(b^2-(k+1)^2)(1-C_1^{-2})$. So in both cases $4y_{k+1}^2\ge b^2-2\eta N^2$, if $\kappa_1$ is small and $C_1$ large. With \eqref{fx} $4(y_{k+1}^2-x_{l+1}^2)\ge2\eta N^2-O(N)$, and \eqref{rough} gives the claim for large $K$.
+Now let $b'\ge\frac32$ and $k+1<C_1b'$. Then $\varpi(k)\le(k+1)^3\le(C_1b')^3$ and $\kappa_Y\ge\frac12b^2b'^2\ge\frac12N^2b'^2$. So $\kappa_Y/\varpi(k)\ge\frac{N^2}{2C_1^3b'}\ge\frac N{2C_1^3\delta}$. The term with $\phi$ in \eqref{qstrip} is at least $-\frac{2K}N\norm X^2\ge-8KN$. So the claim holds if $\delta$ is small enough, depending on $K$ and $C_1$.
+
+\emph{Choice of $\phi$.} For given $s$ let $(l_J,k_J)=(\frac{s+J}2,\frac{s-J}2)$; this is the point with $d=J$. If $b'<\delta N$ and $k_J\le\kappa_1N$, put $\phi(s)=K$. In all other cases put $\phi(s)=K$ if $g(k_J)\ge f(l_J)+\frac\eta2N^2$, and $\phi(s)=0$ if not. Here $f$ and $g$ are defined by their second formulas, also outside the ranges of $l$ and $k$.
+
+Let $(l,k)\in S$ with this $s$ and $d\ge J-\varepsilon_0N$. Then $0\le k-k_J=l_J-l\le\frac{\varepsilon_0}2N$. In the first case $k\le2\kappa_1N$ if $\varepsilon_0\le2\kappa_1$, and (3) applies. In the other cases $k\ge k_J>\kappa_1N$ or $k\ge b'\ge\delta N$. Put $\kappa_0=\min(\kappa_1,\delta)$. For $\varepsilon_0\le\kappa_0$ we have $k_J\ge\frac12\kappa_0N$. On $k\ge\frac12\kappa_0N$ and $l\ge\frac{c_0}2N$ the derivatives of $g$ and $f$ are $O(N)$. So for small $\varepsilon_0$ the number $g(k)-f(l)$ differs from $g(k_J)-f(l_J)$ by at most $\frac\eta4N^2$. Hence (2) applies if $\phi(s)=K$, and (1) if $\phi(s)=0$; in (1) the quotient \eqref{qstrip} is $v$. The numbers are chosen in the order $\eta$, $C_1$, $\kappa_1$, $K$, $\delta$, $\varepsilon_0$, $N_0$.\end{proof}
+
+\section{A measure on classical orbits}\label{measure}
+We keep the pairs \eqref{pairsU}. Let a sequence of spins be given with $N\to\infty$, $J/N\to j>0$, $p_i/N\to h_i$ for $i=0,1,2,3$. On $S$ let $F$ be real functions with $\norm F=1$ and $\norm{\Z_{TS}F}\to0$. From these data we construct a measure on the orbits \eqref{orbit}. This is the usual semiclassical limit; since there are only six operators, all steps can be written down.
+
+\subsection{The matrix of $k(k+1)$ in the eigenbasis of $Y$}
+\begin{lemma}\label{tri} Let $j_4,j_5\ge\frac12$ be any two spins, $g_2=j_4(j_4+1)+j_5(j_5+1)$, and let $v_m$, $|m|\le\min(j_4,j_5)$, be the orthonormal real eigenvectors of $Y$, $Yv_m=2mv_m$. Let $U$ be the diagonal matrix with the elements $k(k+1)$. If the signs of the $v_m$ are chosen suitably, then
+\[Uv_m=(g_2-2m^2)v_m+e_mv_{m+1}+e_{m-1}v_{m-1},\qquad e_m=\bigl[(j_4-m)(j_4+m+1)(j_5-m)(j_5+m+1)\bigr]^{1/2} .\]
+The same holds for $X$, $l(l+1)$, $j_2$, $j_3$.\end{lemma}
+\begin{proof} We claim
+\begin{equation}\label{hahn}[U,[U,Y]]=2(UY+YU),\qquad[Y,[Y,U]]=2Y^2+4U-4g_2 .\end{equation}
+In both sides of the first equation only the elements between $k-1$ and $k$ are not $0$. The difference of the values of $U$ is $2k$, their sum is $2k^2$, so both sides are $4k^2y_k$. In the second equation only the elements between $k$ and $k$ and between $k$ and $k\pm2$ can be different from $0$. The element between $k$ and $k+2$ is $y_{k+1}y_{k+2}$ times $U_k-2U_{k+1}+U_{k+2}=2$ on the left, and the same on the right. The diagonal element of $[Y,[Y,U]]-2Y^2$ is
+\[4ky_k^2-4(k+1)y_{k+1}^2-2y_k^2-2y_{k+1}^2=2\bigl[(2k-1)y_k^2-(2k+3)y_{k+1}^2\bigr],\]
+which is $4k(k+1)+2-2(b^2+b'^2)=4k(k+1)-4g_2$ by \eqref{comb}. This proves \eqref{hahn}.
+
+Let $U_{mm'}$ be the elements of $U$ in the basis $v_m$. The second equation says $4(m-m')^2U_{mm'}=4U_{mm'}+(8m^2-4g_2)\delta_{mm'}$. So $U_{mm'}=0$ unless $|m-m'|\le1$, and $U_{mm}=g_2-2m^2$. Let $u_m=U_{m,m+1}^2$. The diagonal element of the first equation is $4(u_{m-1}-u_m)=8m(g_2-2m^2)$. The numbers $e_m^2=\prod_{i=4,5}(j_i(j_i+1)-m(m+1))$ satisfy the same recursion, because $m(m+1)-m(m-1)=2m$ and $m(m+1)+m(m-1)=2m^2$. For $m=\min(j_4,j_5)$ both $u_m$ and $e_m$ are $0$. So $u_m=e_m^2$ for all $m$. As $U$ and the $v_m$ are real, $U_{m,m+1}=\pm e_m$, and we choose the signs of the $v_m$ one after the other such that all signs are $+$. The proof for $X$ is the same.\end{proof}
+
+\subsection{Six operators and their functions}
+Let $u_m$ and $v_{m'}$ be the eigenvectors of $X$ and $Y$ with the signs of Lemma \ref{tri}. On functions on $R$ let
+\[\hat\xi=\frac{X\otimes1}{2N},\qquad\hat u=\frac{l(l+1)}{N^2},\qquad\hat c=\hat u-A_N+2\hat\xi^2,\qquad\hat w=i\bigl[\tfrac12X\otimes1,\hat c\,\bigr],\]
+with $A_N=(p_1(p_1+1)+p_2(p_2+1))/N^2$. So $\hat c$ is the off-diagonal part of $\hat u$ in the basis $u_m$. Let $\hat\xi',\hat v,\hat c',\hat w'$ and $A'_N$ be the same for $Y$, $k(k+1)$, $p_3$, $p_0$. The six operators $\hat\xi,\hat c,\hat w,\hat\xi',\hat c',\hat w'$ are Hermitian. Their norms are bounded, uniformly along the sequence. As $\hat c$ connects only neighbouring $m$,
+\begin{equation}\label{rotc}i[\tfrac12\Z,\hat c\,]=\hat w,\qquad i[\tfrac12\Z,\hat w]=-\hat c,\qquad\text{and the same for }\hat c',\hat w' .\end{equation}
+All commutators of the six operators are $O(\frac1N)$ in norm. For $[\hat\xi,\hat c\,]=-\frac iN\hat w$ and $[\hat\xi,\hat w]=\frac iN\hat c$ this is clear. The matrix $[\hat c,\hat w]$ is diagonal with the elements $2i(e_m^2-e_{m-1}^2)/N^4$, and $e_m^2-e_{m-1}^2=-2m(g_1-2m^2)=O(N^3)$ with $g_1=N^2A_N$. The operators of the first pair commute with those of the second.
+
+We write points of $\mathbb R^6$ as $p=(\xi,c,w,\xi',c',w')$. For $f\in C_c^\infty(\mathbb R^6)$, $f(p)=\int\hat f(\tau)e^{i\tau\cdot p}d\tau$, put
+\[\mathrm{Op}(f)=\int\hat f(\tau)\,e^{i\tau_1\hat\xi}e^{i\tau_2\hat c}e^{i\tau_3\hat w}e^{i\tau_4\hat\xi'}e^{i\tau_5\hat c'}e^{i\tau_6\hat w'}d\tau .\]
+For Hermitian $A,B$ we have $\norm{e^{iA}e^{iB}-e^{iB}e^{iA}}\le\norm{[A,B]}$, because $e^{iA}e^{iB}e^{-iA}=e^{iB'}$ with $B'=e^{iA}Be^{-iA}$ and $\norm{e^{iB'}-e^{iB}}\le\norm{B'-B}$. Reordering the factors in a product gives, with constants that depend on $f$ and $g$ only,
+\begin{equation}\label{calc}\mathrm{Op}(f)\mathrm{Op}(g)=\mathrm{Op}(fg)+O(\tfrac1N),\qquad\mathrm{Op}(f)^*=\mathrm{Op}(\bar f)+O(\tfrac1N) .\end{equation}
+More precisely the errors are at most $\frac CN|f|_*|g|_*$ and $\frac CN|f|_*$ with $|f|_*=\int|\hat f(\tau)|(1+|\tau|)^2d\tau$.
+
+For a product $f=\prod f_i(p_i)$, $\mathrm{Op}(f)$ is the ordered product of the functions $f_i$ of the six operators. Let $\mathfrak B\subset\mathbb R^6$ be a compact box that contains the product of the spectra of the six operators for all members of the sequence. If $\kappa=\prod\kappa_i(p_i)$ is $1$ on $\mathfrak B$, then $\mathrm{Op}(\kappa)=1$. So if $f=\tilde f$ in a neighbourhood of $\mathfrak B$, then $\mathrm{Op}(f)=\mathrm{Op}(\kappa f)+O(\frac1N)=\mathrm{Op}(\tilde f)+O(\frac1N)$ with a suitable $\kappa$. In this sense $\mathrm{Op}(f)$ is also defined, up to $O(\frac1N)$, for smooth functions $f$ on $\mathbb R^6$ without compact support, by means of a cut-off, and \eqref{calc} remains true.
+
+\emph{Functions of $\hat u$ and $\hat v$.} Let $u_N(p)=A_N-2\xi^2+c$ and $v_N(p)=A'_N-2\xi'^2+c'$. For $g\in C_c^\infty(\mathbb R^2)$
+\begin{equation}\label{guv}g(\hat u,\hat v)=\mathrm{Op}(g(u_N,v_N))+O(\tfrac1N) .\end{equation}
+To see this let $\kappa$ be a product cut-off as above and $W_\tau=e^{-i\tau\hat u}\,\mathrm{Op}(\kappa e^{i\tau u_N})$. Then $W_0=1$. As $\hat u=\mathrm{Op}(\tilde\kappa u_N)$ for every product cut-off $\tilde\kappa$, \eqref{calc} shows that the derivative $-ie^{-i\tau\hat u}\bigl(\hat u\,\mathrm{Op}(\kappa e^{i\tau u_N})-\mathrm{Op}(\kappa u_Ne^{i\tau u_N})\bigr)$ is $O((1+|\tau|)^n/N)$ with a fixed $n$. So $e^{i\tau\hat u}=\mathrm{Op}(\kappa e^{i\tau u_N})+O((1+|\tau|)^{n+1}/N)$. The same holds for $\hat v$. Multiply the two and integrate with the Fourier transform of $g$.
+
+\emph{The flow.} Let $\varphi_t$ be the linear map of $\mathbb R^6$ that fixes $\xi,\xi'$ and turns
+\[(c,w)\to(c\cos t+w\sin t,\ w\cos t-c\sin t),\]
+and $(c',w')$ in the same way. For a function $f$ let $\dot f$ be the derivative of $f\circ\varphi_t$ at $t=0$, so $\dot f=w\partial_cf-c\partial_wf+w'\partial_{c'}f-c'\partial_{w'}f$. Then
+\begin{equation}\label{egorov}i[\tfrac12\Z,\mathrm{Op}(f)]=\mathrm{Op}(\dot f)+O(\tfrac1N) .\end{equation}
+Indeed $i[\frac12\Z,e^{i\tau\hat c}]=i\tau\int_0^1e^{i\theta\tau\hat c}\,\hat w\,e^{i(1-\theta)\tau\hat c}d\theta=i\tau\hat we^{i\tau\hat c}+O(\tau^2/N)$ by \eqref{rotc}, and in the same way for the other three operators, while $\frac12\Z$ commutes with $\hat\xi$ and $\hat\xi'$. Moving $\hat w$ etc.\ to the left costs $O(|\tau|^2/N)$ again. So the left side of \eqref{egorov} is $\hat w\,\mathrm{Op}(\partial_cf)-\hat c\,\mathrm{Op}(\partial_wf)+\dots+O(\frac1N)$, and \eqref{calc} gives the claim.
+
+\subsection{The measure}
+Let $f\ge0$ and $\theta>0$. Then $h=(f+\theta)^{1/2}$ is a constant plus a function in $C_c^\infty$, and by \eqref{calc} $\mathrm{Op}(f)+\theta=\mathrm{Op}(h)^*\mathrm{Op}(h)+O(\frac1N)$. So $\liminf\operatorname{Re}\ip F{\mathrm{Op}(f)F}\ge0$, and the imaginary part is $O(\frac1N)$ by \eqref{calc}. Pass to a subsequence on which $\ip F{\mathrm{Op}(f)F}$ converges for all $f$ in a countable set that is dense for the norm $\int|\hat f|d\tau$, and so for all $f\in C_c^\infty(\mathbb R^6)$. The limit is a positive functional, so
+\[\ip F{\mathrm{Op}(f)F}\to\int f\,d\mu\]
+with a measure $\mu\ge0$. For the cut-offs $\kappa$ above $\int\kappa\,d\mu=1$. So $\mu$ is a probability measure on $\mathfrak B$. By \eqref{calc} $\norm{\mathrm{Op}(f)F}^2\to\int|f|^2d\mu$. Put
+\[u(p)=h_1^2+h_2^2-2\xi^2+c,\qquad v(p)=h_3^2+h_0^2-2\xi'^2+c' ;\]
+these are the limits of $u_N$ and $v_N$, uniformly on compact sets with all derivatives. So \eqref{guv} gives $\ip F{g(\hat u,\hat v)F}\to\int g(u,v)d\mu$ for $g\in C_c^\infty(\mathbb R^2)$. The matrix $\hat c^2+\hat w^2$ is diagonal with the elements $2(e_m^2+e_{m-1}^2)/N^4$. So it differs by $o(1)$ from $4(h_1^2-\hat\xi^2)(h_2^2-\hat\xi^2)$. Hence on the support of $\mu$, with $h'=\min(h_3,h_0)$ and $h''=\max(h_3,h_0)=1$,
+\begin{equation}\label{rel}\begin{gathered}|\xi|\le h_1,\quad|\xi'|\le h',\qquad c^2+w^2=4\varrho_1^2\varrho_2^2,\qquad c'^2+w'^2=4\varrho_3^2\varrho_4^2,\\
+\varrho_1^2=h_1^2-\xi^2,\quad\varrho_2^2=h_2^2-\xi^2,\quad\varrho_3^2=h'^2-\xi'^2,\quad\varrho_4^2=h''^2-\xi'^2 .\end{gathered}\end{equation}
+Let $p$ satisfy \eqref{rel}. Write $(c,w)=2\varrho_1\varrho_2(\cos\theta,\sin\theta)$ and $(c',w')=2\varrho_3\varrho_4(\cos\theta',\sin\theta')$. Then
+\[u(\varphi_tp)=|\varrho_1+\varrho_2e^{i(t-\theta)}|^2,\qquad v(\varphi_tp)=|\varrho_3+\varrho_4e^{i(t-\theta')}|^2 .\]
+So up to a shift of $t$ the functions $l=u^{1/2}$ and $k=v^{1/2}$ along the orbit of $p$ are those of \eqref{orbit}. We put $d(p)=u^{1/2}-v^{1/2}$ and $s(p)=u^{1/2}+v^{1/2}$.
+
+\begin{lemma}\label{M} Let $\zeta$ be the restriction of $\Z F$ to $d=J+1$ as in Lemma \ref{twomult}.
+\begin{enumerate}\itemsep1pt
+\item[(M1)] $|d|\le j\le s$ on the support of $\mu$.
+\item[(M2)] $\norm\zeta\le CN^{1/2}$, and $\xi'=-\xi$ on the support of $\mu$.
+\item[(M3)] Let $p$ be in the support of $\mu$, and let $d(\varphi_tp)<j$ for all $t$ between $0$ and $t_1$, both included. Then $\varphi_{t_1}p$ is in the support of $\mu$.
+\end{enumerate}\end{lemma}
+\begin{proof} (M1) $F$ vanishes outside $\Omega$, and $(l(l+1))^{1/2}=l+O(1)$. So $g(\hat u,\hat v)F=0$ for large $N$ if $g\in C_c^\infty(\mathbb R^2)$ vanishes in a neighbourhood of the set of the $(u,v)$ with $u,v\ge0$ and $|u^{1/2}-v^{1/2}|\le j\le u^{1/2}+v^{1/2}$. By \eqref{guv} $\int g(u,v)d\mu=0$ for these $g$.
+
+(M2) Let $\chi(d)=1$ for $d\ge\frac34J$, $\chi(d)=0$ for $d\le\frac12J$, and linear between. From a node to its neighbours $\chi$ changes by at most $\frac4J$. The elements of $\Z$ are not negative, so a matrix whose elements are in modulus at most $\frac4J$ times those of $\Z$ has norm at most $\frac4J\norm\Z$. So $\norm{\Z_{TS}(\chi F)}\le\norm{\Z_{TS}F}+\frac4J\norm\Z\le C$. The function $\zeta$ is the same for $F$ and for $\chi F$, as it depends on the values at $d=J$ only. Lemma \ref{twomult} for $\chi F$ with $\alpha=1$, $\beta=0$ gives
+\[\norm\zeta^2\le\norm{\Z_{TS}(\chi F)}\cdot(\norm X+\norm Y)-\sum v\,(\chi F)^2\le CN ,\]
+where $v$ is the function in \eqref{qstrip}; by \eqref{rough} $2v\ge-CN$ at the nodes with $l\ge d\ge\frac12J$. So $\norm{\Z F}\le CN^{1/2}$. As $\Z=2N(\hat\xi+\hat\xi')$, we get $\int(\xi+\xi')^2d\mu=\lim\norm{(\hat\xi+\hat\xi')F}^2=0$.
+
+(M3) Let $\mathcal D$ be the closed set of the $(u,v)$ with $u,v\ge0$ and $u^{1/2}-v^{1/2}\ge j$, and let $\Gamma$ be the image of the piece $\{\varphi_tp\}$, $t$ between $0$ and $t_1$, under $(u,v)$. $\Gamma$ is compact and disjoint from $\mathcal D$. All pairs of eigenvalues of $(\hat u,\hat v)$ lie in one compact set $\mathcal Q$. Choose $\chi_0\in C_c^\infty(\mathbb R^2)$ that is $1$ in a neighbourhood of $\mathcal D\cap\mathcal Q$ and whose support $G$ is disjoint from $\Gamma$. The function $\zeta$ lives on $d=J+1$. So $\zeta=\chi_0(\hat u,\hat v)\zeta$ for large $N$.
+
+Let $f\in C_c^\infty(\mathbb R^6)$ be real and vanish at all $p'$ with $(u,v)(p')$ in a neighbourhood of $G$. By \eqref{guv} and \eqref{calc} $\chi_0(\hat u,\hat v)\mathrm{Op}(f)=O(\frac1N)$ and $\chi_0(\hat u,\hat v)\mathrm{Op}(f)^*=O(\frac1N)$. With $\Z F=\Z_{TS}F+\zeta$ and \eqref{egorov}
+\begin{align*}\bigl|\ip F{\mathrm{Op}(\dot f)F}\bigr|&\le\tfrac12\bigl|\ip{\Z F}{\mathrm{Op}(f)F}-\ip{\mathrm{Op}(f)^*F}{\Z F}\bigr|+O(\tfrac1N)\\&\le C\norm{\Z_{TS}F}+C\norm\zeta\,\tfrac1N+O(\tfrac1N)\to0 .\end{align*}
+So $\int\dot f\,d\mu=0$. Now let $f\ge0$ have its support in a small ball around $\varphi_{t_1}p$ and be positive at $\varphi_{t_1}p$. For $t$ between $0$ and $t_1$ the function $f\circ\varphi_t$ has its support near $\varphi_{t_1-t}p$. If the ball is small, then all these functions satisfy the condition above. So $\frac d{dt}\int f\circ\varphi_td\mu=0$ for these $t$. For $t=t_1$ the integral is positive, because $f\circ\varphi_{t_1}$ is positive at $p$. So $\int f\,d\mu>0$. This holds for arbitrarily small balls.\end{proof}
+
+\section{Proof of Theorems \ref{unif} and \ref{unifsmall}}\label{unifproof}
+\subsection{The common spin is of the order of the largest outer spin}
+\begin{proposition}\label{noF} There is no sequence of spins with half-odd $J$, $N\to\infty$, $J/N\to j>0$ and $p_3-p_2\ge\varepsilon N$ with a fixed $\varepsilon>0$, and real functions $F$ on $S$ with $\norm F=1$ and $\norm{\Z_{TS}F}\to0$. Here $S$ and $T$ belong to the pairs \eqref{pairsU}.\end{proposition}
+\begin{proof} Suppose there is one. Pass to a subsequence as in Section \ref{measure}, such that also $p_0>p_3$ always or $p_0<p_3$ always; equality is impossible, since $p_0$ is in the other class. Let $\mu$ be the measure of Section \ref{measure}. We have $h_1\le h_2\le h_3-\varepsilon$, so $h''\ge h_2+\varepsilon$. By (M2) $\xi'=-\xi$ on the support of $\mu$. So there $\varrho_1\le\varrho_2<\varrho_4$ and $\varrho_3\le\varrho_4$, and Corollary \ref{arccor} applies to every orbit.
+
+\emph{Step 1: orbits.} Let $p$ be in the support of $\mu$ and $d(p)<j$. Suppose that the orbit of $p$ meets $d=j$. Let $I$ be the closed arc around $p$ with $d=j$ at its ends and $d<j$ inside. By (M3) the inside of $I$ belongs to the support of $\mu$. By (M1) $d\ge-j$ on $I$. This contradicts Corollary \ref{arccor} (a). So $d<j$ on the whole orbit, by (M3) the orbit is in the support of $\mu$, and by (M1) it lies in $\{|d|\le j\le s\}$.
+
+Let $\mathcal K_0$ be the set of all points $p$ with \eqref{rel} and $\xi'=-\xi$ whose whole orbit lies in $\{|d|\le j\le s\}$. It is compact. By Corollary \ref{arccor} (b) no orbit in $\mathcal K_0$ meets $d=j$. So there is a $\theta>0$ with
+\begin{equation}\label{K0}d\le j-5\theta\ \text{ on }\mathcal K_0,\qquad\text{and the support of $\mu$ is contained in }\mathcal K_0\cup\{d=j\} .\end{equation}
+
+\emph{Step 2: if $p_0>p_3$, then $\mathcal K_0$ is empty.} In this case $h'=h_3>h_2$, so $\varrho_1\le\varrho_2<\varrho_3\le\varrho_4$, and Lemma \ref{leave} says that no orbit stays in $\{|d|\le j\le s\}$.
+
+\emph{Step 3: $\mu(\{d=j\})=0$.} Take $\varepsilon_0$ from Lemma \ref{stripl} for $c_0=\frac j2$, and make it smaller such that $\varepsilon_0\le\theta$ and $\varepsilon_0\le\frac j4$. Let $\chi(d)=1$ for $d\ge J-\frac{\varepsilon_0}2N$, $\chi(d)=0$ for $d\le J-\varepsilon_0N$, and linear between. As in the proof of (M2), $\norm{\Z_{TS}(\chi F)}\le\norm{\Z_{TS}F}+\frac8{\varepsilon_0}\norm{1_GF}$, where $G$ is the set of the nodes with $J-\varepsilon_0N-1\le d\le J-\frac{\varepsilon_0}2N+1$. By \eqref{K0} the support of $\mu$ contains no point with $j-2\varepsilon_0\le d\le j-\frac{\varepsilon_0}4$. So \eqref{guv} with a smooth function $g\ge0$ of $(u,v)$ that is at least $1$ on $G$ gives $\norm{1_GF}\to0$. Hence $\norm{\Z_{TS}(\chi F)}\to0$, and Lemma \ref{stripl} gives $\norm{\chi F}\to0$. Let $g\in C_c^\infty(\mathbb R^2)$, $g\ge0$, vanish where $u^{1/2}-v^{1/2}\le j-\frac{\varepsilon_0}4$. Then $\int g(u,v)d\mu=\lim\ip F{g(\hat u,\hat v)F}\le C\lim\norm{\chi F}^2=0$. This proves the claim.
+
+If $p_0>p_3$, then $\mu=0$ by Steps 2 and 3. This contradicts $\mu(\mathfrak B)=1$.
+
+\emph{Step 4: $p_0<p_3$.} Now $\mu$ is a probability measure on $\mathcal K_0$. The eigenvalues of $\Z$ are $2(m+m')$ with $m-p_1$ and $m'-p_0$ integers, by (F2). As $p_1$ and $p_0$ are in different classes, these are odd integers. So
+\begin{equation}\label{odd}\norm{\Z\Phi}\ge\norm\Phi\qquad\text{for all functions $\Phi$ on }R .\end{equation}
+Let $\mathfrak B'$ be a large compact neighbourhood of $\mathfrak B$ that is invariant under all $\varphi_t$. Let $g\ge0$ be a smooth function of $(u,v)$ that vanishes where $u,v\ge0$ and $u^{1/2}-v^{1/2}\le j-3\theta$, and that is positive on $\mathcal D\cap\mathcal Q$, with $\mathcal D$ and $\mathcal Q$ from the proof of (M3); we take $\mathcal Q$ so large that it contains $(u,v)(\mathfrak B')$. Put
+\[H(p)=\frac1{2\pi}\int_0^{2\pi}g(u,v)\circ\varphi_t\,dt .\]
+$H$ is smooth, $H\circ\varphi_t=H$, and $H=0$ on $\mathcal K_0$ by \eqref{K0}. Let $G$ be a compact neighbourhood of $\mathcal D\cap\mathcal Q$ on which $g>0$. If $p\in\mathfrak B'$ and $(u,v)(p)\in G$, then $H(p)>0$. So by compactness $H\ge c_1>0$ at all these points. Let $\eta_0$ be a smooth function on $\mathbb R$ with $0\le\eta_0\le1$, $\eta_0=1$ near $0$ and $\eta_0=0$ on $[c_1,\infty)$. Let $f_0=\kappa\,\eta_0(H)$, where $\kappa\in C_c^\infty(\mathbb R^6)$ is invariant under all $\varphi_t$, has its support in $\mathfrak B'$ and is $1$ in a neighbourhood of $\mathfrak B$. Then $\dot f_0=0$. Put
+\[\Pi=\frac1{2\pi}\int_0^{2\pi}e^{\frac i2t\Z}\,\mathrm{Op}(f_0)\,e^{-\frac i2t\Z}\,dt .\]
+The differences of the eigenvalues of $\frac12\Z$ are integers. So $\Pi$ commutes with $\Z$. By \eqref{egorov} and $\dot f_0=0$ we have $\Pi=\mathrm{Op}(f_0)+O(\frac1N)$. Hence
+\[\norm{\Pi F}^2\to\int f_0^2\,d\mu=1 .\]
+On the other hand $\Z\Pi F=\Pi\Z F=\Pi\Z_{TS}F+\Pi\zeta$, and the first term tends to $0$. For the second let $\chi_0\in C_c^\infty(\mathbb R^2)$ be $1$ in a neighbourhood of $\mathcal D\cap\mathcal Q$, with support in the interior of $G$. Then $\zeta=\chi_0(\hat u,\hat v)\zeta$ for large $N$, and $f_0\cdot\chi_0(u_N,v_N)=0$ for large $N$, because $\eta_0(H)=0$ at the points of $\mathfrak B'$ with $(u,v)\in G$. By \eqref{guv} and \eqref{calc} $\norm{\Pi\zeta}=O(\frac1N)\norm\zeta=O(N^{-1/2})$. So $\norm{\Z\Pi F}\to0$, while $\norm{\Pi F}\to1$. This contradicts \eqref{odd}.\end{proof}
+
+\subsection{End of the proofs}\label{endproof}
+\textbf{Theorem \ref{unif}.} Suppose that it fails for some $\varepsilon$. Then there are sequences of spins with half-odd $J$, $p_3-p_2\ge\varepsilon N$, $N=r_4$, and eigenvalues $\lambda\ne0$ of $C$ such that $|\lambda|/J^{1/2}\to0$, or such that $J\ge\varepsilon N$ and $|\lambda|/J\to0$. For bounded $N$ there are only finitely many operators, so we may assume $N\to\infty$, $J/N\to j$, $p_i/N\to h_i$. Then $h_1\le h_2\le h_3-\varepsilon$ and $\max(h_3,h_0)=1$. In the second case $j\ge\varepsilon$.
+
+\emph{Let $j>0$.} Take real $F_S,F_T$ as in \eqref{pair}, which is possible since $C$ is real, and let $\psi=DF_S$. Then $\Z_{TS}\psi=4\lambda F_T/D$ by \eqref{fac}, and $D^2\ge\frac4\pi(J+\frac12)$ gives $\norm{\Z_{TS}\psi}/\norm\psi\le\pi|\lambda|/(J+\frac12)\to0$ in both cases. So $\psi/\norm\psi$ contradicts Proposition \ref{noF}.
+
+\emph{Let $j=0$.} Then $|\lambda|/J^{1/2}\to0$. In the pairs \eqref{pairsU} let
+\[e_0=\lim\mathcal E/N^2=2(h_3^2+h_0^2-h_1^2-h_2^2) .\]
+If $e_0>0$, then $\mathcal E\ge\frac{e_0}2N^2\ge8(J+1)(a+b)$ for large $N$, and Theorem \ref{multi} gives $|\lambda|\ge cJ$, a contradiction. Let $e_0\le0$. If $h_0=h_3$, then $2h_3^2\le h_1^2+h_2^2\le2h_2^2$, which contradicts $h_2<h_3$. So $b'\ge cN$, and the number $\varepsilon$ of Theorem \ref{expl} (v), here called $\varepsilon_v$, is bounded below. Suppose that $K/N\to0$ on a subsequence, with $K$ from the same theorem. Then after division by $N$ the limits of $a^2+a'^2$ and $b^2+b'^2$ agree, and so do those of $a^2a'^2$ and $b^2b'^2$. So $\{h_1,h_2\}=\{h_3,h_0\}$, which contradicts $h_3>h_2\ge h_1$. So $K\ge cN$. Since $J/N\to0$, $K\ge32J/\varepsilon_v^2$ for large $N$, and Theorem \ref{expl} (v) gives $|\lambda|\ge cK^{1/2}\ge cJ^{1/2}$, a contradiction.\qed
+
+\textbf{Theorem \ref{unifsmall}.} Suppose that it fails for some $\varepsilon$. Then for $n=1,2,\dots$ there are spins with half-odd $J\le\frac1nN$ and $|p_0-p_1|\ge\varepsilon N$ and eigenvalues $\lambda\ne0$ of $C$ with $|\lambda|\le\frac1nJ^{1/2}$. As $J\ge\frac12$, $N\to\infty$. Pass to limits as before; now $j=0$, $h_1\le h_2\le h_3$ and $|h_0-h_1|\ge\varepsilon$. If $e_0>0$, use Theorem \ref{multi} as above. Let $e_0\le0$. If $h_0=h_3$, then $2h_3^2\le h_1^2+h_2^2$ gives $h_1=h_2=h_3=h_0$, which is excluded. So $b'\ge cN$. If $\{h_1,h_2\}=\{h_3,h_0\}$, then $h_1\le h_2\le h_3$ gives $h_0=h_1$, which is excluded. So $K\ge cN$ as above, and Theorem \ref{expl} (v) gives the contradiction.\qed
+
+\textbf{Where the hypotheses are used.} For $p_0<p_3$ there are orbits that stay in $\{|d|\le j\le s\}$. They are excluded only by \eqref{odd}, that is because $p_0$ is in the other class. For integer $J$ and spins in one class this is not available; there Section \ref{intunif} uses \eqref{closed}, which does not hold in general for half-odd $J$. The choice of the pairs matters: for the pairs $\{p_2,p_3\}$, $\{p_1,p_0\}$ the matrix $\Z_{TS}$ has a kernel for many sets of spins. If $p_3-p_2=o(N)$, then in the limit $\varrho_2=\varrho_3$ or $\varrho_2=\varrho_4$. So one of the strict inequalities in Lemma \ref{leave} and Corollary \ref{arccor} is lost, and the proof given here does not apply. For $J=o(N)$ there is Theorem \ref{unifsmall}.
+
+\section{Integer common spin: proof of Theorems \ref{intapart} and \ref{intclose}}\label{intunif}
+If exactly two outer spins are integers, Theorem \ref{intapart} follows from Theorem \ref{expl} (i). So in this section $J$ is an integer and all outer spins are in one class mod $1$. Put $N=r_4$, $j=J/N$ and, in this section, $h_i=r_i/N$ for $i=1,2,3,4$. So $h_4=1$ and $j\le4$. We use two ways to split the outer spins into pairs,
+\begin{equation}\label{pairsI}\begin{gathered}\text{(A)}\quad\{j_2,j_3\}=\{r_1,r_2\},\quad\{j_4,j_5\}=\{r_3,r_4\},\\\text{(B)}\quad\{j_2,j_3\}=\{r_2,r_3\},\quad\{j_4,j_5\}=\{r_1,r_4\}.\end{gathered}\end{equation}
+(B) is \eqref{nested}. In both cases all $l$ and $k$ are integers and \eqref{closed} holds, that is $\Z F=\Z_{TS}F$ for every function $F$ on $S$.
+
+\subsection{The kernel of $\Z$ on $R$ and the mean over the orbits}
+Let $u_m$ and $v_{m'}$ be the eigenvectors of $X$ and $Y$ with the signs of Lemma \ref{tri}. By (F2) the eigenvalues of $\Z$ are $2(m+m')$. Here $m$ and $m'$ are in one class mod $1$, so these numbers are even integers. As $r_1$ is the smallest outer spin, the kernel of $\Z$ on the functions on $R$ has the orthonormal basis $u_m\otimes v_{-m}$, $m=-r_1,\dots,r_1$. Let $\Pi_0$ be the projection to it. If $F$ is a real function on $S$, then
+\begin{equation}\label{outF}\norm{F-\Pi_0F}\le\tfrac12\norm{\Z_{TS}F},\qquad\sum_{R\setminus\Omega}(\Pi_0F)^2\le\tfrac14\norm{\Z_{TS}F}^2 ,\end{equation}
+the second because $F=0$ outside $\Omega$. For a real function $f$ of $m=-r_1,\dots,r_1$ put $\Phi_f=\sum_mf_m\,u_m\otimes v_{-m}$. So $\norm{\Phi_f}=\norm f$.
+
+Let $\hat u$ and $\hat v$ be the multiplications by $l(l+1)/N^2$ and $k(k+1)/N^2$ on $R$. Their values are in $[0,8]$. For real $x$ with $|x|\le h_1$ let $\varrho_1\le\varrho_2$ be the numbers $(h^2-x^2)^{1/2}$ for the two $h$ of the first pair, and $\varrho_3\le\varrho_4$ those for the second pair. Let $l(t)$, $k(t)$ be the orbit \eqref{orbit} with these numbers and a real $\chi$. For a real polynomial $p(u,v)$ put
+\[\bar p(x,\chi)=\frac1{2\pi}\int_0^{2\pi}p\bigl(l(t)^2,k(t)^2\bigr)\,dt .\]
+\begin{lemma}\label{symbol} For every real polynomial $p$ there are numbers $\varepsilon_N$ with $\varepsilon_N\to0$ as $N\to\infty$, such that for (A) and for (B), for all spins with $r_4=N$ and all real $f$
+\[\ip{\Phi_f}{p(\hat u,\hat v)\Phi_f}\ \ge\ \sum_mf_m^2\,\min_\chi\bar p(\tfrac mN,\chi)-\varepsilon_N\norm f^2 .\]
+The $\varepsilon_N$ depend only on $N$, on the degree of $p$ and on a bound for its coefficients.\end{lemma}
+\begin{proof} \emph{The matrix of $\hat u^n$.} Constants in $O(\cdot)$ depend only on the numbers named in the lemma. Let $p_*=\min(j_2,j_3)$, $|m|\le p_*$ and $x=\frac mN$. By Lemma \ref{tri} $\hat u$ connects $u_m$ only with $u_m$ and $u_{m\pm1}$. The diagonal element at $m$ is $\varrho_1^2+\varrho_2^2+O(\frac1N)$. The element between $m$ and $m+1$ is $e_m/N^2$, and $e_m^2/N^4=\varrho_1^2\varrho_2^2+O(\frac1N)$. As $|\sqrt A-\sqrt B|\le|A-B|^{1/2}$ for $A,B\ge0$, the element is $\varrho_1\varrho_2+O(N^{-1/2})$. For the same reason
+\begin{equation}\label{hoelder}\varrho_1\varrho_2\text{ and }\varrho_1^2+\varrho_2^2\text{ change by at most }C|x-x'|^{1/2}\text{ if $x$ is replaced by $x'$.}\end{equation}
+The element $(m+q,m)$ of $\hat u^n$ is a sum over all paths of $n$ steps from $m$ to $m+q$, where each step is $-1$, $0$ or $1$. By \eqref{hoelder} we may insert the values of $\varrho_1^2+\varrho_2^2$ and $\varrho_1\varrho_2$ at $x=\frac mN$ for all steps; this costs $O(N^{-1/2})$. Paths that leave $\{-p_*,\dots,p_*\}$ do not occur in the matrix. With the inserted values such a path has a factor $\varrho_1\varrho_2$, and $|m|\ge p_*-n$, so $\varrho_1\varrho_2=O(N^{-1/2})$. So we may add these paths too. Since $l(t)^2=\varrho_1^2+\varrho_2^2+2\varrho_1\varrho_2\cos t$, the sum over all paths is a Fourier coefficient, and
+\[(\hat u^n)_{m+q,m}=\frac1{2\pi}\int_0^{2\pi}l(t)^{2n}e^{-iqt}dt+O(N^{-1/2}) .\]
+
+\emph{The matrix of $p(\hat u,\hat v)$.} The number $e_m$ for $Y$ satisfies $e_{-m-1}=e_m$. So in the basis $v_{-m}$ the matrix of $\hat v$ has the same form, with $\varrho_3,\varrho_4$. With $k_0(t)=|\varrho_3+\varrho_4e^{it}|$ the element of $\hat v^{n'}$ between $v_{-m-q}$ and $v_{-m}$ is the $q$-th Fourier coefficient of $k_0(t)^{2n'}$ up to $O(N^{-1/2})$. The element of $\hat u^n\hat v^{n'}$ between $u_{m+q}\otimes v_{-m-q}$ and $u_m\otimes v_{-m}$ is the product of the two elements. If $g_1,g_2$ are $2\pi$-periodic and $g_2$ is even, then the product of their $q$-th Fourier coefficients is the $q$-th Fourier coefficient of $\chi\mapsto\frac1{2\pi}\int_0^{2\pi}g_1(t)g_2(t-\chi)dt$. As $k(t)=k_0(t-\chi)$, the matrix $P$ of $p(\hat u,\hat v)$ on the kernel of $\Z$, in the basis $u_m\otimes v_{-m}$, satisfies
+\begin{equation}\label{toep}P_{m+q,m}=\frac1{2\pi}\int_0^{2\pi}\bar p(\tfrac mN,\chi)\,e^{-iq\chi}d\chi+O(N^{-1/2}),\qquad P_{m+q,m}=0\ \text{ for }|q|>\deg p .\end{equation}
+
+\emph{Localisation.} Choose real functions $\phi_i$ of $m$ with $\sum_i\phi_i(m)^2=1$, such that each $\phi_i$ lives on an interval $I_i$ of length at most $CN^{1/4}$, at most two of them are not $0$ at a given $m$, and $|\phi_i(m)-\phi_i(m')|\le C|m-m'|N^{-1/4}$. As $\sum_i\phi_i(m)\phi_i(m')=1-\frac12\sum_i(\phi_i(m)-\phi_i(m'))^2$,
+\[\ip f{Pf}=\sum_i\ip{\phi_if}{P\phi_if}+\frac12\sum_{m,m'}P_{mm'}f_mf_{m'}\sum_i(\phi_i(m)-\phi_i(m'))^2 .\]
+The elements of $P$ are bounded and $P$ has a bounded number of diagonals. So the last term is $O(N^{-1/2})\norm f^2$. Let $m_i$ be a point of $I_i$ and let $P_i$ be the Toeplitz matrix whose elements are the Fourier coefficients of $\bar p(\frac{m_i}N,\cdot)$. By \eqref{toep} and \eqref{hoelder} the elements of $P$ and $P_i$ on $I_i$ differ by $O((N^{1/4}/N)^{1/2})=O(N^{-3/8})$. The matrix $P_i$ is at least $\min_\chi\bar p(\frac{m_i}N,\chi)$, and this number differs from $\min_\chi\bar p(\frac mN,\chi)$ by $O(N^{-3/8})$ for $m\in I_i$. Summation over $i$ gives the lemma.\end{proof}
+
+\subsection{Leaving the region of the triangle inequalities}
+For $u,v\ge0$ let
+\begin{equation}\label{P0}P_0(u,v)=4uv-(u+v-j^2)^2=\bigl[j^2-(u^{1/2}-v^{1/2})^2\bigr]\bigl[(u^{1/2}+v^{1/2})^2-j^2\bigr] .\end{equation}
+$P_0(u,v)<0$ holds if and only if $|u^{1/2}-v^{1/2}|\le j\le u^{1/2}+v^{1/2}$ is false. As $l(l+1)/N^2$ differs from $l^2/N^2$ by at most $\frac2N$, there is an absolute constant $C_0$ with $P_0(\hat u,\hat v)\ge-C_0/N$ on $\Omega$. For $\tau>0$ put
+\[e_\tau(u,v)=\min\bigl(1,\max(0,-P_0(u,v)/\tau-1)\bigr) .\]
+This is a continuous function of $u,v$ and $j$ with values in $[0,1]$. It is $1$ where $-P_0\ge2\tau$ and $0$ where $-P_0\le\tau$. So $e_\tau(\hat u,\hat v)=0$ on $\Omega$ if $N\ge C_0/\tau$, and then
+\begin{equation}\label{outmass}\sum_{R\setminus\Omega}\Phi^2\ge\ip\Phi{e_\tau(\hat u,\hat v)\Phi}\qquad\text{for every real function $\Phi$ on }R .\end{equation}
+
+\textbf{Proof of Theorem \ref{intapart}.} We use the pairs (A), so $\varrho_i=(h_i^2-x^2)^{1/2}$ for $i=1,2,3,4$. Let $\mathcal P$ be the set of all $(h_1,h_2,h_3,j,x,\chi)$ with $0\le h_1\le h_2\le h_3-\varepsilon$, $h_3\le1$, $0\le j\le4$, $|x|\le h_1$, $0\le\chi\le2\pi$. It is compact, and $\varrho_1\le\varrho_2<\varrho_3\le\varrho_4$ on it. By Lemma \ref{leave} every orbit has a point where the triangle inequalities with $j$ are false. So $\max_t(-P_0(l(t)^2,k(t)^2))$ is positive on $\mathcal P$. It is continuous, so it is at least $4\tau$ with some $\tau>0$. The derivative of $P_0(l(t)^2,k(t)^2)$ in $t$ is bounded on $\mathcal P$. So $-P_0\ge2\tau$ on a part of every orbit whose length in $t$ has a positive lower bound. Hence there is a $c$ with $0<c<1$ such that the mean of $e_\tau$ over every orbit is at least $3c$.
+
+By the theorem of Weierstrass there is a polynomial $p$ in $u,v,j$ with $|p-e_\tau|\le c$ for $u,v\in[0,8]$ and $j\in[0,4]$. For fixed $j$ we use it as a polynomial in $u,v$; its degree and its coefficients are bounded. We have $\bar p\ge2c$. So by \eqref{outmass} and Lemma \ref{symbol}, if $N\ge N_0$,
+\[\sum_{R\setminus\Omega}\Phi_f^2\ge\ip{\Phi_f}{(p(\hat u,\hat v)-c)\Phi_f}\ge(c-\varepsilon_N)\norm f^2\ge\tfrac c2\norm f^2 .\]
+Let $F$ be real on $S$, $\norm F=1$, $\eta=\norm{\Z_{TS}F}$ and $\Pi_0F=\Phi_f$. By \eqref{outF} $\frac c2\norm f^2\le\frac14\eta^2$, and
+\[1=\norm f^2+\norm{F-\Pi_0F}^2\le\eta^2\Bigl(\frac1{2c}+\frac14\Bigr) .\]
+So all singular values of $\Z_{TS}$ are at least $(\frac1{2c}+\frac14)^{-1/2}$, and \eqref{sv} gives the theorem for $N\ge N_0$. For $N<N_0$ there are only finitely many sets of spins, because $J\le4N$. Each of them has a positive smallest non-zero $|\lambda|$, or none.\qed
+
+\subsection{Proof of Theorem \ref{intclose}}
+We use the pairs (B). So $a'=\delta$, and in Lemma \ref{weight} and Lemma \ref{mult} $p=r_2$ and $q=r_3$. By Lemma \ref{kernel} the kernel of $\Z_{TS}$ has dimension $\nu$, the number of nodes of $S$ with $l=a'$. Suppose that $\norm{\Z_{TS}F}\ge\sigma_0\norm F$ for all real $F$ on $S$ with $F(a',k)=0$ for all $k$. These are $\nu$ linear conditions. By the minimax principle at most $\nu$ singular values of $\Z_{TS}$, zeros included, are smaller than $\sigma_0$. So $\sigma\ge\sigma_0$. In (i) and (iii) we show such an inequality. Let $F$ be a real function on $S$ with $\norm F=1$ and $F(a',k)=0$ for all $k$, and let $\eta=\norm{\Z_{TS}F}$.
+
+\textbf{(i)} Let $\delta=1$ and $t=r_3$, so $r_2=t-1$. We take $m_1=r_1$ in Lemma \ref{mult} and bound the matrix $B$ of its proof in a better way. $B$ does not change if all $\beta_m$ are multiplied by the same number. So by Lemma \ref{weight} we may take $\beta_m=(t^2-m^2)^{1/2}$, $|m|\le t-1$. Since $\beta_m-\beta_{m'}=-(m-m')(m+m')/(\beta_m+\beta_{m'})$, the elements of $A_0=\mathrm{diag}(\beta)H\,\mathrm{diag}(\xi)$ for $m\ne m'$ are
+\[\frac{\theta_{m'}}2\cdot\frac{\beta_m}{\beta_{m'}(m-m')}=\frac{\theta_{m'}}2\Bigl[\frac1{m-m'}-\frac{m+m'}{\beta_{m'}(\beta_m+\beta_{m'})}\Bigr] .\]
+The first part has norm at most $\frac\pi2$ by Hilbert's inequality. In the second part $|m+m'|\le2t$ and $\beta_m+\beta_{m'}\ge\beta_m$. So its Hilbert--Schmidt norm is at most
+\[t\sum_{|m|\le t-1}\frac1{\beta_m^2}=\frac12\sum_{|m|\le t-1}\Bigl(\frac1{t-m}+\frac1{t+m}\Bigr)=\sum_{i=1}^{2t-1}\frac1i\le1+\log(2t) .\]
+As $B=-(A_0-A_0^{\mathsf T})$, $\norm B\le\pi+2+2\log(2t)$. The proof of Lemma \ref{mult} gives $\norm{\Theta F}^2\le\norm B\eta$. As in the proof of Lemma \ref{kernel} $\norm{F-\Theta F}\le\frac\eta2$, so $1\le\norm B\eta+\frac14\eta^2$ and $\eta\ge1/(\norm B+\frac12)$. So $\sigma\ge1/(\pi+\frac52+2\log(2r_3))$, and \eqref{sv} gives (i).\qed
+
+\textbf{(ii)} For $i>r_2$ we have $1-\frac{r_1^2}{i^2}\ge1-(1-\varepsilon)^2\ge\varepsilon$. The product $\rho$ in Theorem \ref{expl} (iii) has $\delta$ factors, so $\rho\le\varepsilon^{-\delta/2}$ and $\pi\rho+\frac12\le(\pi+\frac12)\varepsilon^{-\delta/2}$. The claim is Theorem \ref{expl} (iii).\qed
+
+\textbf{(iii)} A smaller $\varepsilon$ makes the hypothesis weaker, so we may assume $\varepsilon\le1$. Put
+\[\varkappa=\tfrac1{40}\varepsilon^2,\qquad\varepsilon_1=\tfrac18\varkappa^2,\qquad\varepsilon_2=\tfrac14\varkappa^2 .\]
+If $r_1\le(1-\varepsilon_1)r_2$, then (ii) with $\varepsilon_1$ gives the claim. If $\delta\ge\varepsilon_1N$, then Theorem \ref{intapart} with $\varepsilon_1$ gives it. So let $r_1>(1-\varepsilon_1)r_2$ and $\delta<\varepsilon_1N$. Then $h_3-h_1\le2\varepsilon_1$.
+
+\emph{The orbits near the ends of the range of $m$.} For the pairs (B) $\varrho_1,\varrho_2,\varrho_3,\varrho_4$ are the numbers $(h^2-x^2)^{1/2}$ for $h=h_2,h_3,h_1,1$. Let $(1-\varepsilon_2)h_1\le|x|\le h_1$. We claim
+\begin{equation}\label{poles}-P_0\bigl(l(t)^2,k(t)^2\bigr)\ge\tfrac12\varepsilon^4\qquad\text{for all $t$ and }\chi .\end{equation}
+Indeed $\varrho_1^2,\varrho_2^2,\varrho_3^2\le h_3^2-x^2\le(h_3^2-h_1^2)+(h_1^2-x^2)\le4\varepsilon_1+2\varepsilon_2=\varkappa^2$. So $l(t)\le2\varkappa$ and $|k(t)-\varrho_4|\le\varkappa$. Also $\varrho_4^2-(1-h_1^2)=h_1^2-x^2\le\varkappa^2$, so $|\varrho_4-(1-h_1^2)^{1/2}|\le\varkappa$. The hypothesis is $|j-(1-h_1^2)^{1/2}|\ge\varepsilon$. So $|k(t)-j|\ge\varepsilon-2\varkappa$ and $|k(t)^2-j^2|\ge|k(t)-j|^2\ge(\varepsilon-2\varkappa)^2$. With $l(t)^2\le4\varkappa^2$ and $k(t)^2\le4$ we get
+\[-P_0\ge\bigl[(\varepsilon-2\varkappa)^2-4\varkappa^2\bigr]^2-64\varkappa^2\ge(0.9\,\varepsilon^2)^2-0.04\,\varepsilon^4\ge\tfrac12\varepsilon^4 .\]
+
+\emph{The mass near the ends.} Let $\tau=\frac14\varepsilon^4$. By \eqref{poles} $e_\tau=1$ on all orbits with $(1-\varepsilon_2)h_1\le|x|\le h_1$. Let $p$ be a polynomial in $u,v,j$ with $|p-e_\tau|\le\frac1{100}$ for $u,v\in[0,8]$, $j\in[0,4]$. Then $\bar p\ge\frac{99}{100}$ for these $x$ and $\bar p\ge-\frac1{100}$ for all $x$. Let $\Pi_0F=\Phi_f$, so $\norm f\le1$. By \eqref{outF}, \eqref{outmass} and Lemma \ref{symbol} we get for $N\ge N_0$
+\begin{equation}\label{endmass}\tfrac14\eta^2\ge\sum_{R\setminus\Omega}\Phi_f^2\ge\ip{\Phi_f}{(p(\hat u,\hat v)-\tfrac1{100})\Phi_f}\ge\sum_{|m|\ge(1-\varepsilon_2)r_1}f_m^2-\tfrac1{20} .\end{equation}
+
+\emph{Conclusion.} Let $\Theta$ be the projection to the span of the $u_m$ with $|m|<(1-\varepsilon_2)r_1$. If there are such $m$, let $m_1$ be the largest of them and use Lemma \ref{mult}. There $\rho_1$ has $\delta$ factors, and $1-\frac{m_1^2}{i^2}\ge1-(1-\varepsilon_2)^2\ge\varepsilon_2$ since $i>r_1$. So $\norm{\Theta F}^2\le\pi\varepsilon_2^{-\delta/2}\eta$. If there are no such $m$, then $\Theta F=0$. $\Theta$ commutes with $\Pi_0$. So by \eqref{endmass} and \eqref{outF}
+\[\norm{F-\Theta F}^2=\norm{(1-\Theta)\Pi_0F}^2+\norm{(1-\Theta)(F-\Pi_0F)}^2\le\bigl(\tfrac14\eta^2+\tfrac1{20}\bigr)+\tfrac14\eta^2 ,\]
+and $1=\norm{\Theta F}^2+\norm{F-\Theta F}^2\le\pi\varepsilon_2^{-\delta/2}\eta+\frac12\eta^2+\frac1{20}$. If $\eta\le1$, then $\frac12\eta^2\le\frac12\varepsilon_2^{-\delta/2}\eta$, and so $\eta\ge\frac{19}{20}(\pi+\frac12)^{-1}\varepsilon_2^{\delta/2}\ge\frac14\varepsilon_2^{\delta/2}$. If $\eta>1$ this is clear. So $\sigma\ge\frac14\varepsilon_2^{\delta/2}$, and \eqref{sv} gives the claim for $N\ge N_0$. For $N<N_0$ there are only finitely many sets of spins, each with a positive smallest non-zero $|\lambda|$ or none. So the bound holds for all $N$ if $A_\varepsilon$ is large enough.\qed
+
+\textbf{Where the hypotheses are used.} In Theorem \ref{intapart} the condition $r_3-r_2\ge\varepsilon r_4$ gives $\varrho_2<\varrho_3$ with a margin. If $r_3-r_2=o(r_4)$, then $\varrho_2=\varrho_3$ in the limit, Lemma \ref{leave} does not apply, and the proof gives no lower bound for the mass outside $\Omega$. In Theorem \ref{intclose} (iii) the condition on $J$ says that the orbits near the ends of the range of $m$, which are close to the point $l=0$, $k=(r_4^2-r_1^2)^{1/2}$, do not fulfil the triangle inequalities.
+
 \section{Numerical values and open questions}\label{open}
 Table \ref{tab} shows the smallest non-zero $|\lambda|$ for $Q$ at fixed $J$. On the left all outer spins up to $\frac92$ are allowed; the minimum occurs at small spins. On the right only sets of spread at most $J-1$ with smallest outer spin $r_1$ are allowed, the case of Sections \ref{near} and \ref{halfodd}. There the smallest eigenvalue grows with $r_1$. For $J=\frac12$ there are no such sets. The table is a floating point computation and is not used in any proof.
+
+For half-odd $J$, $p_3-p_2\ge\frac15r_4$ and the pairs \eqref{pairsU} the smallest singular value of $\Z_{TS}$ was $0.996$ in $2500$ random sets with outer spins up to $18$. For larger spins it can be a little smaller, for example $0.961$ at $(p_1,p_2,p_3,p_0)=(\frac{59}2,\frac{61}2,\frac{77}2,38)$ and $J=\frac{77}2$. These numbers suggest, but do not prove, a bound linear in $J$ with a constant that is not small.
 \begin{table}[ht]\centering\small
 \begin{tabular}{c|cc|cccc}
  & \multicolumn{2}{c|}{outer spins $\le\frac92$} & \multicolumn{4}{c}{spread $\le J-1$, smallest outer spin $r_1$}\\
@@ -609,15 +971,22 @@ $8$ & $5.243$ & $(1,2,2,7)$ & $9.643$ & $14.093$ & $21.848$ & $35.376$\\
 
 \begin{enumerate}\itemsep2pt
 \item \emph{Is the bound uniform in $J$?} This is the only question that is left for the decision of class $5.2$. With the class it decides the classes $6.7$, $6.9$, $7.11$, $7.16$, $7.20$, $7.30$ of \cite{P2}; class $7.81$ depends on $5.2$ and on the cubic vertex. By \eqref{sv} it would be enough to show $\sigma\ge c/(J+\frac12)$ with one constant for all spins.
-Along a sequence of spins whose smallest non-zero $|\lambda|$ tends to $0$, all five spins tend to infinity. If $J$ is an integer, then up to finitely many members the outer spins are pairwise different and in one class mod $1$, and $J/\rho\to0$ (Corollary \ref{family}). If $J$ is half-odd and two outer spins are equal to $p$, then $J^2/((2p+1)(q+q'+1+J))\to0$ by Theorem \ref{expl} (vi). For every splitting into two pairs Theorem \ref{expl} (iv) and (v) and the cases (b) and (c) of \cite[Theorem 4 (ii)]{P2} exclude further sets of spins.
-These conditions are necessary. We do not claim that such sequences exist, and the numbers do not suggest it.
-\item \emph{Explicit constants} in Theorem \ref{fixed} for half-odd $J$ and in Theorem \ref{onespin} for half-odd $J$.
+Along a sequence of spins whose smallest non-zero $|\lambda|$ tends to $0$, all five spins tend to infinity, and the following conditions hold.
+
+\emph{Half-odd $J$.} The two largest of the three spins in one class agree to leading order, $p_3-p_2=o(r_4)$. After passing to a subsequence there are two cases. Either $J\ge cr_4$ with some $c>0$; then Theorems \ref{unif} and \ref{unifsmall} say nothing on $p_0$ and $p_1$. Or $J=o(r_4)$; then also $p_0-p_1=o(r_4)$, so the outer spins agree in two pairs to leading order. If two outer spins are equal to $p$, then $J^2/((2p+1)(q+q'+1+J))\to0$ by Theorem \ref{expl} (vi).
+
+\emph{Integer $J$.} Up to finitely many members the outer spins are pairwise different and in one class mod $1$, $J/\rho\to0$ and $\delta/r_4\to0$, where $\delta=r_3-r_2\ge1$. After passing to a subsequence, either $J\ge cr_4$ with some $c>0$, or $r_1/r_4\to1$. Moreover one of two cases holds for a subsequence. Either $\delta\ge c\log J$ with some $c>0$. Or $\delta=o(\log J)$; then $r_1/r_2\to1$ and $J=(r_4^2-r_1^2)^{1/2}+o(r_4)$ by Theorem \ref{intclose}. If $\delta=1$, then even $J=o(\log r_3)$, and so $r_1/r_4\to1$.
+
+\emph{Both cases.} For every splitting into two pairs that satisfies the hypotheses of Theorem \ref{multi}, $J\mathcal E/b^2\to0$. Theorem \ref{expl} (iv) and (v) and the cases (b) and (c) of \cite[Theorem 4 (ii)]{P2} exclude further sets of spins.
+
+These conditions are necessary. We do not claim that they are the sharpest that can be proved, nor that such sequences exist, and the numbers do not suggest it.
+\item \emph{Explicit constants} in Theorems \ref{fixed} and \ref{onespin} for half-odd $J$ and in Theorems \ref{unif}, \ref{unifsmall}, \ref{intapart} and \ref{intclose} (iii).
 \item \emph{The growth for fixed $J$.} Table \ref{tab} suggests that the logarithm in Theorem \ref{fixed} can be taken to the first power.
 \end{enumerate}
 
 \section*{Programs}
-The programs are at \url{https://github.com/arhancanli/quantavane-volume-gap-five-edges}. The proofs do not depend on them. \texttt{check\_class52.py} builds the operator from spin matrices and compares it with the closed formulas for $C$ and $c_0$, tests the permutations of the outer spins, computes the dimension of the kernel in Lemma \ref{kernel} by exact elimination modulo a prime, tests the bounds of Theorem \ref{expl} (part (iii) with $2^{r_1}$ in place of $\rho$) and prints Table \ref{tab}. \texttt{check\_proof\_steps.py} tests single steps:
-the sum in Lemma \ref{trans}, the chains of Section \ref{far}, the number of free levels in Section \ref{near}, the formula of Lemma \ref{cont} with $45$ digits, and Lemma \ref{simple} with the limit in Proposition \ref{oneprop}. Nothing in this paper is formalised in Lean.
+The programs are at\begin{center}\url{https://github.com/arhancanli/quantavane-volume-gap-five-edges}.\end{center}\noindent The proofs do not depend on them. \texttt{check\_class52.py} builds the operator from spin matrices and compares it with the closed formulas for $C$ and $c_0$, tests the permutations of the outer spins, computes the dimension of the kernel in Lemma \ref{kernel} by exact elimination modulo a prime, tests the bounds of Theorem \ref{expl} (part (iii) with $2^{r_1}$ in place of $\rho$) and prints Table \ref{tab}. \texttt{check\_proof\_steps.py} tests single steps:
+the sum in Lemma \ref{trans}, the chains of Section \ref{far}, the number of free levels in Section \ref{near}, the formula of Lemma \ref{cont} with $45$ digits, and Lemma \ref{simple} with the limit in Proposition \ref{oneprop}. \texttt{check\_uniform.py} is new in version 1.1. It tests the identity of Lemma \ref{twomult}, the formula \eqref{qB} and the bound of Theorem \ref{multi} for both kinds of $J$, the example in Section \ref{twosec}, Lemmas \ref{arcs} and \ref{leave} on random orbits, the choice of $\phi$ in Lemma \ref{stripl}, Lemma \ref{tri}, and the singular values of $\Z_{TS}$ in the case of Theorem \ref{unif}. For integer $J$ it tests Theorem \ref{intclose} (i) and (ii), the bound for $B$ in its proof, \eqref{poles}, the matrix \eqref{toep} and the mass outside $\Omega$ in the case of Theorem \ref{intapart}. It also violates five hypotheses on purpose and requires that the statements then fail. Nothing in this paper is formalised in Lean.
 
 \section*{Use of AI tools}
 AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it.

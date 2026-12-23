@@ -1,5 +1,5 @@
 """Checks of the main statements against the operator: permutation symmetry, exact kernels, explicit bounds, table for fixed J. About half a minute.
-Every statement below is asserted; the last line is ALL CHECKS PASSED."""
+Every statement below is asserted; the last line is RESULT check_class52: ALL CHECKS PASSED."""
 import itertools, math, random
 import numpy as np
 from tools import *
@@ -73,4 +73,4 @@ for tJ in range(1, 9):
         row.append(m)
     assert best[0] > 1 and all(u < v for u, v in zip(row, row[1:]) if v < math.inf)
     print(f"   {tJ}     {best[0]:.3f} at {best[1]}/2      " + "  ".join(f(v) for v in row))
-print("ALL CHECKS PASSED")
+print("RESULT check_class52: ALL CHECKS PASSED")

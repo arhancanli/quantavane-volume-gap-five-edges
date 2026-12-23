@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        program: [check_class52, check_proof_steps]
+        program: [check_class52, check_proof_steps, check_uniform]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,4 +20,4 @@ jobs:
         run: |
           set -eo pipefail
           python programs/${{ matrix.program }}.py | tee out.txt
-          test "$(tail -n 1 out.txt)" = 'ALL CHECKS PASSED'
+          grep -Fxq 'RESULT ${{ matrix.program }}: ALL CHECKS PASSED' out.txt
