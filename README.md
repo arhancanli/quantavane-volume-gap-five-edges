@@ -1,13 +1,13 @@
 # The volume gap at five-valent vertices: the last sign class at fixed common spin
 
-**Arhan Canli** (Quantavane). Preprint, version 1.2, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, not formalised in Lean.
+**Arhan Canli** (Quantavane). Preprint, version 1.3, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed, not formalised in Lean.
 
 In loop quantum gravity the volume of a region of space can take only certain values. The [previous paper](https://github.com/arhancanli/quantavane-volume-gap-many-edges) asked at which vertices of a spin network the volume operator of Ashtekar and Lewandowski has a smallest non-zero eigenvalue, a gap.
 For five edges in general position it left one class of signs undecided, called 5.2. In this class one edge is distinguished, with spin J (the common spin). The other four edges are called outer.
 
 **Earlier work.** John Zachary Fitch, [The Volume Gap at Five-Valent Vertices](https://doi.org/10.5281/zenodo.23589734), dated 22 October 2026, public since 23 October 2026 ([code](https://github.com/johnzfitch/five-valent-volume-gap)), has results on the same class. We found this work on 23 December 2026, after version 1.1 was public.
-His paper contains result 2 below, result 1 for J ≤ 2 with explicit constants, result 3 for one outer spin ½, and the second bound of result 4 with a better constant. He also proves the gap if three outer spins are at most 3, and, by certified computation, if all spins are at most 19. He conjectures that one bound holds for all spins.
-We did not find in his paper: result 1 for J ≥ 5/2, result 3 for larger N, the other bounds of result 4, and results 5 to 8.
+Fitch's paper contains result 2 below, result 1 for J ≤ 2 with explicit constants, result 3 for one outer spin ½, and the second bound of result 4 with a better constant. It also proves the gap if three outer spins are at most 3, and, by certified computation, if all spins are at most 19. It conjectures that one bound holds for all spins.
+We did not find in that paper: result 1 for J ≥ 5/2, result 3 for larger N, the other bounds of result 4, and results 5 to 8.
 
 **Results.** All statements are about the non-zero eigenvalues λ of the operator Q; the volume is a constant times √|Q|.
 
@@ -44,6 +44,7 @@ Python 3 with numpy. Each program ends with the line `RESULT <name>: ALL CHECKS 
 The proofs do not depend on the programs. `programs/tools.py` has the common functions. The workflow in `.github/workflows/checks.yml` runs the three programs on a GitHub machine and requires the RESULT line of each.
 
 ## Versions
+- 1.3 (24 December 2026): wording only; no statement, proof, number or program is changed.
 - 1.2 (23 December 2026): credits to J. Z. Fitch in the abstract, the introduction, the theorem headings and the last section. The theorems, the proofs and the programs are unchanged.
 - 1.1 (23 December 2026): Theorems 5 to 9 with proofs (Sections 11 to 16), Table 1, more conditions on a family of spins without a gap (Section 17), the program `check_uniform.py`. Theorems 1 to 4 and their proofs are unchanged.
 - 1.0 (23 December 2026): first version.
